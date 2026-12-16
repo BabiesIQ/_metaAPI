@@ -1,3 +1,4 @@
+import { UiCopy } from "@/components/UiCopy";
 import { AdminLayout } from "@/components/AdminLayout";
 import { getAdminStats } from "@/lib/admin-api";
 import type { AdminStats } from "@/types/admin";
@@ -56,8 +57,8 @@ export function AdminDashboardPage() {
     <AdminLayout>
       <div className="space-y-6">
         <div>
-          <h1 className="text-2xl font-bold">Dashboard</h1>
-          <p className="text-muted-foreground text-sm mt-1">Overview of your platform</p>
+          <h1 className="text-2xl font-bold"><UiCopy>{"Dashboard"}</UiCopy></h1>
+          <p className="text-muted-foreground text-sm mt-1"><UiCopy>{"Overview of your platform"}</UiCopy></p>
         </div>
 
         {isLoading ? (
@@ -75,9 +76,7 @@ export function AdminDashboardPage() {
               type="button"
               onClick={() => void refetch()}
               className="mt-3 rounded-lg border border-border px-3 py-1.5 text-sm hover:bg-muted"
-            >
-              Retry
-            </button>
+            ><UiCopy>{"Retry"}</UiCopy></button>
           </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -87,8 +86,7 @@ export function AdminDashboardPage() {
 
         <div className="bg-card border border-border rounded-xl p-5">
           <h3 className="font-semibold mb-4 flex items-center gap-2">
-            <TrendingUp className="w-4 h-4 text-primary" /> Quick Actions
-          </h3>
+            <TrendingUp className="w-4 h-4 text-primary" />{" "}<UiCopy>{"Quick Actions"}</UiCopy></h3>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             {[
               { label: "View All Users",      href: "/admin/users",   color: "bg-primary/10 hover:bg-primary/20 text-primary" },

@@ -1,3 +1,4 @@
+import { UiCopy } from "@/components/UiCopy";
 import { AdminLayout } from "@/components/AdminLayout";
 import {
   banUser, changeUserRole, getAdminQuotaAdjustments, getAdminUser, resetUserPassword, setUserQuota,
@@ -77,7 +78,7 @@ export function AdminUserDetailPage() {
 
   if (!user) return (
     <AdminLayout>
-      <div className="text-center py-16 text-muted-foreground">User not found.</div>
+      <div className="text-center py-16 text-muted-foreground"><UiCopy>{"User not found."}</UiCopy></div>
     </AdminLayout>
   );
 
@@ -123,7 +124,7 @@ export function AdminUserDetailPage() {
 
         {/* Actions */}
         <div className="bg-card border border-border rounded-xl p-5">
-          <h3 className="font-semibold mb-4">Actions</h3>
+          <h3 className="font-semibold mb-4"><UiCopy>{"Actions"}</UiCopy></h3>
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
             {hasPerm("suspend_users") && (
               <>
@@ -173,9 +174,9 @@ export function AdminUserDetailPage() {
         </div>
 
         <div className="bg-card border border-border rounded-xl p-5">
-          <h3 className="font-semibold mb-3">Quota Adjustment History</h3>
+          <h3 className="font-semibold mb-3"><UiCopy>{"Quota Adjustment History"}</UiCopy></h3>
           {quotaHistory.length === 0 ? (
-            <p className="text-sm text-muted-foreground">No temporary quota changes for this user.</p>
+            <p className="text-sm text-muted-foreground"><UiCopy>{"No temporary quota changes for this user."}</UiCopy></p>
           ) : (
             <div className="space-y-3">
               {quotaHistory.slice(0, 5).map((item) => (
@@ -188,7 +189,7 @@ export function AdminUserDetailPage() {
                       {" requests/day"}
                     </p>
                     <p className="text-xs text-muted-foreground">
-                      {new Date(item.created_at).toLocaleString()} · Expires {new Date(item.expires_at).toLocaleDateString()}
+                      {new Date(item.created_at).toLocaleString()}{" "}<UiCopy>{"· Expires"}</UiCopy>{" "}{new Date(item.expires_at).toLocaleDateString()}
                     </p>
                     {item.reason && <p className="text-xs text-muted-foreground mt-1">{item.reason}</p>}
                   </div>
@@ -207,27 +208,27 @@ export function AdminUserDetailPage() {
 
             {modal === "suspend" && (
               <>
-                <h3 className="text-lg font-semibold mb-4">Suspend User</h3>
+                <h3 className="text-lg font-semibold mb-4"><UiCopy>{"Suspend User"}</UiCopy></h3>
                 <div className="space-y-3">
                   <div>
-                    <label className="text-sm font-medium mb-1 block">Reason</label>
+                    <label className="text-sm font-medium mb-1 block"><UiCopy>{"Reason"}</UiCopy></label>
                     <input value={reason} onChange={(e) => setReason(e.target.value)} placeholder="Reason for suspension..." className="w-full px-3 py-2 rounded-lg border border-border bg-background text-sm focus:outline-none focus:ring-2 focus:ring-primary/40" />
                   </div>
                   <div>
-                    <label className="text-sm font-medium mb-1 block">Duration</label>
+                    <label className="text-sm font-medium mb-1 block"><UiCopy>{"Duration"}</UiCopy></label>
                     <select value={durationHours} onChange={(e) => setDurationHours(Number(e.target.value))} className="w-full px-3 py-2 rounded-lg border border-border bg-background text-sm focus:outline-none">
-                      <option value={1}>1 Hour</option>
-                      <option value={6}>6 Hours</option>
-                      <option value={24}>24 Hours</option>
-                      <option value={72}>3 Days</option>
-                      <option value={168}>1 Week</option>
-                      <option value={720}>1 Month</option>
-                      <option value={0}>Indefinite</option>
+                      <option value={1}><UiCopy>{"1 Hour"}</UiCopy></option>
+                      <option value={6}><UiCopy>{"6 Hours"}</UiCopy></option>
+                      <option value={24}><UiCopy>{"24 Hours"}</UiCopy></option>
+                      <option value={72}><UiCopy>{"3 Days"}</UiCopy></option>
+                      <option value={168}><UiCopy>{"1 Week"}</UiCopy></option>
+                      <option value={720}><UiCopy>{"1 Month"}</UiCopy></option>
+                      <option value={0}><UiCopy>{"Indefinite"}</UiCopy></option>
                     </select>
                   </div>
                 </div>
                 <div className="flex gap-3 mt-5">
-                  <button onClick={closeModal} className="flex-1 py-2 rounded-lg border border-border text-sm hover:bg-muted">Cancel</button>
+                  <button onClick={closeModal} className="flex-1 py-2 rounded-lg border border-border text-sm hover:bg-muted"><UiCopy>{"Cancel"}</UiCopy></button>
                   <button onClick={() => doAction(() => suspendUser(user.id, reason, durationHours), "User suspended")} disabled={loading}
                     className="flex-1 py-2 rounded-lg bg-amber-500 text-white text-sm hover:bg-amber-600 disabled:opacity-60">
                     {loading ? "..." : "Suspend"}
@@ -238,11 +239,11 @@ export function AdminUserDetailPage() {
 
             {modal === "ban" && (
               <>
-                <h3 className="text-lg font-semibold mb-4 text-red-400">Ban User</h3>
-                <p className="text-sm text-muted-foreground mb-3">This will permanently ban the user. They will not be able to login.</p>
+                <h3 className="text-lg font-semibold mb-4 text-red-400"><UiCopy>{"Ban User"}</UiCopy></h3>
+                <p className="text-sm text-muted-foreground mb-3"><UiCopy>{"This will permanently ban the user. They will not be able to login."}</UiCopy></p>
                 <input value={reason} onChange={(e) => setReason(e.target.value)} placeholder="Reason for ban..." className="w-full px-3 py-2 rounded-lg border border-border bg-background text-sm focus:outline-none focus:ring-2 focus:ring-primary/40" />
                 <div className="flex gap-3 mt-5">
-                  <button onClick={closeModal} className="flex-1 py-2 rounded-lg border border-border text-sm hover:bg-muted">Cancel</button>
+                  <button onClick={closeModal} className="flex-1 py-2 rounded-lg border border-border text-sm hover:bg-muted"><UiCopy>{"Cancel"}</UiCopy></button>
                   <button onClick={() => doAction(() => banUser(user.id, reason), "User banned")} disabled={loading}
                     className="flex-1 py-2 rounded-lg bg-red-500 text-white text-sm hover:bg-red-600 disabled:opacity-60">
                     {loading ? "..." : "Ban User"}
@@ -253,11 +254,11 @@ export function AdminUserDetailPage() {
 
             {modal === "restrict" && (
               <>
-                <h3 className="text-lg font-semibold mb-4">Restrict User</h3>
-                <p className="text-sm text-muted-foreground mb-3">User's API access will be limited.</p>
+                <h3 className="text-lg font-semibold mb-4"><UiCopy>{"Restrict User"}</UiCopy></h3>
+                <p className="text-sm text-muted-foreground mb-3"><UiCopy>{"User's API access will be limited."}</UiCopy></p>
                 <input value={reason} onChange={(e) => setReason(e.target.value)} placeholder="Reason..." className="w-full px-3 py-2 rounded-lg border border-border bg-background text-sm focus:outline-none focus:ring-2 focus:ring-primary/40" />
                 <div className="flex gap-3 mt-5">
-                  <button onClick={closeModal} className="flex-1 py-2 rounded-lg border border-border text-sm hover:bg-muted">Cancel</button>
+                  <button onClick={closeModal} className="flex-1 py-2 rounded-lg border border-border text-sm hover:bg-muted"><UiCopy>{"Cancel"}</UiCopy></button>
                   <button onClick={() => doAction(() => restrictUser(user.id, reason), "User restricted")} disabled={loading}
                     className="flex-1 py-2 rounded-lg bg-orange-500 text-white text-sm hover:bg-orange-600 disabled:opacity-60">
                     {loading ? "..." : "Restrict"}
@@ -268,10 +269,10 @@ export function AdminUserDetailPage() {
 
             {modal === "reset_password" && (
               <>
-                <h3 className="text-lg font-semibold mb-4">Reset Password</h3>
+                <h3 className="text-lg font-semibold mb-4"><UiCopy>{"Reset Password"}</UiCopy></h3>
                 <input type="password" value={newPassword} onChange={(e) => setNewPassword(e.target.value)} placeholder="New password (min 6 chars)..." className="w-full px-3 py-2 rounded-lg border border-border bg-background text-sm focus:outline-none focus:ring-2 focus:ring-primary/40" />
                 <div className="flex gap-3 mt-5">
-                  <button onClick={closeModal} className="flex-1 py-2 rounded-lg border border-border text-sm hover:bg-muted">Cancel</button>
+                  <button onClick={closeModal} className="flex-1 py-2 rounded-lg border border-border text-sm hover:bg-muted"><UiCopy>{"Cancel"}</UiCopy></button>
                   <button onClick={() => doAction(() => resetUserPassword(user.id, newPassword), "Password reset")} disabled={loading || newPassword.length < 6}
                     className="flex-1 py-2 rounded-lg bg-purple-500 text-white text-sm hover:bg-purple-600 disabled:opacity-60">
                     {loading ? "..." : "Reset"}
@@ -282,28 +283,28 @@ export function AdminUserDetailPage() {
 
             {modal === "change_role" && (
               <>
-                <h3 className="text-lg font-semibold mb-4">Change Role / Subscription</h3>
+                <h3 className="text-lg font-semibold mb-4"><UiCopy>{"Change Role / Subscription"}</UiCopy></h3>
                 <div className="space-y-3">
                   <div>
-                    <label className="text-sm font-medium mb-1 block">Role</label>
+                    <label className="text-sm font-medium mb-1 block"><UiCopy>{"Role"}</UiCopy></label>
                     <select value={newRole} onChange={(e) => setNewRole(e.target.value)} className="w-full px-3 py-2 rounded-lg border border-border bg-background text-sm focus:outline-none">
-                      <option value="free">Free</option>
-                      <option value="pro">Pro</option>
-                      <option value="pro_plus">Pro Plus</option>
-                      <option value="business">Business</option>
+                      <option value="free"><UiCopy>{"Free"}</UiCopy></option>
+                      <option value="pro"><UiCopy>{"Pro"}</UiCopy></option>
+                      <option value="pro_plus"><UiCopy>{"Pro Plus"}</UiCopy></option>
+                      <option value="business"><UiCopy>{"Business"}</UiCopy></option>
                     </select>
                   </div>
                   {newRole !== "free" && (
                     <div>
-                      <label className="text-sm font-medium mb-1 block">Months to add</label>
+                      <label className="text-sm font-medium mb-1 block"><UiCopy>{"Months to add"}</UiCopy></label>
                       <select value={subMonths} onChange={(e) => setSubMonths(Number(e.target.value))} className="w-full px-3 py-2 rounded-lg border border-border bg-background text-sm focus:outline-none">
-                        {[1,2,3,6,12].map(m => <option key={m} value={m}>{m} month{m > 1 ? "s" : ""}</option>)}
+                        {[1,2,3,6,12].map(m => <option key={m} value={m}>{m}{" "}<UiCopy>{"month"}</UiCopy>{m > 1 ? "s" : ""}</option>)}
                       </select>
                     </div>
                   )}
                 </div>
                 <div className="flex gap-3 mt-5">
-                  <button onClick={closeModal} className="flex-1 py-2 rounded-lg border border-border text-sm hover:bg-muted">Cancel</button>
+                  <button onClick={closeModal} className="flex-1 py-2 rounded-lg border border-border text-sm hover:bg-muted"><UiCopy>{"Cancel"}</UiCopy></button>
                   <button onClick={() => doAction(() => changeUserRole(user.id, newRole, subMonths), "Role updated")} disabled={loading}
                     className="flex-1 py-2 rounded-lg bg-primary text-primary-foreground text-sm hover:bg-primary/90 disabled:opacity-60">
                     {loading ? "..." : "Update Role"}
@@ -314,13 +315,11 @@ export function AdminUserDetailPage() {
 
             {modal === "quota" && (
               <>
-                <h3 className="text-lg font-semibold mb-2">Temporary Daily Quota</h3>
-                <p className="text-sm text-muted-foreground mb-4">
-                  Current limit: {user.daily_limit === -1 ? "Unlimited" : `${user.daily_limit.toLocaleString()} requests/day`}. A higher value increases the quota; a lower value reduces it. The plan limit returns automatically when this adjustment expires.
-                </p>
+                <h3 className="text-lg font-semibold mb-2"><UiCopy>{"Temporary Daily Quota"}</UiCopy></h3>
+                <p className="text-sm text-muted-foreground mb-4"><UiCopy>{"Current limit:"}</UiCopy>{" "}{user.daily_limit === -1 ? "Unlimited" : `${user.daily_limit.toLocaleString()} requests/day`}<UiCopy>{". A higher value increases the quota; a lower value reduces it. The plan limit returns automatically when this adjustment expires."}</UiCopy></p>
                 <div className="space-y-3">
                   <div>
-                    <label className="text-sm font-medium mb-1 block" htmlFor="quota-limit">Temporary requests per day</label>
+                    <label className="text-sm font-medium mb-1 block" htmlFor="quota-limit"><UiCopy>{"Temporary requests per day"}</UiCopy></label>
                     <input
                       id="quota-limit"
                       type="number"
@@ -330,10 +329,10 @@ export function AdminUserDetailPage() {
                       onChange={(e) => setQuotaLimit(Number(e.target.value))}
                       className="w-full px-3 py-2 rounded-lg border border-border bg-background text-sm focus:outline-none focus:ring-2 focus:ring-primary/40"
                     />
-                    <p className="text-xs text-muted-foreground mt-1">Enter -1 for unlimited access during this period.</p>
+                    <p className="text-xs text-muted-foreground mt-1"><UiCopy>{"Enter -1 for unlimited access during this period."}</UiCopy></p>
                   </div>
                   <div>
-                    <label className="text-sm font-medium mb-1 block" htmlFor="quota-days">Duration in days</label>
+                    <label className="text-sm font-medium mb-1 block" htmlFor="quota-days"><UiCopy>{"Duration in days"}</UiCopy></label>
                     <input
                       id="quota-days"
                       type="number"
@@ -345,7 +344,7 @@ export function AdminUserDetailPage() {
                     />
                   </div>
                   <div>
-                    <label className="text-sm font-medium mb-1 block" htmlFor="quota-reason">Reason (optional)</label>
+                    <label className="text-sm font-medium mb-1 block" htmlFor="quota-reason"><UiCopy>{"Reason (optional)"}</UiCopy></label>
                     <textarea
                       id="quota-reason"
                       value={quotaReason}
@@ -358,7 +357,7 @@ export function AdminUserDetailPage() {
                   </div>
                 </div>
                 <div className="flex gap-3 mt-5">
-                  <button onClick={closeModal} className="flex-1 py-2 rounded-lg border border-border text-sm hover:bg-muted">Cancel</button>
+                  <button onClick={closeModal} className="flex-1 py-2 rounded-lg border border-border text-sm hover:bg-muted"><UiCopy>{"Cancel"}</UiCopy></button>
                   <button
                     onClick={() => doAction(() => setUserQuota(user.id, quotaLimit, quotaDays, quotaReason), "Quota updated")}
                     disabled={loading || quotaLimit < -1 || quotaLimit > 10000000 || quotaDays < 1 || quotaDays > 3650}
@@ -372,22 +371,20 @@ export function AdminUserDetailPage() {
 
             {modal === "notify" && (
               <>
-                <h3 className="text-lg font-semibold mb-4">Send Notification</h3>
+                <h3 className="text-lg font-semibold mb-4"><UiCopy>{"Send Notification"}</UiCopy></h3>
                 <div className="space-y-3">
                   <input value={notifTitle} onChange={(e) => setNotifTitle(e.target.value)} placeholder="Title..." className="w-full px-3 py-2 rounded-lg border border-border bg-background text-sm focus:outline-none focus:ring-2 focus:ring-primary/40" />
                   <textarea value={notifMessage} onChange={(e) => setNotifMessage(e.target.value)} rows={3} placeholder="Message..." className="w-full px-3 py-2 rounded-lg border border-border bg-background text-sm focus:outline-none focus:ring-2 focus:ring-primary/40 resize-none" />
                   <select value={notifLevel} onChange={(e) => setNotifLevel(e.target.value)} className="w-full px-3 py-2 rounded-lg border border-border bg-background text-sm focus:outline-none">
-                    <option value="info">Info</option>
-                    <option value="success">Success</option>
-                    <option value="warning">Warning</option>
+                    <option value="info"><UiCopy>{"Info"}</UiCopy></option>
+                    <option value="success"><UiCopy>{"Success"}</UiCopy></option>
+                    <option value="warning"><UiCopy>{"Warning"}</UiCopy></option>
                   </select>
                   <label className="flex items-center gap-2 text-sm cursor-pointer">
-                    <input type="checkbox" checked={notifEmail} onChange={(e) => setNotifEmail(e.target.checked)} className="rounded" />
-                    Also send email
-                  </label>
+                    <input type="checkbox" checked={notifEmail} onChange={(e) => setNotifEmail(e.target.checked)} className="rounded" /><UiCopy>{"Also send email"}</UiCopy></label>
                 </div>
                 <div className="flex gap-3 mt-5">
-                  <button onClick={closeModal} className="flex-1 py-2 rounded-lg border border-border text-sm hover:bg-muted">Cancel</button>
+                  <button onClick={closeModal} className="flex-1 py-2 rounded-lg border border-border text-sm hover:bg-muted"><UiCopy>{"Cancel"}</UiCopy></button>
                   <button onClick={() => doAction(() => sendUserNotification(user.id, notifTitle, notifMessage, notifLevel, notifEmail), "Notification sent")} disabled={loading || !notifTitle || !notifMessage}
                     className="flex-1 py-2 rounded-lg bg-blue-500 text-white text-sm hover:bg-blue-600 disabled:opacity-60">
                     {loading ? "..." : "Send"}

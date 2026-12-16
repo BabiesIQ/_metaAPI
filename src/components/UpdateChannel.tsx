@@ -1,3 +1,4 @@
+import { UiCopy } from "@/components/UiCopy";
 import { useEffect, useRef, useState, useCallback } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { useTranslation } from "react-i18next";
@@ -297,8 +298,7 @@ function PostCard({ ann, onReact }: {
             <BlueTick className="w-3.5 h-3.5" />
             {ann.pinned && (
               <span className="flex items-center gap-1 text-[10px] text-purple-300 bg-purple-500/15 px-1.5 py-0.5 rounded-full border border-purple-500/25">
-                <Pin className="w-2.5 h-2.5" /> Pinned
-              </span>
+                <Pin className="w-2.5 h-2.5" />{" "}<UiCopy>{"Pinned"}</UiCopy></span>
             )}
           </div>
           <div className="text-[11px] text-white/40 mt-0.5">{formatDate(ann.created_at)}</div>
@@ -356,13 +356,11 @@ function PostCard({ ann, onReact }: {
             <div className="px-4 pb-3 border-t border-white/6 pt-3">
               {loadingContent ? (
                 <div className="flex items-center gap-2 text-white/30 text-xs py-2">
-                  <div className="w-3 h-3 rounded-full border border-purple-400/40 border-t-purple-400 animate-spin" />
-                  Loading…
-                </div>
+                  <div className="w-3 h-3 rounded-full border border-purple-400/40 border-t-purple-400 animate-spin" /><UiCopy>{"Loading…"}</UiCopy></div>
               ) : content ? (
                 <MarkdownContent content={content} />
               ) : (
-                <p className="text-xs text-white/25 italic">No content available.</p>
+                <p className="text-xs text-white/25 italic"><UiCopy>{"No content available."}</UiCopy></p>
               )}
             </div>
           </motion.div>
@@ -463,7 +461,7 @@ export function UpdateChannel({ open, onClose }: { open: boolean; onClose: () =>
                 style={{ background: "linear-gradient(135deg,#a855f7 0%,#ec4899 60%,#3b82f6 100%)", boxShadow: "0 0 20px rgba(168,85,247,.5)" }}>B</div>
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-1.5">
-                  <span className="font-bold text-white text-base">BabiesIQ Update</span>
+                  <span className="font-bold text-white text-base"><UiCopy>{"BabiesIQ Update"}</UiCopy></span>
                   <BlueTick className="w-4 h-4" />
                 </div>
                 <div className="flex items-center gap-1.5 text-[11px] text-white/40 mt-0.5">
@@ -487,7 +485,7 @@ export function UpdateChannel({ open, onClose }: { open: boolean; onClose: () =>
             <div className="px-4 py-2.5 border-b border-white/6 shrink-0 bg-white/2">
               <p className="text-[11px] text-white/35 leading-relaxed">
                 {t("channel.description")}
-                {lastFetched && <span className="ml-1 text-white/20">· Updated {formatDate(lastFetched)}</span>}
+                {lastFetched && <span className="ml-1 text-white/20"><UiCopy>{"· Updated"}</UiCopy>{" "}{formatDate(lastFetched)}</span>}
               </p>
             </div>
 

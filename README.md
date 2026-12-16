@@ -1,3 +1,18 @@
+## Combined BabiesIQ website
+
+This branch serves the platform homepage at `/`, Cloud at `/cloud/`, and Music API at `/music/`. Both frontends call their existing API domains.
+
+Run from the repository root with Node.js 24:
+
+```sh
+pnpm install --frozen-lockfile
+npm ci --prefix cloud
+npm run build
+npm start
+```
+
+The server listens on port 4173 by default. Set `HOST=127.0.0.1 PLATFORM_PUBLIC_HOST=babiesiq.tech` when running the origin behind nginx. Use `npm run dev:platform` to build and preview both apps in one command.
+
 <div align="center">
 
 <img src="https://raw.githubusercontent.com/BabiesIQ/_metaAPI/main/assets/banner.svg" width="100%" alt="BabiesIQ Banner"/>

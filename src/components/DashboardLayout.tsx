@@ -160,7 +160,7 @@ function SidebarContent({
             to="/"
             className="w-8 h-8 rounded-lg gradient-primary flex items-center justify-center"
             onClick={onNavigate}
-            aria-label="BabiesIQ Home"
+            aria-label={t("BabiesIQ Home", { ns: "copy", keySeparator: false, nsSeparator: false, defaultValue: "BabiesIQ Home" })}
           >
             <MetaLogo size={36} />
           </Link>
@@ -177,7 +177,7 @@ function SidebarContent({
 
       {/* Nav */}
       <nav
-        className={`flex-1 overflow-y-auto ${
+        className={`spotlight-list flex-1 overflow-y-auto ${
           collapsed ? "p-2 space-y-1" : "p-3 space-y-0.5"
         }`}
         data-ocid="dashboard.sidebar.nav"
@@ -198,6 +198,7 @@ function SidebarContent({
                 to={to}
                 onClick={onNavigate}
                 title={displayLabel}
+                aria-current={isActive ? "page" : undefined}
                 className={`group flex items-center justify-center w-10 h-10 rounded-lg transition-all duration-200 ${
                   isActive
                     ? "bg-primary/10 text-primary border border-primary/20"
@@ -215,6 +216,7 @@ function SidebarContent({
               key={to}
               to={to}
               onClick={onNavigate}
+              aria-current={isActive ? "page" : undefined}
               className={`group flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all duration-200 ${
                 isActive
                   ? "bg-primary/10 text-primary border border-primary/20 shadow-[0_0_16px_oklch(var(--primary)/0.08)]"
@@ -285,7 +287,7 @@ function SidebarContent({
             <Link
               to="/"
               className="text-muted-foreground hover:text-foreground transition-colors shrink-0"
-              title="Go to site"
+              title={t("Go to site", { ns: "copy", keySeparator: false, nsSeparator: false, defaultValue: "Go to site" })}
             >
               <ExternalLink className="w-3 h-3" />
             </Link>
@@ -419,7 +421,7 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
                 type="button"
                 onClick={() => setSidebarOpen(false)}
                 className="absolute top-4 right-3 p-1.5 rounded-md text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
-                aria-label="Close sidebar"
+                aria-label={t("Close sidebar", { ns: "copy", keySeparator: false, nsSeparator: false, defaultValue: "Close sidebar" })}
                 data-ocid="dashboard.sidebar_close.button"
               >
                 <X className="w-4 h-4" />
@@ -452,7 +454,7 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
             type="button"
             onClick={() => setSidebarOpen(true)}
             className="md:hidden flex items-center justify-center w-9 h-9 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
-            aria-label="Open menu"
+            aria-label={t("Open menu", { ns: "copy", keySeparator: false, nsSeparator: false, defaultValue: "Open menu" })}
             data-ocid="dashboard.topbar.menu.button"
           >
             <Menu className="w-5 h-5" />
@@ -500,7 +502,7 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
                 <button
                   type="button"
                   className="ml-0.5 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring flex items-center justify-center w-9 h-9"
-                  aria-label="User menu"
+                  aria-label={t("User menu", { ns: "copy", keySeparator: false, nsSeparator: false, defaultValue: "User menu" })}
                   data-ocid="dashboard.topbar.user_menu.button"
                 >
                   <Avatar className="w-8 h-8 border-2 border-border hover:border-primary/40 transition-colors duration-200">

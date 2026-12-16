@@ -44,7 +44,7 @@ function buildPage(baseHtml, page) {
   const canonical = new URL(page.path, siteOrigin).toString();
   let html = replaceTitle(baseHtml, page.title);
   html = replaceWholeTag(html, '<link rel="canonical"', '<link rel="canonical" href="' + escapeHtml(canonical) + '" />');
-  html = replaceWholeTag(html, '<link rel="icon" type="image/svg+xml"', '<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,' + encodeURIComponent(page.iconSvg) + '" />');
+  html = replaceWholeTag(html, '<link rel="icon" type="image/svg+xml"', '<link rel="icon" type="image/svg+xml" href="/' + escapeHtml(page.iconPath) + '" />');
   html = replaceMeta(html, "name", "description", page.description);
   html = replaceMeta(html, "name", "robots", "index, follow");
   html = replaceMeta(html, "property", "og:title", page.title);

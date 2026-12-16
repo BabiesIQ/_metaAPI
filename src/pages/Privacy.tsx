@@ -1,3 +1,4 @@
+import { UiCopy } from "@/components/UiCopy";
 import { MetaIcon } from "@/components/MetaIcon";
 import { Layout } from "@/components/Layout";
 import { Link } from "@tanstack/react-router";
@@ -130,25 +131,17 @@ export function PrivacyPage() {
           <div className="max-w-4xl mx-auto">
             <div className="flex items-center gap-2 mb-3">
               <Shield className="w-4 h-4 text-primary" />
-              <span className="text-[10px] font-mono text-primary uppercase tracking-widest">
-                Legal
-              </span>
+              <span className="text-[10px] font-mono text-primary uppercase tracking-widest"><UiCopy>{"Legal"}</UiCopy></span>
             </div>
-            <h1 className="font-display font-semibold text-2xl md:text-3xl text-foreground mb-2 flex flex-wrap items-center gap-3 tracking-tight justify-center"><MetaIcon name="security" size={44} />
-              Privacy Policy
-            </h1>
-            <p className="text-sm text-muted-foreground font-body">
-              Last updated: January 2025 · Effective date: January 2025
-            </p>
+            <h1 className="font-display font-semibold text-2xl md:text-3xl text-foreground mb-2 flex flex-wrap items-center gap-3 tracking-tight justify-center"><MetaIcon name="security" size={44} /><UiCopy>{"Privacy Policy"}</UiCopy></h1>
+            <p className="text-sm text-muted-foreground font-body"><UiCopy>{"Last updated: January 2025 · Effective date: January 2025"}</UiCopy></p>
           </div>
         </div>
 
         <div className="max-w-4xl mx-auto px-4 py-10 flex gap-10">
           <aside className="hidden lg:block w-52 flex-shrink-0">
             <div className="sticky top-24">
-              <p className="text-[10px] font-mono font-bold text-muted-foreground uppercase tracking-widest mb-3">
-                Contents
-              </p>
+              <p className="text-[10px] font-mono font-bold text-muted-foreground uppercase tracking-widest mb-3"><UiCopy>{"Contents"}</UiCopy></p>
               <nav className="flex flex-col gap-0.5">
                 {SECTIONS.map((s) => (
                   <a
@@ -164,26 +157,18 @@ export function PrivacyPage() {
           </aside>
 
           <div className="flex-1 min-w-0">
-            <p className="text-sm text-muted-foreground font-body leading-relaxed mb-8 p-4 rounded-lg bg-card border border-border">
-              This Privacy Policy describes how BabiesIQ collects, uses, and
-              protects information when you use our API service at{" "}
+            <p className="text-sm text-muted-foreground font-body leading-relaxed mb-8 p-4 rounded-lg bg-card border border-border"><UiCopy>{"This Privacy Policy describes how BabiesIQ collects, uses, and protects information when you use our API service at"}</UiCopy>{" "}
               <a
                 href="https://babiesiq.tech"
                 className="text-primary hover:underline"
               >
                 babiesiq.tech
-              </a>
-              . By using BabiesIQ, you agree to the practices described in this
-              policy.
-            </p>
+              </a><UiCopy>{". By using BabiesIQ, you agree to the practices described in this policy."}</UiCopy></p>
             {SECTIONS.map((s) => (
               <PolicySection key={s.id} {...s} />
             ))}
-            <p className="text-xs text-muted-foreground font-body mt-8 pt-6 border-t border-border">
-              This policy may be updated periodically. For questions, visit our{" "}
-              <Link to="/contact" className="text-primary hover:underline">
-                contact page
-              </Link>
+            <p className="text-xs text-muted-foreground font-body mt-8 pt-6 border-t border-border"><UiCopy>{"This policy may be updated periodically. For questions, visit our"}</UiCopy>{" "}
+              <Link to="/contact" className="text-primary hover:underline"><UiCopy>{"contact page"}</UiCopy></Link>
               .
             </p>
           </div>

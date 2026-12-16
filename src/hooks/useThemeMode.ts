@@ -6,6 +6,9 @@ const STORAGE_KEY = "babiesiq-theme";
 
 export function getSavedTheme(): ThemeMode {
   if (typeof window !== "undefined") {
+    if (document.documentElement.dataset.platformTheme) {
+      return document.documentElement.classList.contains("dark") ? "dark" : "light";
+    }
     try {
       const saved = window.localStorage.getItem(STORAGE_KEY);
       if (saved === "dark" || saved === "light" || saved === "midnight")
@@ -21,6 +24,7 @@ export function getSavedTheme(): ThemeMode {
 export function applyThemeToDOM(mode: ThemeMode) {
   if (typeof document === "undefined") return;
   const root = document.documentElement;
+  if (root.dataset.platformTheme) return;
   root.classList.remove("dark", "light", "midnight");
   root.setAttribute("data-theme", mode);
   if (mode === "dark") root.classList.add("dark");

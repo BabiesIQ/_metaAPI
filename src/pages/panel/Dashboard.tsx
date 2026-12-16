@@ -1,3 +1,4 @@
+import { UiCopy } from "@/components/UiCopy";
 import { MetaIcon } from "@/components/MetaIcon";
 import { DashboardLayout } from "@/components/DashboardLayout";
 import { DownloadYoutubeButton } from "@/components/DownloadYoutubeButton";
@@ -120,8 +121,7 @@ function StatCard({
                 <div className="mt-3">
                   <Progress value={progress} className="h-1.5" />
                   <p className="text-[10px] text-muted-foreground mt-1">
-                    {progress}% used
-                  </p>
+                    {progress}<UiCopy>{"% used"}</UiCopy></p>
                 </div>
               )}
             </>
@@ -185,7 +185,7 @@ function ActiveKeyCard({ activeKey }: { activeKey: ApiKey | undefined }) {
           type="button"
           onClick={handleCopy}
           className="p-1.5 rounded-lg hover:bg-muted text-muted-foreground hover:text-foreground transition-colors flex-shrink-0"
-          aria-label="Copy API key"
+          aria-label={t("Copy API key", { ns: "copy", keySeparator: false, nsSeparator: false, defaultValue: "Copy API key" })}
           data-ocid="dashboard.apikey.copy.button"
         >
           {copied ? (
@@ -352,8 +352,7 @@ export function DashboardPage() {
                       className={`px-3 py-1 text-xs font-semibold rounded-full ${PLAN_BADGE_COLORS[planCode]}`}
                     >
                       <Crown className="w-3 h-3 mr-1.5" />
-                      {planName} Plan
-                    </Badge>
+                      {planName}{" "}<UiCopy>{"Plan"}</UiCopy></Badge>
                     <Badge
                       variant="outline"
                       className={`px-3 py-1 text-xs font-medium rounded-full capitalize ${STATUS_BADGE[userStatus]}`}
@@ -381,9 +380,7 @@ export function DashboardPage() {
                 size="sm"
                 onClick={() => void refetchUsage()}
                 className="shrink-0"
-              >
-                Retry
-              </Button>
+              ><UiCopy>{"Retry"}</UiCopy></Button>
             </div>
           )}
 

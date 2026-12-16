@@ -1,3 +1,4 @@
+import { UiCopy } from "@/components/UiCopy";
 import { Download } from "lucide-react";
 
 interface DownloadYoutubeButtonProps {
@@ -13,7 +14,7 @@ export function DownloadYoutubeButton({
 }: DownloadYoutubeButtonProps) {
   return (
     <a
-      href="/examples/Youtube.py"
+      href={import.meta.env.BASE_URL + "examples/Youtube.py"}
       download="Youtube.py"
       title="Download Youtube.py"
       aria-label="Download Youtube.py REST API example"
@@ -23,7 +24,7 @@ export function DownloadYoutubeButton({
       } ${className}`}
     >
       <Download className="h-3.5 w-3.5" />
-      {!compact && <span>Download Youtube.py</span>}
+      {!compact && <span><UiCopy>{"Download Youtube.py"}</UiCopy></span>}
     </a>
   );
 }

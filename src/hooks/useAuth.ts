@@ -13,7 +13,7 @@ export function useAuth() {
       // best effort
     }
     setUser(null);
-    window.location.replace("/signin");
+    window.location.replace(import.meta.env.BASE_URL + "signin");
   };
 
   return {

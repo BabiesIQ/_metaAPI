@@ -1,3 +1,4 @@
+import { UiCopy } from "@/components/UiCopy";
 import { AnimatePresence, motion } from "motion/react";
 import { X, Download, Printer } from "lucide-react";
 import type { Invoice } from "@/types/index";
@@ -147,7 +148,7 @@ export function InvoiceExportModal({ open, invoice, userEmail, userName, onClose
             {/* Action bar */}
             <div className="flex items-center justify-between px-5 py-3 bg-gray-50 border-b border-gray-200 no-print">
               <div className="flex items-center gap-2">
-                <span className="text-sm font-semibold text-gray-700">Invoice #{invoice.invoice_no}</span>
+                <span className="text-sm font-semibold text-gray-700"><UiCopy>{"Invoice #"}</UiCopy>{invoice.invoice_no}</span>
                 <span className={`text-xs px-2 py-0.5 rounded-full font-medium ${invoice.status === "paid" ? "bg-green-100 text-green-700" : "bg-yellow-100 text-yellow-700"}`}>
                   {invoice.status}
                 </span>

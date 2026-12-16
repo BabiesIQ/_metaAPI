@@ -1,3 +1,4 @@
+import { UiCopy } from "@/components/UiCopy";
 import { MetaIcon } from "@/components/MetaIcon";
 import { DashboardLayout } from "@/components/DashboardLayout";
 import { PageTransition } from "@/components/PageTransition";
@@ -380,7 +381,7 @@ function MultiKeyRow({
 // ── Main page ─────────────────────────────────────────────────────────────────
 
 export function ApiKeysPage() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const queryClient = useQueryClient();
   const authUser = useAuthStore((s) => s.user);
   const userRole = authUser?.user.role;
@@ -619,8 +620,7 @@ export function ApiKeysPage() {
             {/* Reset time chip */}
             <div className="flex items-center gap-1.5 text-xs text-muted-foreground px-1" data-ocid="usage.reset_time">
               <Clock className="w-3 h-3 flex-shrink-0" />
-              <span>
-                Daily quota resets in{" "}
+              <span><UiCopy>{"Daily quota resets in"}</UiCopy>{" "}
                 <span className="font-semibold text-foreground">{resetCountdown}</span>{" "}
                 ({IST_RESET_TIME_LABEL})
               </span>
@@ -675,7 +675,7 @@ export function ApiKeysPage() {
                             {t("api_keys.revoked")}
                           </Badge>
                           <span className="text-xs text-muted-foreground flex-shrink-0">
-                            {formatDate(k.created_at)}
+                            {formatDate(k.created_at, i18n.language)}
                           </span>
                         </div>
                       ))}

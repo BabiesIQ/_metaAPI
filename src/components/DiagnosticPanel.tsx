@@ -1,3 +1,4 @@
+import { UiCopy } from "@/components/UiCopy";
 import { getBackendUrl } from "@/lib/config";
 import { CheckCircle, Loader2, Wrench, X, XCircle } from "lucide-react";
 import { useCallback, useState } from "react";
@@ -241,9 +242,7 @@ export function DiagnosticPanel() {
         }}
         aria-label="Toggle diagnostics panel"
       >
-        <Wrench className="w-3.5 h-3.5" />
-        Diagnostics
-        {anyError && (
+        <Wrench className="w-3.5 h-3.5" /><UiCopy>{"Diagnostics"}</UiCopy>{anyError && (
           <span className="w-2 h-2 rounded-full bg-red-400 animate-pulse" />
         )}
         {allOk &&
@@ -272,17 +271,13 @@ export function DiagnosticPanel() {
             style={{ borderBottom: "1px solid rgba(59,130,246,0.2)" }}
           >
             <div>
-              <p className="text-sm font-semibold text-white">
-                BabiesIQ Backend Diagnostics
-              </p>
+              <p className="text-sm font-semibold text-white"><UiCopy>{"BabiesIQ Backend Diagnostics"}</UiCopy></p>
               <p
                 className="text-xs mt-0.5"
                 style={{ color: "rgba(148,163,184,0.8)" }}
               >
                 <span className="font-mono">{getBackendUrl()}</span>
-                <span className="ml-2 px-1.5 py-0.5 rounded text-[10px] font-bold bg-blue-500/20 text-blue-400 border border-blue-500/30">
-                  LIVE
-                </span>
+                <span className="ml-2 px-1.5 py-0.5 rounded text-[10px] font-bold bg-blue-500/20 text-blue-400 border border-blue-500/30"><UiCopy>{"LIVE"}</UiCopy></span>
               </p>
             </div>
             <div className="flex items-center gap-2">
@@ -295,9 +290,7 @@ export function DiagnosticPanel() {
                   background: "rgba(59,130,246,0.25)",
                   border: "1px solid rgba(59,130,246,0.4)",
                 }}
-              >
-                Test All
-              </button>
+              ><UiCopy>{"Test All"}</UiCopy></button>
               <button
                 type="button"
                 onClick={() => setOpen(false)}
@@ -368,9 +361,7 @@ export function DiagnosticPanel() {
                         border: "1px solid rgba(59,130,246,0.3)",
                         color: "#93c5fd",
                       }}
-                    >
-                      Test
-                    </button>
+                    ><UiCopy>{"Test"}</UiCopy></button>
                   </div>
                 </div>
               );
@@ -384,10 +375,7 @@ export function DiagnosticPanel() {
               borderTop: "1px solid rgba(59,130,246,0.15)",
               color: "rgba(148,163,184,0.5)",
             }}
-          >
-            Green = server responded (any 2xx/4xx). Red = network error or 5xx.
-            Timeout = 5s.
-          </div>
+          ><UiCopy>{"Green = server responded (any 2xx/4xx). Red = network error or 5xx. Timeout = 5s."}</UiCopy></div>
         </div>
       )}
     </>

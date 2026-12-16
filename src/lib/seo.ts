@@ -43,7 +43,7 @@ function upsertCanonical(href: string) {
   element.href = href;
 }
 
-function upsertPageIcon(iconSvg?: string) {
+function upsertPageIcon(iconPath = "favicon.svg") {
   let element = document.head.querySelector<HTMLLinkElement>(
     'link[rel="icon"][type="image/svg+xml"]',
   );
@@ -55,9 +55,7 @@ function upsertPageIcon(iconSvg?: string) {
     document.head.appendChild(element);
   }
 
-  element.href = iconSvg
-    ? "data:image/svg+xml," + encodeURIComponent(iconSvg)
-    : "/favicon.svg";
+  element.href = import.meta.env.BASE_URL + iconPath;
 }
 
 function upsertJsonLd(value: Record<string, unknown>) {
@@ -104,7 +102,7 @@ export function usePageSeo({
     upsertMeta("name", "twitter:description", pageDescription);
     upsertMeta("name", "twitter:image", DEFAULT_OG_IMAGE);
     upsertCanonical(canonical);
-    upsertPageIcon(route?.iconSvg);
+    upsertPageIcon(route?.iconPath);
 
     if (jsonLd) {
       upsertJsonLd(jsonLd);

@@ -16,8 +16,8 @@ export interface ApiResponse<T> {
 
 function handle401(): ApiResponse<never> {
   useAdminAuthStore.getState().setAdmin(null);
-  if (!window.location.pathname.startsWith("/admin/login")) {
-    window.location.href = "/admin/login";
+  if (!window.location.pathname.startsWith(import.meta.env.BASE_URL + "admin/login")) {
+    window.location.href = import.meta.env.BASE_URL + "admin/login";
   }
   return { success: false, data: null as never, error: "Unauthorized" };
 }

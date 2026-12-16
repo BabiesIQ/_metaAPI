@@ -1,3 +1,4 @@
+import { UiCopy } from "@/components/UiCopy";
 import { useState, useEffect, useCallback } from "react";
 import { AdminLayout } from "@/components/AdminLayout";
 import { Button } from "@/components/ui/button";
@@ -134,17 +135,13 @@ export function AdminTrustedDomainsPage() {
       <div className="space-y-6">
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-2xl font-bold tracking-tight">Trusted Domains</h1>
-            <p className="text-sm text-muted-foreground mt-1">
-              Only domains listed here may access the BabiesIQ platform. All others are blocked.
-            </p>
+            <h1 className="text-2xl font-bold tracking-tight"><UiCopy>{"Trusted Domains"}</UiCopy></h1>
+            <p className="text-sm text-muted-foreground mt-1"><UiCopy>{"Only domains listed here may access the BabiesIQ platform. All others are blocked."}</UiCopy></p>
           </div>
           <Button onClick={() => setCreateOpen(true)}>
             <svg viewBox="0 0 20 20" fill="currentColor" className="w-4 h-4 mr-1.5">
               <path d="M10.75 4.75a.75.75 0 0 0-1.5 0v4.5h-4.5a.75.75 0 0 0 0 1.5h4.5v4.5a.75.75 0 0 0 1.5 0v-4.5h4.5a.75.75 0 0 0 0-1.5h-4.5v-4.5z" />
-            </svg>
-            Add Domain
-          </Button>
+            </svg><UiCopy>{"Add Domain"}</UiCopy></Button>
         </div>
 
         {/* Security notice */}
@@ -153,10 +150,8 @@ export function AdminTrustedDomainsPage() {
             <path fillRule="evenodd" d="M8.485 2.495c.673-1.167 2.357-1.167 3.03 0l6.28 10.875c.673 1.167-.17 2.625-1.516 2.625H3.72c-1.347 0-2.189-1.458-1.515-2.625L8.485 2.495zM10 5a.75.75 0 0 1 .75.75v3.5a.75.75 0 0 1-1.5 0v-3.5A.75.75 0 0 1 10 5zm0 9a1 1 0 1 0 0-2 1 1 0 0 0 0 2z" clipRule="evenodd" />
           </svg>
           <div className="text-sm">
-            <p className="font-medium text-amber-400">Domain Protection Active</p>
-            <p className="text-muted-foreground mt-0.5">
-              The backend enforces strict CORS and domain verification. Removing a domain will immediately block it.
-            </p>
+            <p className="font-medium text-amber-400"><UiCopy>{"Domain Protection Active"}</UiCopy></p>
+            <p className="text-muted-foreground mt-0.5"><UiCopy>{"The backend enforces strict CORS and domain verification. Removing a domain will immediately block it."}</UiCopy></p>
           </div>
         </div>
 
@@ -185,12 +180,12 @@ export function AdminTrustedDomainsPage() {
             <table className="w-full text-sm">
               <thead className="border-b bg-muted/30">
                 <tr>
-                  <th className="text-left px-4 py-3 font-medium text-muted-foreground">Domain</th>
-                  <th className="text-left px-4 py-3 font-medium text-muted-foreground hidden md:table-cell">Status</th>
-                  <th className="text-left px-4 py-3 font-medium text-muted-foreground hidden md:table-cell">Environment</th>
-                  <th className="text-left px-4 py-3 font-medium text-muted-foreground hidden lg:table-cell">Added By</th>
-                  <th className="text-left px-4 py-3 font-medium text-muted-foreground hidden lg:table-cell">Last Verified</th>
-                  <th className="text-left px-4 py-3 font-medium text-muted-foreground">Actions</th>
+                  <th className="text-left px-4 py-3 font-medium text-muted-foreground"><UiCopy>{"Domain"}</UiCopy></th>
+                  <th className="text-left px-4 py-3 font-medium text-muted-foreground hidden md:table-cell"><UiCopy>{"Status"}</UiCopy></th>
+                  <th className="text-left px-4 py-3 font-medium text-muted-foreground hidden md:table-cell"><UiCopy>{"Environment"}</UiCopy></th>
+                  <th className="text-left px-4 py-3 font-medium text-muted-foreground hidden lg:table-cell"><UiCopy>{"Added By"}</UiCopy></th>
+                  <th className="text-left px-4 py-3 font-medium text-muted-foreground hidden lg:table-cell"><UiCopy>{"Last Verified"}</UiCopy></th>
+                  <th className="text-left px-4 py-3 font-medium text-muted-foreground"><UiCopy>{"Actions"}</UiCopy></th>
                 </tr>
               </thead>
               <tbody className="divide-y">
@@ -216,10 +211,8 @@ export function AdminTrustedDomainsPage() {
                     </td>
                     <td className="px-4 py-3">
                       <div className="flex items-center gap-2">
-                        <Button variant="outline" size="sm" onClick={() => openEdit(d)}>Edit</Button>
-                        <Button variant="ghost" size="sm" className="text-red-400 hover:text-red-300" onClick={() => handleDelete(d)}>
-                          Remove
-                        </Button>
+                        <Button variant="outline" size="sm" onClick={() => openEdit(d)}><UiCopy>{"Edit"}</UiCopy></Button>
+                        <Button variant="ghost" size="sm" className="text-red-400 hover:text-red-300" onClick={() => handleDelete(d)}><UiCopy>{"Remove"}</UiCopy></Button>
                       </div>
                     </td>
                   </tr>
@@ -234,34 +227,34 @@ export function AdminTrustedDomainsPage() {
       <Dialog open={createOpen} onOpenChange={setCreateOpen}>
         <DialogContent className="max-w-md">
           <DialogHeader>
-            <DialogTitle>Add Trusted Domain</DialogTitle>
+            <DialogTitle><UiCopy>{"Add Trusted Domain"}</UiCopy></DialogTitle>
           </DialogHeader>
           <div className="space-y-4 py-2">
             <div>
-              <Label>Domain *</Label>
+              <Label><UiCopy>{"Domain *"}</UiCopy></Label>
               <Input
                 className="mt-1 font-mono"
                 placeholder="babiesiq.tech"
                 value={form.domain}
                 onChange={e => setForm(f => ({ ...f, domain: e.target.value }))}
               />
-              <p className="text-xs text-muted-foreground mt-1">Enter the hostname without https:// or trailing slash</p>
+              <p className="text-xs text-muted-foreground mt-1"><UiCopy>{"Enter the hostname without https:// or trailing slash"}</UiCopy></p>
             </div>
             <div>
-              <Label>Environment</Label>
+              <Label><UiCopy>{"Environment"}</UiCopy></Label>
               <Select value={form.environment} onValueChange={v => setForm(f => ({ ...f, environment: v }))}>
                 <SelectTrigger className="mt-1">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="production">Production</SelectItem>
-                  <SelectItem value="staging">Staging</SelectItem>
-                  <SelectItem value="development">Development</SelectItem>
+                  <SelectItem value="production"><UiCopy>{"Production"}</UiCopy></SelectItem>
+                  <SelectItem value="staging"><UiCopy>{"Staging"}</UiCopy></SelectItem>
+                  <SelectItem value="development"><UiCopy>{"Development"}</UiCopy></SelectItem>
                 </SelectContent>
               </Select>
             </div>
             <div>
-              <Label>Notes (optional)</Label>
+              <Label><UiCopy>{"Notes (optional)"}</UiCopy></Label>
               <Textarea
                 className="mt-1"
                 placeholder="e.g. Main production deployment"
@@ -272,7 +265,7 @@ export function AdminTrustedDomainsPage() {
             </div>
           </div>
           <DialogFooter>
-            <Button variant="outline" onClick={() => setCreateOpen(false)}>Cancel</Button>
+            <Button variant="outline" onClick={() => setCreateOpen(false)}><UiCopy>{"Cancel"}</UiCopy></Button>
             <Button onClick={handleCreate} disabled={saving}>
               {saving ? "Adding..." : "Add Domain"}
             </Button>
@@ -284,36 +277,36 @@ export function AdminTrustedDomainsPage() {
       <Dialog open={!!editTarget} onOpenChange={() => setEditTarget(null)}>
         <DialogContent className="max-w-md">
           <DialogHeader>
-            <DialogTitle>Edit Domain — <span className="font-mono">{editTarget?.domain}</span></DialogTitle>
+            <DialogTitle><UiCopy>{"Edit Domain —"}</UiCopy>{" "}<span className="font-mono">{editTarget?.domain}</span></DialogTitle>
           </DialogHeader>
           <div className="space-y-4 py-2">
             <div>
-              <Label>Status</Label>
+              <Label><UiCopy>{"Status"}</UiCopy></Label>
               <Select value={editForm.status} onValueChange={v => setEditForm(f => ({ ...f, status: v }))}>
                 <SelectTrigger className="mt-1">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="active">Active</SelectItem>
-                  <SelectItem value="disabled">Disabled</SelectItem>
+                  <SelectItem value="active"><UiCopy>{"Active"}</UiCopy></SelectItem>
+                  <SelectItem value="disabled"><UiCopy>{"Disabled"}</UiCopy></SelectItem>
                 </SelectContent>
               </Select>
             </div>
             <div>
-              <Label>Environment</Label>
+              <Label><UiCopy>{"Environment"}</UiCopy></Label>
               <Select value={editForm.environment} onValueChange={v => setEditForm(f => ({ ...f, environment: v }))}>
                 <SelectTrigger className="mt-1">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="production">Production</SelectItem>
-                  <SelectItem value="staging">Staging</SelectItem>
-                  <SelectItem value="development">Development</SelectItem>
+                  <SelectItem value="production"><UiCopy>{"Production"}</UiCopy></SelectItem>
+                  <SelectItem value="staging"><UiCopy>{"Staging"}</UiCopy></SelectItem>
+                  <SelectItem value="development"><UiCopy>{"Development"}</UiCopy></SelectItem>
                 </SelectContent>
               </Select>
             </div>
             <div>
-              <Label>Notes</Label>
+              <Label><UiCopy>{"Notes"}</UiCopy></Label>
               <Textarea
                 className="mt-1"
                 value={editForm.notes}
@@ -323,7 +316,7 @@ export function AdminTrustedDomainsPage() {
             </div>
           </div>
           <DialogFooter>
-            <Button variant="outline" onClick={() => setEditTarget(null)}>Cancel</Button>
+            <Button variant="outline" onClick={() => setEditTarget(null)}><UiCopy>{"Cancel"}</UiCopy></Button>
             <Button onClick={handleEdit} disabled={saving}>
               {saving ? "Saving..." : "Save Changes"}
             </Button>

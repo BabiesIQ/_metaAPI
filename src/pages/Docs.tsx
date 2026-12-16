@@ -1,3 +1,4 @@
+import { UiCopy } from "@/components/UiCopy";
 import { MetaIcon } from "@/components/MetaIcon";
 import { Layout } from "@/components/Layout";
 import { DownloadYoutubeButton } from "@/components/DownloadYoutubeButton";
@@ -326,12 +327,12 @@ function CopyableCode({
           {copied ? (
             <>
               <Check className="w-3 h-3 text-primary" />
-              <span className="text-primary">Copied</span>
+              <span className="text-primary"><UiCopy>{"Copied"}</UiCopy></span>
             </>
           ) : (
             <>
               <Copy className="w-3 h-3" />
-              <span>Copy</span>
+              <span><UiCopy>{"Copy"}</UiCopy></span>
             </>
           )}
         </button>
@@ -362,7 +363,7 @@ function SectionHeading({
       </h2>
       {subtitle && (
         <p className="mt-1 text-sm text-muted-foreground font-body">
-          {subtitle}
+          <UiCopy>{subtitle}</UiCopy>
         </p>
       )}
       <div className="mt-3 h-px bg-border" />
@@ -424,7 +425,7 @@ function EndpointBlock({
           {path}
         </code>
         <span className="text-xs text-muted-foreground hidden sm:block flex-1 min-w-0 truncate">
-          {description}
+          <UiCopy>{description}</UiCopy>
         </span>
         <ChevronDown
           className={`w-4 h-4 text-muted-foreground flex-shrink-0 transition-transform duration-200 ${open ? "rotate-180" : ""}`}
@@ -440,9 +441,7 @@ function EndpointBlock({
         >
           {params.length > 0 && (
             <div className="mb-4">
-              <p className="text-[10px] font-mono text-muted-foreground uppercase tracking-widest mb-2">
-                Parameters
-              </p>
+              <p className="text-[10px] font-mono text-muted-foreground uppercase tracking-widest mb-2"><UiCopy>{"Parameters"}</UiCopy></p>
               <div className="space-y-1.5">
                 {params.map((p) => (
                   <div key={p.name} className="flex items-start gap-3 text-xs">
@@ -453,12 +452,10 @@ function EndpointBlock({
                       <Badge
                         variant="outline"
                         className="text-[9px] px-1.5 border-destructive/30 text-destructive h-4"
-                      >
-                        required
-                      </Badge>
+                      ><UiCopy>{"required"}</UiCopy></Badge>
                     )}
                     <span className="text-muted-foreground font-body">
-                      {p.desc}
+                      <UiCopy>{p.desc}</UiCopy>
                     </span>
                   </div>
                 ))}
@@ -467,15 +464,11 @@ function EndpointBlock({
           )}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <p className="text-[10px] font-mono text-muted-foreground uppercase tracking-widest mb-1">
-                Request
-              </p>
+              <p className="text-[10px] font-mono text-muted-foreground uppercase tracking-widest mb-1"><UiCopy>{"Request"}</UiCopy></p>
               <CopyableCode code={example} lang="curl" />
             </div>
             <div>
-              <p className="text-[10px] font-mono text-muted-foreground uppercase tracking-widest mb-1">
-                Response
-              </p>
+              <p className="text-[10px] font-mono text-muted-foreground uppercase tracking-widest mb-1"><UiCopy>{"Response"}</UiCopy></p>
               <CopyableCode code={response} lang="json" />
             </div>
           </div>
@@ -497,18 +490,17 @@ function Sidebar({
 }) {
   return (
     <nav
-      className="flex flex-col gap-0.5"
+      className="spotlight-list flex flex-col gap-0.5"
       data-ocid="docs.sidebar"
       aria-label="Documentation navigation"
     >
-      <p className="text-[10px] font-mono font-bold text-muted-foreground uppercase tracking-widest px-3 mb-2">
-        Documentation
-      </p>
+      <p className="text-[10px] font-mono font-bold text-muted-foreground uppercase tracking-widest px-3 mb-2"><UiCopy>{"Documentation"}</UiCopy></p>
       {navItems.map(({ id, label, icon: Icon }) => (
         <button
           key={id}
           type="button"
           onClick={() => onNavigate(id)}
+          aria-current={active === id ? "location" : undefined}
           data-ocid={`docs.sidebar.${id.replace(/-/g, "_")}.link`}
           className={`flex items-center gap-2.5 px-3 py-2 rounded-md text-xs font-body font-medium transition-colors duration-150 text-left w-full ${
             active === id
@@ -647,30 +639,30 @@ export function DocsPage() {
           transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
         >
           <div className="max-w-6xl mx-auto">
+            {import.meta.env.BASE_URL === "/music/" && (
+              <nav className="docs-services spotlight-pill spotlight-list" aria-label={t("Documentation by service", { ns: "copy", keySeparator: false, nsSeparator: false, defaultValue: "Documentation by service" })}>
+                <a href="/music/docs" aria-current="page">Music API</a>
+                <a href="/cloud/docs"><UiCopy>{"Cloud API"}</UiCopy></a>
+              </nav>
+            )}
             <div className="flex items-center gap-2 mb-2">
               <Zap className="w-4 h-4 text-primary" />
-              <span className="text-[10px] font-mono text-primary uppercase tracking-widest">
-                Developer Reference
-              </span>
+              <span className="text-[10px] font-mono text-primary uppercase tracking-widest"><UiCopy>{"Developer Reference"}</UiCopy></span>
             </div>
-            <h1 className="font-display font-semibold text-2xl md:text-3xl text-foreground mb-1 flex flex-wrap items-center gap-3 tracking-tight justify-center"><MetaIcon name="docs" size={44} />
-              API Documentation
-            </h1>
-            <p className="text-sm text-muted-foreground font-body">
-              Complete guide to BabiesIQ — YouTube audio/video streaming made
-              simple.
-            </p>
+            <h1 className="font-display font-semibold text-2xl md:text-3xl text-foreground mb-1 flex flex-wrap items-center gap-3 tracking-tight justify-center"><MetaIcon name="docs" size={44} /><UiCopy>{"Music API Documentation"}</UiCopy></h1>
+            <p className="text-sm text-muted-foreground font-body"><UiCopy>{"Complete guide to BabiesIQ — YouTube audio/video streaming made simple."}</UiCopy></p>
           </div>
         </motion.div>
 
         {/* Mobile nav */}
         <div className="lg:hidden border-b border-border bg-card/50 px-4 py-3 overflow-x-auto">
-          <div className="flex gap-1.5 min-w-max" data-ocid="docs.mobile_nav">
+          <div className="spotlight-list flex gap-1.5 min-w-max" data-ocid="docs.mobile_nav">
             {NAV_ITEMS.map(({ id, label, icon: Icon }) => (
               <button
                 key={id}
                 type="button"
                 onClick={() => scrollToSection(id)}
+                aria-current={active === id ? "location" : undefined}
                 data-ocid={`docs.mobile_nav.${id.replace(/-/g, "_")}.tab`}
                 className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-body font-medium whitespace-nowrap flex-shrink-0 transition-colors duration-150 ${
                   active === id
@@ -720,17 +712,13 @@ export function DocsPage() {
                 title={t("docs.section_overview")}
                 subtitle="BabiesIQ gives you programmatic access to YouTube audio & video streaming."
               />
-              <p className="text-sm text-muted-foreground font-body leading-relaxed mb-4">
-                BabiesIQ is a REST API service that lets you search YouTube,
-                extract audio and video stream URLs, apply 30+ equalizer
-                presets, and stream with seek support. All via simple GET
-                requests to{" "}
+              <p className="text-sm text-muted-foreground font-body leading-relaxed mb-4"><UiCopy>{"BabiesIQ is a REST API service that lets you search YouTube, extract audio and video stream URLs, apply 30+ equalizer presets, and stream with seek support. All via simple GET requests to"}</UiCopy>{" "}
                 <code className="font-mono text-primary text-xs">
                   {base}/api
                 </code>
                 .
               </p>
-              <SubHeading title="Quick Start" />
+              <SubHeading title={t("Quick Start", { ns: "copy", keySeparator: false, nsSeparator: false, defaultValue: "Quick Start" })} />
               <CopyableCode
                 lang="bash"
                 code={`# 1. Get your API key from the dashboard after signup
@@ -760,23 +748,19 @@ curl "${base}/api/stream/audio_JGwWNGJdvx8?token=tok_xxx&eq=bass_boost&api=YOUR_
                 title={t("docs.section_auth")}
                 subtitle="Every request requires your API key."
               />
-              <p className="text-sm text-muted-foreground font-body leading-relaxed mb-4">
-                Include your API key in every request using the{" "}
-                <code className="font-mono text-primary text-xs">?api=</code>{" "}
-                query parameter, or via the{" "}
+              <p className="text-sm text-muted-foreground font-body leading-relaxed mb-4"><UiCopy>{"Include your API key in every request using the"}</UiCopy>{" "}
+                <code className="font-mono text-primary text-xs">?api=</code>{" "}<UiCopy>{"query parameter, or via the"}</UiCopy>{" "}
                 <code className="font-mono text-primary text-xs">
                   x-api-key
-                </code>{" "}
-                header.
-              </p>
+                </code>{" "}<UiCopy>{"header."}</UiCopy></p>
 
-              <SubHeading title="Method 1 — Query parameter (recommended)" />
+              <SubHeading title={t("Method 1 — Query parameter (recommended)", { ns: "copy", keySeparator: false, nsSeparator: false, defaultValue: "Method 1 — Query parameter (recommended)" })} />
               <CopyableCode
                 lang="bash"
                 code={`curl "${base}/api/search?q=lofi&api=YOUR_KEY"`}
               />
 
-              <SubHeading title="Method 2 — Header" />
+              <SubHeading title={t("Method 2 — Header", { ns: "copy", keySeparator: false, nsSeparator: false, defaultValue: "Method 2 — Header" })} />
               <CopyableCode
                 lang="bash"
                 code={`curl "${base}/api/search?q=lofi" \\
@@ -786,14 +770,8 @@ curl "${base}/api/stream/audio_JGwWNGJdvx8?token=tok_xxx&eq=bass_boost&api=YOUR_
               <div className="mt-5 flex gap-3 p-4 rounded-lg border border-yellow-500/20 bg-yellow-500/5">
                 <AlertTriangle className="w-4 h-4 text-yellow-400 flex-shrink-0 mt-0.5" />
                 <div>
-                  <p className="text-xs font-display font-semibold text-yellow-400 mb-0.5">
-                    Keep your API key secret
-                  </p>
-                  <p className="text-xs text-muted-foreground font-body leading-relaxed">
-                    Never expose your key in client-side code or public repos.
-                    Regenerate it immediately if compromised — the old key will
-                    be automatically revoked.
-                  </p>
+                  <p className="text-xs font-display font-semibold text-yellow-400 mb-0.5"><UiCopy>{"Keep your API key secret"}</UiCopy></p>
+                  <p className="text-xs text-muted-foreground font-body leading-relaxed"><UiCopy>{"Never expose your key in client-side code or public repos. Regenerate it immediately if compromised — the old key will be automatically revoked."}</UiCopy></p>
                 </div>
               </div>
             </motion.section>
@@ -805,6 +783,12 @@ curl "${base}/api/stream/audio_JGwWNGJdvx8?token=tok_xxx&eq=bass_boost&api=YOUR_
                 title={t("docs.section_endpoints")}
                 subtitle="Click any endpoint to see parameters and examples."
               />
+              <nav aria-label={t("Endpoint categories", { ns: "copy", keySeparator: false, nsSeparator: false, defaultValue: "Endpoint categories" })} className="spotlight-list flex flex-wrap gap-2">
+                <a className="rounded-lg border border-border px-3 py-1.5 text-xs text-primary hover:bg-muted" href="#search-endpoints"><UiCopy>{"Search"}</UiCopy></a>
+                <a className="rounded-lg border border-border px-3 py-1.5 text-xs text-primary hover:bg-muted" href="#audio-video-endpoints"><UiCopy>{"Audio & video"}</UiCopy></a>
+                <a className="rounded-lg border border-border px-3 py-1.5 text-xs text-primary hover:bg-muted" href="#streaming-endpoints"><UiCopy>{"Streaming & playback"}</UiCopy></a>
+              </nav>
+              <h3 id="search-endpoints" className="mt-5 mb-2 scroll-mt-28 text-sm font-semibold text-foreground"><UiCopy>{"Search"}</UiCopy></h3>
               <EndpointBlock
                 method="GET"
                 path="/api/search"
@@ -827,6 +811,7 @@ curl "${base}/api/stream/audio_JGwWNGJdvx8?token=tok_xxx&eq=bass_boost&api=YOUR_
 }`}
                 index={1}
               />
+              <h3 id="audio-video-endpoints" className="mt-5 mb-2 scroll-mt-28 text-sm font-semibold text-foreground"><UiCopy>{"Audio & video"}</UiCopy></h3>
               <EndpointBlock
                 method="GET"
                 path="/api/song"
@@ -868,6 +853,7 @@ curl "${base}/api/stream/audio_JGwWNGJdvx8?token=tok_xxx&eq=bass_boost&api=YOUR_
 }`}
                 index={3}
               />
+              <h3 id="streaming-endpoints" className="mt-5 mb-2 scroll-mt-28 text-sm font-semibold text-foreground"><UiCopy>{"Streaming & playback"}</UiCopy></h3>
               <EndpointBlock
                 method="GET"
                 path="/api/stream/{file_id}"
@@ -956,13 +942,9 @@ curl "${base}/api/stream/audio_JGwWNGJdvx8?token=tok_xxx&eq=bass_boost&api=YOUR_
                 ))}
               </div>
 
-              <p className="mt-3 text-xs text-muted-foreground font-body">
-                Exceeding your daily limit returns a{" "}
-                <code className="font-mono text-primary">429</code> error.
-                Upgrade your plan for higher limits.{" "}
-                <Link to="/pricing" className="text-primary hover:underline">
-                  View pricing →
-                </Link>
+              <p className="mt-3 text-xs text-muted-foreground font-body"><UiCopy>{"Exceeding your daily limit returns a"}</UiCopy>{" "}
+                <code className="font-mono text-primary">429</code>{" "}<UiCopy>{"error. Upgrade your plan for higher limits."}</UiCopy>{" "}
+                <Link to="/pricing" className="text-primary hover:underline"><UiCopy>{"View pricing →"}</UiCopy></Link>
               </p>
             </section>
 
@@ -973,13 +955,10 @@ curl "${base}/api/stream/audio_JGwWNGJdvx8?token=tok_xxx&eq=bass_boost&api=YOUR_
                 title={t("docs.section_eq_presets")}
                 subtitle="Pass any preset name as the eq parameter in /api/stream."
               />
-              <p className="text-sm text-muted-foreground font-body leading-relaxed mb-5">
-                Apply audio equalizer effects in real-time during streaming. Use
-                the{" "}
+              <p className="text-sm text-muted-foreground font-body leading-relaxed mb-5"><UiCopy>{"Apply audio equalizer effects in real-time during streaming. Use the"}</UiCopy>{" "}
                 <code className="font-mono text-primary text-xs">
                   eq=preset_name
-                </code>{" "}
-                parameter. Default is{" "}
+                </code>{" "}<UiCopy>{"parameter. Default is"}</UiCopy>{" "}
                 <code className="font-mono text-primary text-xs">normal</code>.
               </p>
               <div
@@ -1053,7 +1032,7 @@ curl "${base}/api/stream/audio_JGwWNGJdvx8?token=tok_xxx&eq=bass_boost&api=YOUR_
             <section className="mb-8 rounded-2xl border border-border bg-card p-4 sm:p-6" data-ocid="docs.sdk.section">
               <SectionHeading
                 id="sdk"
-                title="SDKs & Libraries"
+                title={t("SDKs & Libraries", { ns: "copy", keySeparator: false, nsSeparator: false, defaultValue: "SDKs & Libraries" })}
                 subtitle="Official client libraries for popular languages — zero boilerplate, typed responses."
               />
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
@@ -1163,16 +1142,12 @@ echo $song->streamUrl;`,
                           rel="noopener noreferrer"
                           className="flex items-center gap-1 text-[11px] text-primary hover:text-primary/80 transition-colors font-medium"
                         >
-                          <Download className="w-3 h-3" />
-                          Source
-                        </a>
+                          <Download className="w-3 h-3" /><UiCopy>{"Source"}</UiCopy></a>
                       </div>
                       <CopyableCode code={sdk.install} lang="bash" />
                       <details className="group">
                         <summary className="text-[11px] text-muted-foreground cursor-pointer hover:text-foreground transition-colors select-none list-none flex items-center gap-1">
-                          <Code2 className="w-3 h-3" />
-                          Quick example
-                          <ChevronDown className="w-3 h-3 group-open:rotate-180 transition-transform duration-200" />
+                          <Code2 className="w-3 h-3" /><UiCopy>{"Quick example"}</UiCopy><ChevronDown className="w-3 h-3 group-open:rotate-180 transition-transform duration-200" />
                         </summary>
                         <div className="mt-2">
                           <CopyableCode code={sdk.usage} lang={sdk.lang.toLowerCase().split("/")[0].trim()} />
@@ -1184,13 +1159,8 @@ echo $song->streamUrl;`,
               </div>
               <div className="rounded-xl border border-border bg-muted/20 p-4 flex items-start gap-3">
                 <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
-                <p className="text-xs text-muted-foreground">
-                  All SDKs are open source and maintained in the{" "}
-                  <a href="https://github.com/BabiesIQ/_metaAPI" className="text-primary hover:underline" target="_blank" rel="noopener noreferrer">
-                    BabiesIQ/_metaAPI repository
-                  </a>
-                  . Community contributions welcome.
-                </p>
+                <p className="text-xs text-muted-foreground"><UiCopy>{"All SDKs are open source and maintained in the"}</UiCopy>{" "}
+                  <a href="https://github.com/BabiesIQ/_metaAPI" className="text-primary hover:underline" target="_blank" rel="noopener noreferrer"><UiCopy>{"BabiesIQ/_metaAPI repository"}</UiCopy></a><UiCopy>{". Community contributions welcome."}</UiCopy></p>
               </div>
             </section>
 
@@ -1198,7 +1168,7 @@ echo $song->streamUrl;`,
             <section className="mb-8 rounded-2xl border border-border bg-card p-4 sm:p-6" data-ocid="docs.cli.section">
               <SectionHeading
                 id="cli"
-                title="CLI Tool"
+                title={t("CLI Tool", { ns: "copy", keySeparator: false, nsSeparator: false, defaultValue: "CLI Tool" })}
                 subtitle="Use BabiesIQ directly from your terminal — search, download, and stream without writing any code."
               />
               <div className="mb-5 rounded-xl border border-border bg-card overflow-hidden">
@@ -1208,7 +1178,7 @@ echo $song->streamUrl;`,
                     <div className="w-2.5 h-2.5 rounded-full bg-yellow-500/60" />
                     <div className="w-2.5 h-2.5 rounded-full bg-green-500/60" />
                   </div>
-                  <span className="text-[10px] font-mono text-muted-foreground ml-2">Terminal</span>
+                  <span className="text-[10px] font-mono text-muted-foreground ml-2"><UiCopy>{"Terminal"}</UiCopy></span>
                 </div>
                 <div className="p-4 space-y-4">
                   {[
@@ -1279,7 +1249,7 @@ babiesiq song JGwWNGJdvx8 --stream-url | xargs ffmpeg -i - output.ogg`,
                     </div>
                     <div>
                       <p className="text-xs font-semibold text-foreground">{title}</p>
-                      <p className="text-[11px] text-muted-foreground mt-0.5 leading-relaxed">{desc}</p>
+                      <p className="text-[11px] text-muted-foreground mt-0.5 leading-relaxed"><UiCopy>{desc}</UiCopy></p>
                     </div>
                   </div>
                 ))}

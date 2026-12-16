@@ -1,3 +1,4 @@
+import { UiCopy } from "@/components/UiCopy";
 import { useAuth } from "@/hooks/useAuth";
 import { isTestMode } from "@/lib/config";
 import type { MeResponse } from "@/types/index";
@@ -51,9 +52,7 @@ export function ProtectedRoute({ children }: ProtectedRouteProps) {
       >
         <div className="flex flex-col items-center gap-4">
           <div className="w-8 h-8 border-2 border-primary border-t-transparent rounded-full animate-spin" />
-          <p className="text-sm text-muted-foreground font-body">
-            Checking session…
-          </p>
+          <p className="text-sm text-muted-foreground font-body"><UiCopy>{"Checking session…"}</UiCopy></p>
         </div>
       </div>
     );
@@ -63,15 +62,13 @@ export function ProtectedRoute({ children }: ProtectedRouteProps) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background px-4">
         <div className="max-w-md space-y-4 text-center" role="alert">
-          <h1 className="text-lg font-semibold">Could not verify your session</h1>
+          <h1 className="text-lg font-semibold"><UiCopy>{"Could not verify your session"}</UiCopy></h1>
           <p className="text-sm text-muted-foreground">{authError}</p>
           <button
             type="button"
             onClick={() => void initialize()}
             className="rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground"
-          >
-            Retry
-          </button>
+          ><UiCopy>{"Retry"}</UiCopy></button>
         </div>
       </div>
     );

@@ -1,3 +1,4 @@
+import { UiCopy } from "@/components/UiCopy";
 import { DashboardLayout } from "@/components/DashboardLayout";
 import { ProtectedRoute } from "@/components/ProtectedRoute";
 import { Badge } from "@/components/ui/badge";
@@ -111,8 +112,7 @@ function KeyRow({
             )}
           </button>
         </div>
-        <div className="text-xs text-muted-foreground font-body">
-          Created: {formatDate(apiKey.created_at)}
+        <div className="text-xs text-muted-foreground font-body"><UiCopy>{"Created:"}</UiCopy>{" "}{formatDate(apiKey.created_at)}
         </div>
       </div>
       {apiKey.status === "active" && (
@@ -129,9 +129,7 @@ function KeyRow({
               <Check className="w-3.5 h-3.5 mr-1.5 text-primary" />
             ) : (
               <Copy className="w-3.5 h-3.5 mr-1.5" />
-            )}
-            Copy
-          </Button>
+            )}<UiCopy>{"Copy"}</UiCopy></Button>
           <Button
             type="button"
             variant="outline"
@@ -140,9 +138,7 @@ function KeyRow({
             className="h-8 px-3 text-xs border-destructive/40 text-destructive hover:bg-destructive/10"
             data-ocid={`keys.revoke_button.${index}`}
           >
-            <RotateCcw className="w-3.5 h-3.5 mr-1.5" />
-            Revoke
-          </Button>
+            <RotateCcw className="w-3.5 h-3.5 mr-1.5" /><UiCopy>{"Revoke"}</UiCopy></Button>
         </div>
       )}
     </div>
@@ -227,12 +223,8 @@ function DashboardKeysContent() {
     <div className="space-y-6" data-ocid="keys.page">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-display font-bold text-foreground">
-            API Keys
-          </h1>
-          <p className="text-sm text-muted-foreground font-body mt-1">
-            Manage your API access tokens
-          </p>
+          <h1 className="text-2xl font-display font-bold text-foreground"><UiCopy>{"API Keys"}</UiCopy></h1>
+          <p className="text-sm text-muted-foreground font-body mt-1"><UiCopy>{"Manage your API access tokens"}</UiCopy></p>
         </div>
         <Button
           type="button"
@@ -247,9 +239,7 @@ function DashboardKeysContent() {
 
       <Card className="bg-card border-border">
         <CardHeader className="pb-3">
-          <CardTitle className="text-base font-display">
-            Your API Keys
-          </CardTitle>
+          <CardTitle className="text-base font-display"><UiCopy>{"Your API Keys"}</UiCopy></CardTitle>
           <CardDescription className="font-body">
             {isLoading
               ? "Loading…"
@@ -291,9 +281,7 @@ function DashboardKeysContent() {
                 onClick={() => setShowConfirmGenerate(true)}
                 data-ocid="keys.empty_generate.button"
               >
-                <Plus className="w-4 h-4 mr-2" />
-                Generate Key
-              </Button>
+                <Plus className="w-4 h-4 mr-2" /><UiCopy>{"Generate Key"}</UiCopy></Button>
             </div>
           )}
         </CardContent>
@@ -356,8 +344,7 @@ function DashboardKeysContent() {
               </p>
             )}
             <p className="text-xs text-muted-foreground">
-              {appName.trim().length}/100 characters
-            </p>
+              {appName.trim().length}<UiCopy>{"/100 characters"}</UiCopy></p>
           </div>
 
           <DialogFooter>
@@ -409,9 +396,7 @@ function DashboardKeysContent() {
               {revokeTarget?.application_name ? (
                 <>
                   {t("api_keys_page.revoke_confirm_named_pre")}{" "}
-                  <span className="font-semibold text-foreground">
-                    &ldquo;{revokeTarget.application_name}&rdquo;
-                  </span>
+                  <span className="font-semibold text-foreground">&ldquo;{revokeTarget.application_name}&rdquo;</span>
                   {t("api_keys_page.revoke_confirm_named_post")}
                 </>
               ) : (

@@ -1,3 +1,4 @@
+import { UiCopy } from "@/components/UiCopy";
 import { Link, useRouter } from "@tanstack/react-router";
 import { motion } from "motion/react";
 import { useEffect } from "react";
@@ -49,7 +50,7 @@ export function PasswordSuccessPage() {
               className="w-10 h-10 text-emerald-500"
               strokeLinecap="round"
               strokeLinejoin="round"
-              aria-label="Success"
+              aria-label={t("Success", { ns: "copy", keySeparator: false, nsSeparator: false, defaultValue: "Success" })}
               role="img"
             >
               <motion.path
@@ -75,9 +76,7 @@ export function PasswordSuccessPage() {
           <p className="text-sm text-muted-foreground leading-relaxed">
             {t("auth.pwd_success_desc")}
           </p>
-          <p className="text-xs text-muted-foreground/60 mt-2">
-            Redirecting in a few seconds…
-          </p>
+          <p className="text-xs text-muted-foreground/60 mt-2"><UiCopy>{"Redirecting in a few seconds…"}</UiCopy></p>
         </motion.div>
 
         <motion.div

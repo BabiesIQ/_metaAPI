@@ -1,3 +1,4 @@
+import { UiCopy } from "@/components/UiCopy";
 import { Link, useRouter, useSearch } from "@tanstack/react-router";
 import { Mail, ShieldCheck } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
@@ -255,7 +256,7 @@ export function VerifyOtpPage() {
               {/* OTP digit boxes */}
               <div className="space-y-2">
                 <fieldset className="flex gap-2 justify-center">
-                  <legend className="sr-only">One-time password</legend>
+                  <legend className="sr-only"><UiCopy>{"One-time password"}</UiCopy></legend>
                   {digits.map((digit, i) => {
                     const posName =
                       (

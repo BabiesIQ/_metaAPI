@@ -1,10 +1,13 @@
+import { UiCopy } from "@/components/UiCopy";
 import { Toaster } from "@/components/ui/sonner";
+import { MetaLogo } from "@/components/MetaIcon";
 import {
   Outlet,
   RouterProvider,
   createRootRoute,
   createRoute,
   createRouter,
+  useLocation,
 } from "@tanstack/react-router";
 import { lazy, Suspense, useEffect } from "react";
 import { isChunkLoadError, recoverChunk } from "@/lib/chunk-recovery";
@@ -171,7 +174,7 @@ function RouteLoading() {
     <div className="min-h-[50vh] flex items-center justify-center bg-background">
       <div className="flex flex-col items-center gap-3" role="status" aria-live="polite">
         <div className="w-7 h-7 border-2 border-primary border-t-transparent rounded-full animate-spin" />
-        <p className="text-sm text-muted-foreground">Loading page…</p>
+        <p className="text-sm text-muted-foreground"><UiCopy>{"Loading page…"}</UiCopy></p>
       </div>
     </div>
   );
@@ -199,9 +202,7 @@ function NotFoundPage() {
           transition={{ duration: 0.55, ease: "easeOut" }}
           className="mb-5 inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.22em] text-primary"
         >
-          <span className="h-1.5 w-1.5 rounded-full bg-primary animate-pulse" />
-          404 · Path not found
-        </motion.div>
+          <span className="h-1.5 w-1.5 rounded-full bg-primary animate-pulse" /><UiCopy>{"404 · Page not found"}</UiCopy></motion.div>
 
         <motion.div
           initial={{ opacity: 0, scale: 0.88, y: 18 }}
@@ -336,35 +337,26 @@ function NotFoundPage() {
           animate={{ opacity: 1 }}
           transition={{ delay: 0.28, duration: 0.45 }}
           className="mb-3 text-sm font-medium uppercase tracking-[0.28em] text-muted-foreground"
-        >
-          A tiny navigation boo-boo
-        </motion.p>
+        ><UiCopy>{"Page not found"}</UiCopy></motion.p>
         <motion.h1
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.34, duration: 0.45 }}
           className="font-display text-4xl font-bold tracking-tight text-foreground sm:text-5xl"
-        >
-          Oops, baby found nothing!
-        </motion.h1>
+        ><UiCopy>{"We couldn’t find that page."}</UiCopy></motion.h1>
         <motion.p
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.4, duration: 0.45 }}
           className="mt-4 max-w-lg text-base leading-7 text-muted-foreground sm:text-lg"
-        >
-          The path you requested was not found. The little one is crying, but
-          we can get you safely back to BabiesIQ.
-        </motion.p>
+        ><UiCopy>{"The path you requested was not found. The little one is crying, but we can get you safely back to BabiesIQ."}</UiCopy></motion.p>
         <motion.a
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.48, duration: 0.45 }}
-          href="/"
+          href={import.meta.env.BASE_URL}
           className="group mt-8 inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-primary px-7 py-3 text-sm font-bold text-primary-foreground shadow-lg shadow-primary/20 transition-all hover:-translate-y-0.5 hover:shadow-xl hover:shadow-primary/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-        >
-          Go to home
-          <span
+        ><UiCopy>{"Go to home"}</UiCopy><span
             aria-hidden="true"
             className="text-lg transition-transform duration-200 group-hover:translate-x-1"
           >
@@ -380,6 +372,17 @@ function NotFoundPage() {
 
 function RootComponent() {
   const { initialize } = useAuth();
+  const pathname = useLocation({ select: location => location.pathname });
+  const combined = document.documentElement.dataset.platformService === "music";
+  const path = pathname.replace(/^\/music(?=\/)/, "");
+  const accountMode = path === "/signup" ? "signup" : path === "/signin" || path === "/login" ? "login" : "";
+  const content = (
+    <AnimatePresence mode="wait">
+      <Suspense fallback={<RouteLoading />}>
+        <Outlet />
+      </Suspense>
+    </AnimatePresence>
+  );
 
   useEffect(() => {
     initialize();
@@ -389,11 +392,20 @@ function RootComponent() {
   return (
     <>
       <AnnouncementBar />
-      <AnimatePresence mode="wait">
-        <Suspense fallback={<RouteLoading />}>
-          <Outlet />
-        </Suspense>
-      </AnimatePresence>
+      {combined && accountMode ? (
+        <div className="platform-auth-stage">
+          <div className="platform-auth-card" data-auth-mode={accountMode}>
+            <div className="platform-auth-form">{content}</div>
+            <aside className="platform-auth-panel" aria-label="BabiesIQ Music API">
+              <div className="platform-auth-brand">
+                <MetaLogo size={44} />
+                <span>BabiesIQ Music API</span>
+                <strong><UiCopy>{accountMode === "signup" ? "Bring music to your app." : "Back to your API workspace."}</UiCopy></strong>
+              </div>
+            </aside>
+          </div>
+        </div>
+      ) : content}
       <Toaster position="top-right" richColors />
       <CookieConsent />
     </>
@@ -528,7 +540,7 @@ function RouteError({ error }: { error: Error }) {
   );
 }
 
-const router = createRouter({ routeTree, defaultErrorComponent: RouteError });
+const router = createRouter({ routeTree, basepath: import.meta.env.BASE_URL, defaultErrorComponent: RouteError });
 
 declare module "@tanstack/react-router" {
   interface Register {
@@ -539,6 +551,16 @@ declare module "@tanstack/react-router" {
 const GITHUB_URL = "https://github.com/BabiesIQ/_metaAPI";
 
 export default function App() {
+  useEffect(() => {
+    if (window.parent === window) return;
+    const open = (event: Event) => {
+      const { detail } = event as CustomEvent<{ href: string; replace: boolean }>;
+      void router.navigate(detail);
+    };
+    window.addEventListener("babiesiq:navigate", open);
+    window.dispatchEvent(new Event("babiesiq:router-ready"));
+    return () => window.removeEventListener("babiesiq:navigate", open);
+  }, []);
   return (
     <>
       <RouterProvider router={router} />

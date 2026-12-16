@@ -73,9 +73,7 @@ function seoHtml(pathname) {
   html = replaceMeta(html, "name", "twitter:description", description);
   html = replaceMeta(html, "name", "twitter:image", DEFAULT_OG_IMAGE);
 
-  const icon = page
-    ? "data:image/svg+xml," + encodeURIComponent(page.iconSvg)
-    : "/favicon.svg";
+  const icon = "/" + (page?.iconPath ?? "favicon.svg");
   html = replaceWholeHeadTag(
     html,
     '<link rel="icon" type="image/svg+xml"',

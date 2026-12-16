@@ -37,8 +37,8 @@ const STATUS_STYLES: Record<InvoiceStatus, string> = {
 
 const PAGE_SIZE = 10;
 
-function formatDate(dateStr: string) {
-  return new Date(dateStr).toLocaleDateString("en-IN", {
+function formatDate(dateStr: string, locale: string) {
+  return new Date(dateStr).toLocaleDateString(locale, {
     day: "2-digit",
     month: "short",
     year: "numeric",
@@ -90,7 +90,7 @@ function MobileSkeleton() {
 }
 
 export function InvoicesPage() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [page, setPage] = useState(1);
 
   const { data: invoices = [], isLoading } = useQuery<Invoice[]>({
@@ -169,7 +169,7 @@ export function InvoicesPage() {
                   },
                   {
                     label: t("invoices.total_spend"),
-                    value: `₹${totalSpend.toLocaleString("en-IN")}`,
+                    value: `₹${totalSpend.toLocaleString(i18n.language)}`,
                     icon: Receipt,
                     cls: "text-accent",
                   },
@@ -241,7 +241,7 @@ export function InvoicesPage() {
                             : t("invoices.month")}
                         </TableCell>
                         <TableCell className="text-sm text-right font-mono py-4">
-                          ₹{inv.amount.toLocaleString("en-IN")}
+                          ₹{inv.amount.toLocaleString(i18n.language)}
                           <span className="text-xs text-muted-foreground ml-1">
                             {inv.currency}
                           </span>
@@ -255,7 +255,7 @@ export function InvoicesPage() {
                           </Badge>
                         </TableCell>
                         <TableCell className="text-sm text-muted-foreground py-4">
-                          {formatDate(inv.created_at)}
+                          {formatDate(inv.created_at, i18n.language)}
                         </TableCell>
                         <TableCell className="text-right py-4">
                           {inv.status === "paid" ? (
@@ -323,12 +323,12 @@ export function InvoicesPage() {
                           {inv.months !== 1
                             ? t("invoices.months").toLowerCase()
                             : t("invoices.month")}{" "}
-                          · {formatDate(inv.created_at)}
+                          · {formatDate(inv.created_at, i18n.language)}
                         </p>
                       </div>
                       <div className="text-right">
                         <p className="text-base font-mono font-bold text-foreground">
-                          ₹{inv.amount.toLocaleString("en-IN")}
+                          ₹{inv.amount.toLocaleString(i18n.language)}
                         </p>
                         {inv.status === "paid" && (
                           <a

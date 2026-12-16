@@ -1,3 +1,4 @@
+import { UiCopy } from "@/components/UiCopy";
 import { Slot } from "@radix-ui/react-slot";
 import { ChevronRight, MoreHorizontal } from "lucide-react";
 import type * as React from "react";
@@ -92,7 +93,7 @@ function BreadcrumbEllipsis({
       {...props}
     >
       <MoreHorizontal className="size-4" />
-      <span className="sr-only">More</span>
+      <span className="sr-only"><UiCopy>{"More"}</UiCopy></span>
     </span>
   );
 }

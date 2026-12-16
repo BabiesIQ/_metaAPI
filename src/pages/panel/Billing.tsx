@@ -1,3 +1,4 @@
+import { UiCopy } from "@/components/UiCopy";
 import { MetaIcon } from "@/components/MetaIcon";
 import { DashboardLayout } from "@/components/DashboardLayout";
 import { PageTransition } from "@/components/PageTransition";
@@ -177,7 +178,7 @@ export default function BillingPage() {
             <motion.div initial={{ opacity: 0, y: -16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }} className="text-center">
               <p className="text-xs font-mono text-primary uppercase tracking-widest mb-2">{t("billing.subscription")}</p>
               <h1 className="text-3xl font-semibold text-foreground font-display mb-2 flex flex-wrap items-center gap-3 tracking-tight justify-center"><MetaIcon name="billing" size={44} />{t("billing.upgrade_title")}</h1>
-              <p className="text-sm text-muted-foreground max-w-md mx-auto">Scale your audio & video streaming API. Instant activation, cancel anytime.</p>
+              <p className="text-sm text-muted-foreground max-w-md mx-auto"><UiCopy>{"Scale your audio & video streaming API. Instant activation, cancel anytime."}</UiCopy></p>
             </motion.div>
 
             {/* Current plan banner */}
@@ -190,8 +191,7 @@ export default function BillingPage() {
                 <div className="flex-1">
                   <p className="text-sm font-semibold">{t("billing.current_plan")}: <span className="text-primary">{PLAN_LABEL[currentPlan] ?? currentPlan}</span></p>
                   {futureSubs.length > 0 && (
-                    <p className="text-xs text-muted-foreground mt-0.5">
-                      Active until {new Date(futureSubs[futureSubs.length - 1].end_at).toLocaleDateString()}
+                    <p className="text-xs text-muted-foreground mt-0.5"><UiCopy>{"Active until"}</UiCopy>{" "}{new Date(futureSubs[futureSubs.length - 1].end_at).toLocaleDateString()}
                       {futureSubs.length > 1 && ` · ${futureSubs.length} subscriptions queued`}
                     </p>
                   )}
@@ -208,7 +208,7 @@ export default function BillingPage() {
                   <Clock className="w-4 h-4 text-amber-400 mt-0.5 shrink-0" />
                   <div>
                     <p className="text-sm font-medium text-amber-400">{t("billing.queue_title")}</p>
-                    <p className="text-xs text-muted-foreground mt-0.5">New purchases will extend your access beyond your current expiry.</p>
+                    <p className="text-xs text-muted-foreground mt-0.5"><UiCopy>{"New purchases will extend your access beyond your current expiry."}</UiCopy></p>
                     <div className="mt-2 space-y-1">
                       {futureSubs.map((s, i) => (
                         <div key={i} className="flex items-center gap-2 text-xs">
@@ -232,7 +232,7 @@ export default function BillingPage() {
                   className={cn("px-5 py-2 rounded-lg text-sm font-medium transition-all capitalize",
                     billing === c ? "bg-card text-foreground shadow-sm border border-border" : "text-muted-foreground hover:text-foreground")}>
                   {c}
-                  {c === "yearly" && <span className="ml-1.5 text-[10px] font-bold text-emerald-400 bg-emerald-400/10 px-1.5 py-0.5 rounded-full">SAVE 30%</span>}
+                  {c === "yearly" && <span className="ml-1.5 text-[10px] font-bold text-emerald-400 bg-emerald-400/10 px-1.5 py-0.5 rounded-full"><UiCopy>{"SAVE 30%"}</UiCopy></span>}
                 </button>
               ))}
             </motion.div>
@@ -247,7 +247,7 @@ export default function BillingPage() {
                       className={cn("relative px-4 py-2 rounded-xl text-sm font-medium transition-all border",
                         duration === d.value ? "bg-primary text-primary-foreground border-primary shadow-sm" : "bg-muted/30 text-muted-foreground border-border hover:border-primary/40")}>
                       {t(d.labelKey)}
-                      {d.best && <span className="absolute -top-2 -right-2 text-[9px] bg-amber-400 text-black px-1.5 rounded-full font-bold leading-5">BEST</span>}
+                      {d.best && <span className="absolute -top-2 -right-2 text-[9px] bg-amber-400 text-black px-1.5 rounded-full font-bold leading-5"><UiCopy>{"BEST"}</UiCopy></span>}
                     </button>
                   ))}
                 </motion.div>
@@ -280,13 +280,13 @@ export default function BillingPage() {
                             <PlanIcon className={cn("w-4 h-4", plan.highlight ? "text-white" : "text-muted-foreground")} />
                           </div>
                           <h3 className={cn("font-bold text-base font-display", plan.highlight ? "text-primary" : "text-foreground")}>{plan.name}</h3>
-                          {isCurrentPlan && <Badge variant="outline" className="ml-auto text-[10px] text-muted-foreground">Current</Badge>}
+                          {isCurrentPlan && <Badge variant="outline" className="ml-auto text-[10px] text-muted-foreground"><UiCopy>{"Current"}</UiCopy></Badge>}
                         </div>
                         <AnimatePresence mode="wait">
                           <motion.div key={`${billing}-${effectiveDuration}`} initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 4 }} transition={{ duration: 0.15 }}>
                             <div className="flex items-baseline gap-1.5 mb-1">
                               <span className="text-4xl font-extrabold text-foreground font-display">₹{displayPrice}</span>
-                              <span className="text-xs text-muted-foreground">/mo</span>
+                              <span className="text-xs text-muted-foreground"><UiCopy>{"/mo"}</UiCopy></span>
                               {billing === "yearly" && <span className="text-sm text-muted-foreground/60 line-through ml-1">₹{plan.monthlyPrice}</span>}
                             </div>
                             <p className="text-xs text-muted-foreground">
@@ -294,7 +294,7 @@ export default function BillingPage() {
                             </p>
                           </motion.div>
                         </AnimatePresence>
-                        <p className="text-xs text-muted-foreground mt-1.5">{plan.dailyLimit} API calls/day</p>
+                        <p className="text-xs text-muted-foreground mt-1.5">{plan.dailyLimit}{" "}<UiCopy>{"API calls/day"}</UiCopy></p>
                       </div>
                       <div className="border-t border-border mb-4" />
                       <ul className="space-y-2.5 flex-1 mb-5">
@@ -343,7 +343,7 @@ export default function BillingPage() {
               <div className="flex items-center justify-between">
                 <div>
                   <h2 className="text-lg font-bold text-foreground font-display">{t("billing.payment_history")}</h2>
-                  <p className="text-xs text-muted-foreground mt-0.5">{invoices.length} invoice{invoices.length !== 1 ? "s" : ""} total</p>
+                  <p className="text-xs text-muted-foreground mt-0.5">{invoices.length}{" "}<UiCopy>{"invoice"}</UiCopy>{invoices.length !== 1 ? "s" : ""}{" "}<UiCopy>{"total"}</UiCopy></p>
                 </div>
               </div>
 
@@ -351,7 +351,7 @@ export default function BillingPage() {
                 <div className="flex flex-col items-center justify-center py-12 bg-card border border-border rounded-2xl text-center">
                   <FileText className="w-10 h-10 text-muted-foreground/30 mb-3" />
                   <p className="text-sm text-muted-foreground">{t("billing.no_payments")}</p>
-                  <p className="text-xs text-muted-foreground/60 mt-1">Your invoices will appear here after your first purchase.</p>
+                  <p className="text-xs text-muted-foreground/60 mt-1"><UiCopy>{"Your invoices will appear here after your first purchase."}</UiCopy></p>
                 </div>
               ) : (
                 <>
@@ -381,7 +381,7 @@ export default function BillingPage() {
                         </div>
                         {/* Duration */}
                         <div>
-                          <span className="text-sm text-muted-foreground">{inv.months} month{inv.months > 1 ? "s" : ""}</span>
+                          <span className="text-sm text-muted-foreground">{inv.months}{" "}<UiCopy>{"month"}</UiCopy>{inv.months > 1 ? "s" : ""}</span>
                         </div>
                         {/* Amount */}
                         <div>

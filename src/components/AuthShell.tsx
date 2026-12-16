@@ -1,3 +1,4 @@
+import { UiCopy } from "@/components/UiCopy";
 import { MetaLogo } from "./MetaIcon";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { Link } from "@tanstack/react-router";
@@ -9,6 +10,7 @@ import { ThemeSwitcher } from "@/components/ThemeSwitcher";
 
 interface AuthShellProps {
   children: ReactNode;
+  accountForm?: boolean;
 }
 
 const features = [
@@ -29,8 +31,23 @@ const features = [
   },
 ];
 
-export function AuthShell({ children }: AuthShellProps) {
+export function AuthShell({ children, accountForm = false }: AuthShellProps) {
   const { t } = useTranslation();
+
+  if (accountForm && document.documentElement.dataset.platformService === "music") {
+    return (
+      <main className="platform-auth-form-body">
+        <div className="platform-auth-language"><LanguageSwitcher /></div>
+        {children}
+        <p className="mt-5 text-xs text-muted-foreground leading-relaxed">
+          {t("auth.by_continuing")}{" "}
+          <Link to="/terms" className="text-primary hover:underline">{t("footer.terms")}</Link>{" "}
+          {t("common.and")}{" "}
+          <Link to="/privacy" className="text-primary hover:underline">{t("footer.privacy")}</Link>.
+        </p>
+      </main>
+    );
+  }
 
   return (
     <div className="min-h-[100dvh] flex bg-background">
@@ -159,27 +176,25 @@ export function AuthShell({ children }: AuthShellProps) {
               </div>
               <div className="px-4 py-3 font-mono text-[11px] leading-relaxed">
                 <p>
-                  <span className="text-blue-400">const</span>{" "}
-                  <span className="text-white/80">response</span>{" "}
+                  <span className="text-blue-400"><UiCopy>{"const"}</UiCopy></span>{" "}
+                  <span className="text-white/80"><UiCopy>{"response"}</UiCopy></span>{" "}
                   <span className="text-white/50">=</span>{" "}
-                  <span className="text-yellow-400">await</span>{" "}
-                  <span className="text-white/80">fetch</span>
+                  <span className="text-yellow-400"><UiCopy>{"await"}</UiCopy></span>{" "}
+                  <span className="text-white/80"><UiCopy>{"fetch"}</UiCopy></span>
                   <span className="text-white/50">(</span>
                 </p>
                 <p className="pl-4">
-                  <span className="text-emerald-400">
-                    `https://api.babiesiq.tech/api/stream`
-                  </span>
+                  <span className="text-emerald-400"><UiCopy>{"`https://api.babiesiq.tech/api/stream`"}</UiCopy></span>
                   <span className="text-white/50">,</span>
                 </p>
                 <p className="pl-4">
                   <span className="text-white/50">{"{"}</span>{" "}
-                  <span className="text-blue-300">headers</span>
+                  <span className="text-blue-300"><UiCopy>{"headers"}</UiCopy></span>
                   <span className="text-white/50">:</span>{" "}
                   <span className="text-white/50">{"{"}</span>{" "}
-                  <span className="text-emerald-400">"X-API-Key"</span>
+                  <span className="text-emerald-400"><UiCopy>{"\"X-API-Key\""}</UiCopy></span>
                   <span className="text-white/50">:</span>{" "}
-                  <span className="text-orange-400">apiKey</span>{" "}
+                  <span className="text-orange-400"><UiCopy>{"apiKey"}</UiCopy></span>{" "}
                   <span className="text-white/50">{"}}"}</span>
                 </p>
                 <p>
@@ -263,14 +278,14 @@ export function AuthShell({ children }: AuthShellProps) {
             <p className="mt-5 text-xs text-muted-foreground text-center leading-relaxed">
               {t("auth.by_continuing")}{" "}
               <a
-                href="/terms"
+                href={import.meta.env.BASE_URL + "terms"}
                 className="text-primary hover:underline transition-colors"
               >
                 {t("footer.terms")}
               </a>{" "}
               {t("common.and")}{" "}
               <a
-                href="/privacy"
+                href={import.meta.env.BASE_URL + "privacy"}
                 className="text-primary hover:underline transition-colors"
               >
                 {t("footer.privacy")}

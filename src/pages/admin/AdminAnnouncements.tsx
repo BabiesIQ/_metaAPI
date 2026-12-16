@@ -1,3 +1,4 @@
+import { UiCopy } from "@/components/UiCopy";
 import { useState, useEffect, useCallback } from "react";
 import { AdminLayout } from "@/components/AdminLayout";
 import { Button } from "@/components/ui/button";
@@ -137,17 +138,13 @@ export function AdminAnnouncementsPage() {
       <div className="space-y-6">
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-2xl font-bold tracking-tight">Announcements</h1>
-            <p className="text-sm text-muted-foreground mt-1">
-              Publish announcements visible to all users on the platform.
-            </p>
+            <h1 className="text-2xl font-bold tracking-tight"><UiCopy>{"Announcements"}</UiCopy></h1>
+            <p className="text-sm text-muted-foreground mt-1"><UiCopy>{"Publish announcements visible to all users on the platform."}</UiCopy></p>
           </div>
           <Button onClick={openCreate}>
             <svg viewBox="0 0 20 20" fill="currentColor" className="w-4 h-4 mr-1.5">
               <path d="M10.75 4.75a.75.75 0 0 0-1.5 0v4.5h-4.5a.75.75 0 0 0 0 1.5h4.5v4.5a.75.75 0 0 0 1.5 0v-4.5h4.5a.75.75 0 0 0 0-1.5h-4.5v-4.5z" />
-            </svg>
-            New Announcement
-          </Button>
+            </svg><UiCopy>{"New Announcement"}</UiCopy></Button>
         </div>
 
         {/* Table */}
@@ -155,18 +152,16 @@ export function AdminAnnouncementsPage() {
           {loading ? (
             <div className="p-12 text-center text-muted-foreground">Loading...</div>
           ) : announcements.length === 0 ? (
-            <div className="p-12 text-center text-muted-foreground">
-              No announcements yet. Create one to get started.
-            </div>
+            <div className="p-12 text-center text-muted-foreground"><UiCopy>{"No announcements yet. Create one to get started."}</UiCopy></div>
           ) : (
             <table className="w-full text-sm">
               <thead className="border-b bg-muted/30">
                 <tr>
-                  <th className="text-left px-4 py-3 font-medium text-muted-foreground">Title</th>
-                  <th className="text-left px-4 py-3 font-medium text-muted-foreground hidden md:table-cell">Status</th>
-                  <th className="text-left px-4 py-3 font-medium text-muted-foreground hidden lg:table-cell">Views</th>
-                  <th className="text-left px-4 py-3 font-medium text-muted-foreground hidden lg:table-cell">Author</th>
-                  <th className="text-left px-4 py-3 font-medium text-muted-foreground">Actions</th>
+                  <th className="text-left px-4 py-3 font-medium text-muted-foreground"><UiCopy>{"Title"}</UiCopy></th>
+                  <th className="text-left px-4 py-3 font-medium text-muted-foreground hidden md:table-cell"><UiCopy>{"Status"}</UiCopy></th>
+                  <th className="text-left px-4 py-3 font-medium text-muted-foreground hidden lg:table-cell"><UiCopy>{"Views"}</UiCopy></th>
+                  <th className="text-left px-4 py-3 font-medium text-muted-foreground hidden lg:table-cell"><UiCopy>{"Author"}</UiCopy></th>
+                  <th className="text-left px-4 py-3 font-medium text-muted-foreground"><UiCopy>{"Actions"}</UiCopy></th>
                 </tr>
               </thead>
               <tbody className="divide-y">
@@ -196,15 +191,13 @@ export function AdminAnnouncementsPage() {
                     <td className="px-4 py-3 hidden lg:table-cell text-muted-foreground">{ann.author_name}</td>
                     <td className="px-4 py-3">
                       <div className="flex items-center gap-2">
-                        <Button variant="outline" size="sm" onClick={() => openEdit(ann)}>Edit</Button>
+                        <Button variant="outline" size="sm" onClick={() => openEdit(ann)}><UiCopy>{"Edit"}</UiCopy></Button>
                         {ann.status === "archived" ? (
-                          <Button variant="ghost" size="sm" onClick={() => handleRestore(ann)}>Restore</Button>
+                          <Button variant="ghost" size="sm" onClick={() => handleRestore(ann)}><UiCopy>{"Restore"}</UiCopy></Button>
                         ) : (
-                          <Button variant="ghost" size="sm" onClick={() => handleArchive(ann)}>Archive</Button>
+                          <Button variant="ghost" size="sm" onClick={() => handleArchive(ann)}><UiCopy>{"Archive"}</UiCopy></Button>
                         )}
-                        <Button variant="ghost" size="sm" className="text-red-400 hover:text-red-300" onClick={() => handleDelete(ann)}>
-                          Delete
-                        </Button>
+                        <Button variant="ghost" size="sm" className="text-red-400 hover:text-red-300" onClick={() => handleDelete(ann)}><UiCopy>{"Delete"}</UiCopy></Button>
                       </div>
                     </td>
                   </tr>
@@ -223,7 +216,7 @@ export function AdminAnnouncementsPage() {
           </DialogHeader>
           <div className="space-y-4 py-2">
             <div>
-              <Label>Title *</Label>
+              <Label><UiCopy>{"Title *"}</UiCopy></Label>
               <Input
                 className="mt-1"
                 placeholder="Announcement title"
@@ -232,7 +225,7 @@ export function AdminAnnouncementsPage() {
               />
             </div>
             <div>
-              <Label>Short Description</Label>
+              <Label><UiCopy>{"Short Description"}</UiCopy></Label>
               <Input
                 className="mt-1"
                 placeholder="Brief summary shown in the announcement bar"
@@ -241,7 +234,7 @@ export function AdminAnnouncementsPage() {
               />
             </div>
             <div>
-              <Label>Content (Markdown supported)</Label>
+              <Label><UiCopy>{"Content (Markdown supported)"}</UiCopy></Label>
               <Textarea
                 className="mt-1 font-mono text-sm min-h-[140px]"
                 placeholder="Write your announcement in Markdown..."
@@ -251,21 +244,21 @@ export function AdminAnnouncementsPage() {
             </div>
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <Label>Status</Label>
+                <Label><UiCopy>{"Status"}</UiCopy></Label>
                 <Select value={form.status} onValueChange={v => setForm(f => ({ ...f, status: v }))}>
                   <SelectTrigger className="mt-1">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="draft">Draft</SelectItem>
-                    <SelectItem value="published">Published</SelectItem>
-                    <SelectItem value="scheduled">Scheduled</SelectItem>
-                    <SelectItem value="archived">Archived</SelectItem>
+                    <SelectItem value="draft"><UiCopy>{"Draft"}</UiCopy></SelectItem>
+                    <SelectItem value="published"><UiCopy>{"Published"}</UiCopy></SelectItem>
+                    <SelectItem value="scheduled"><UiCopy>{"Scheduled"}</UiCopy></SelectItem>
+                    <SelectItem value="archived"><UiCopy>{"Archived"}</UiCopy></SelectItem>
                   </SelectContent>
                 </Select>
               </div>
               <div>
-                <Label>Tags (comma-separated)</Label>
+                <Label><UiCopy>{"Tags (comma-separated)"}</UiCopy></Label>
                 <Input
                   className="mt-1"
                   placeholder="update, feature, maintenance"
@@ -276,7 +269,7 @@ export function AdminAnnouncementsPage() {
             </div>
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <Label>Publish At (optional)</Label>
+                <Label><UiCopy>{"Publish At (optional)"}</UiCopy></Label>
                 <Input
                   className="mt-1"
                   type="datetime-local"
@@ -290,12 +283,12 @@ export function AdminAnnouncementsPage() {
                   checked={form.pinned}
                   onCheckedChange={v => setForm(f => ({ ...f, pinned: v }))}
                 />
-                <Label htmlFor="pinned">Pin this announcement</Label>
+                <Label htmlFor="pinned"><UiCopy>{"Pin this announcement"}</UiCopy></Label>
               </div>
             </div>
           </div>
           <DialogFooter>
-            <Button variant="outline" onClick={() => setModalOpen(false)}>Cancel</Button>
+            <Button variant="outline" onClick={() => setModalOpen(false)}><UiCopy>{"Cancel"}</UiCopy></Button>
             <Button onClick={handleSave} disabled={saving}>
               {saving ? "Saving..." : editTarget ? "Update" : "Publish"}
             </Button>

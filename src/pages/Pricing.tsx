@@ -1,3 +1,4 @@
+import { UiCopy } from "@/components/UiCopy";
 import { MetaIcon } from "@/components/MetaIcon";
 import { Layout } from "@/components/Layout";
 import { Badge } from "@/components/ui/badge";
@@ -331,16 +332,10 @@ export function PricingPage() {
             transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
           >
             <div className="inline-flex items-center gap-2 bg-primary/10 border border-primary/20 text-primary text-xs font-mono px-3 py-1.5 rounded-full mb-5">
-              <Zap className="w-3 h-3" />
-              Simple, transparent pricing
-            </div>
-            <h1 className="font-display font-semibold text-3xl sm:text-4xl lg:text-5xl text-foreground mb-5 leading-[1.08] tracking-tight">
-              Plans for every <span className="text-gradient">developer</span>
+              <Zap className="w-3 h-3" /><UiCopy>{"Simple, transparent pricing"}</UiCopy></div>
+            <h1 className="font-display font-semibold text-3xl sm:text-4xl lg:text-5xl text-foreground mb-5 leading-[1.08] tracking-tight"><UiCopy>{"Plans for every"}</UiCopy>{" "}<span className="text-gradient"><UiCopy>{"developer"}</UiCopy></span>
             </h1>
-            <p className="text-base md:text-lg text-muted-foreground font-body max-w-xl mx-auto leading-relaxed">
-              Start free, upgrade when you need more. All plans include all
-              endpoints and 30+ equalizer presets.
-            </p>
+            <p className="text-base md:text-lg text-muted-foreground font-body max-w-xl mx-auto leading-relaxed"><UiCopy>{"Start free, upgrade when you need more. All plans include all endpoints and 30+ equalizer presets."}</UiCopy></p>
             {/* Billing toggle — segmented pill control */}
             <motion.div
               className="flex flex-col items-center gap-3 mt-8"
@@ -369,9 +364,7 @@ export function PricingPage() {
                       ? "text-white"
                       : "text-muted-foreground hover:text-foreground"
                   }`}
-                >
-                  Monthly
-                </button>
+                ><UiCopy>{"Monthly"}</UiCopy></button>
                 <button
                   type="button"
                   onClick={() => setBilling("yearly")}
@@ -381,9 +374,7 @@ export function PricingPage() {
                       ? "text-white"
                       : "text-muted-foreground hover:text-foreground"
                   }`}
-                >
-                  Yearly
-                  <span
+                ><UiCopy>{"Yearly"}</UiCopy><span
                     className={`inline-flex items-center text-[10px] font-bold px-1.5 py-0.5 rounded-full transition-all duration-200 ${
                       billing === "yearly"
                         ? "bg-white/20 text-white"
@@ -402,9 +393,7 @@ export function PricingPage() {
                     exit={{ opacity: 0, y: -6 }}
                     transition={{ duration: 0.2 }}
                     className="text-xs text-emerald-500 font-body font-medium"
-                  >
-                    🎉 You save 30% with yearly billing
-                  </motion.p>
+                  ><UiCopy>{"🎉 You save 30% with yearly billing"}</UiCopy></motion.p>
                 )}
               </AnimatePresence>
             </motion.div>
@@ -463,21 +452,14 @@ export function PricingPage() {
             viewport={{ once: true, margin: "-80px" }}
             transition={{ duration: 0.5 }}
           >
-            <h2 className="font-display font-bold text-xl text-foreground mb-2">
-              Full Feature Comparison
-            </h2>
-            <p className="text-sm text-muted-foreground font-body">
-              All plans include the core API — upgrade for higher limits and
-              support.
-            </p>
+            <h2 className="font-display font-bold text-xl text-foreground mb-2"><UiCopy>{"Full Feature Comparison"}</UiCopy></h2>
+            <p className="text-sm text-muted-foreground font-body"><UiCopy>{"All plans include the core API — upgrade for higher limits and support."}</UiCopy></p>
           </motion.div>
           <div className="max-w-4xl mx-auto overflow-x-auto rounded-xl border border-border">
             <table className="w-full text-xs font-body min-w-[480px]">
               <thead>
                 <tr className="border-b border-border bg-card">
-                  <th className="text-left px-5 py-3 font-display font-semibold text-foreground text-[11px] uppercase tracking-wider">
-                    Feature
-                  </th>
+                  <th className="text-left px-5 py-3 font-display font-semibold text-foreground text-[11px] uppercase tracking-wider"><UiCopy>{"Feature"}</UiCopy></th>
                   {["Free", "Pro", "Pro Plus", "Business"].map((h) => (
                     <th
                       key={h}
@@ -527,15 +509,12 @@ export function PricingPage() {
               </tbody>
             </table>
           </div>
-          <p className="text-center mt-8 text-xs text-muted-foreground font-body">
-            All prices in INR. Yearly billing saves 30%.{" "}
+          <p className="text-center mt-8 text-xs text-muted-foreground font-body"><UiCopy>{"All prices in INR. Yearly billing saves 30%."}</UiCopy>{" "}
             <Link
               to="/contact"
               className="text-primary hover:underline underline-offset-4"
               data-ocid="pricing.comparison.contact_link"
-            >
-              Questions? Contact us.
-            </Link>
+            ><UiCopy>{"Questions? Contact us."}</UiCopy></Link>
           </p>
         </div>
       </section>
@@ -553,30 +532,21 @@ export function PricingPage() {
             viewport={{ once: true, margin: "-60px" }}
             transition={{ duration: 0.5 }}
           >
-            <p className="text-[11px] font-mono text-primary uppercase tracking-[0.18em] mb-2">
-              FAQ
-            </p>
-            <h2 className="font-display font-bold text-2xl text-foreground mb-2">
-              Frequently asked questions
-            </h2>
-            <p className="text-sm text-muted-foreground font-body">
-              Everything you need to know about BabiesIQ pricing.
-            </p>
+            <p className="text-[11px] font-mono text-primary uppercase tracking-[0.18em] mb-2"><UiCopy>{"FAQ"}</UiCopy></p>
+            <h2 className="font-display font-bold text-2xl text-foreground mb-2"><UiCopy>{"Frequently asked questions"}</UiCopy></h2>
+            <p className="text-sm text-muted-foreground font-body"><UiCopy>{"Everything you need to know about BabiesIQ pricing."}</UiCopy></p>
           </motion.div>
           <div className="space-y-3">
             {FAQS.map((faq, i) => (
               <FaqItem key={faq.q} q={faq.q} a={faq.a} index={i} />
             ))}
           </div>
-          <p className="text-center mt-8 text-sm text-muted-foreground font-body">
-            Still have questions?{" "}
+          <p className="text-center mt-8 text-sm text-muted-foreground font-body"><UiCopy>{"Still have questions?"}</UiCopy>{" "}
             <Link
               to="/contact"
               className="text-primary hover:underline underline-offset-4"
               data-ocid="pricing.faq.contact_link"
-            >
-              Contact our team →
-            </Link>
+            ><UiCopy>{"Contact our team →"}</UiCopy></Link>
           </p>
         </div>
       </section>
@@ -596,14 +566,8 @@ export function PricingPage() {
               <Shield className="w-8 h-8 text-primary" />
             </div>
             <div className="flex-1 text-center md:text-left">
-              <h2 className="font-display font-bold text-xl text-foreground mb-2">
-                30-Day Satisfaction Guarantee
-              </h2>
-              <p className="text-sm text-muted-foreground font-body leading-relaxed">
-                Not happy with BabiesIQ? Contact us within 30 days of your
-                purchase for a full refund — no questions asked. We stand behind
-                the quality of our service.
-              </p>
+              <h2 className="font-display font-bold text-xl text-foreground mb-2"><UiCopy>{"30-Day Satisfaction Guarantee"}</UiCopy></h2>
+              <p className="text-sm text-muted-foreground font-body leading-relaxed"><UiCopy>{"Not happy with BabiesIQ? Contact us within 30 days of your purchase for a full refund — no questions asked. We stand behind the quality of our service."}</UiCopy></p>
               <div className="mt-4 flex flex-wrap gap-4 text-xs text-muted-foreground font-body">
                 {[
                   "Instant activation",
@@ -619,9 +583,7 @@ export function PricingPage() {
               </div>
             </div>
             <Link to="/signup" className="shrink-0">
-              <Button className="gradient-primary text-white font-display font-semibold shadow-md shadow-primary/20 hover:opacity-90">
-                Start Free Today
-              </Button>
+              <Button className="gradient-primary text-white font-display font-semibold shadow-md shadow-primary/20 hover:opacity-90"><UiCopy>{"Start Free Today"}</UiCopy></Button>
             </Link>
           </div>
         </div>
@@ -699,9 +661,7 @@ function PlanCard({
           </h3>
           {plan.business ? (
             <div className="flex items-baseline gap-1 mb-1">
-              <span className="font-display font-extrabold text-3xl text-foreground">
-                Custom
-              </span>
+              <span className="font-display font-extrabold text-3xl text-foreground"><UiCopy>{"Custom"}</UiCopy></span>
             </div>
           ) : plan.monthlyPrice === 0 ? (
             <div className="flex items-baseline gap-1 mb-1">
@@ -756,12 +716,8 @@ function PlanCard({
                   </div>
                   {/* Total yearly payment */}
                   <div className="flex items-center gap-1.5 mt-1.5">
-                    <span className="text-[11px] font-body font-medium text-emerald-500">
-                      Billed {formatRupees(yearlyTotal!)}/year
-                    </span>
-                    <span className="inline-flex items-center text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-500 border border-emerald-500/20">
-                      SAVE 30%
-                    </span>
+                    <span className="text-[11px] font-body font-medium text-emerald-500"><UiCopy>{"Billed"}</UiCopy>{" "}{formatRupees(yearlyTotal!)}<UiCopy>{"/year"}</UiCopy></span>
+                    <span className="inline-flex items-center text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-500 border border-emerald-500/20"><UiCopy>{"SAVE 30%"}</UiCopy></span>
                   </div>
                 </motion.div>
               )}
@@ -805,9 +761,7 @@ function PlanCard({
                   exit={{ opacity: 0, height: 0 }}
                   transition={{ duration: 0.2 }}
                 >
-                  <p className="text-[10px] text-muted-foreground font-mono uppercase tracking-wider mb-2">
-                    Duration
-                  </p>
+                  <p className="text-[10px] text-muted-foreground font-mono uppercase tracking-wider mb-2"><UiCopy>{"Duration"}</UiCopy></p>
                   <div
                     className="grid grid-cols-4 gap-1"
                     data-ocid={`pricing.${plan.code}.duration_selector`}
@@ -824,8 +778,7 @@ function PlanCard({
                             : "border-border text-muted-foreground hover:border-primary/30 hover:text-foreground"
                         }`}
                       >
-                        {d}mo
-                      </button>
+                        {d}<UiCopy>{"mo"}</UiCopy></button>
                     ))}
                   </div>
                 </motion.div>
@@ -837,19 +790,13 @@ function PlanCard({
                   exit={{ opacity: 0, height: 0 }}
                   transition={{ duration: 0.2 }}
                 >
-                  <p className="text-[10px] text-muted-foreground font-mono uppercase tracking-wider mb-2">
-                    Duration
-                  </p>
+                  <p className="text-[10px] text-muted-foreground font-mono uppercase tracking-wider mb-2"><UiCopy>{"Duration"}</UiCopy></p>
                   <div
                     className="flex items-center gap-2 px-3 py-1.5 rounded-lg border border-emerald-500/30 bg-emerald-500/5"
                     data-ocid={`pricing.${plan.code}.duration_selector`}
                   >
-                    <span className="text-[11px] font-mono text-emerald-500 font-semibold">
-                      12 months
-                    </span>
-                    <span className="text-[10px] text-emerald-500/70 font-body">
-                      · 30% off applied
-                    </span>
+                    <span className="text-[11px] font-mono text-emerald-500 font-semibold"><UiCopy>{"12 months"}</UiCopy></span>
+                    <span className="text-[10px] text-emerald-500/70 font-body"><UiCopy>{"· 30% off applied"}</UiCopy></span>
                   </div>
                 </motion.div>
               )}
@@ -891,7 +838,7 @@ function PlanCard({
             >
               {plan.cta}
               {billing === "yearly" && plan.monthlyPrice ? (
-                <span className="ml-1 opacity-70">({effectiveDuration}mo)</span>
+                <span className="ml-1 opacity-70">({effectiveDuration}<UiCopy>{"mo)"}</UiCopy></span>
               ) : null}
             </Button>
           </a>

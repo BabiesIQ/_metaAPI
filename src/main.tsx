@@ -39,6 +39,9 @@ async function bootstrap() {
   if (!result.trusted) {
     // Block the entire app — render only the unauthorized screen
     root.render(<UnauthorizedScreen />);
+    if (window.parent !== window) {
+      window.dispatchEvent(new Event("babiesiq:service-unavailable"));
+    }
     return;
   }
 

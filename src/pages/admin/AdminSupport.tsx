@@ -1,3 +1,4 @@
+import { UiCopy } from "@/components/UiCopy";
 import { AdminLayout } from "@/components/AdminLayout";
 import { listSupportTickets } from "@/lib/admin-api";
 import { TICKET_STATUS_COLORS, type ContactMessage } from "@/types/admin";
@@ -25,12 +26,11 @@ export function AdminSupportPage() {
       <div className="space-y-5">
         <div className="flex items-center justify-between gap-4 flex-wrap">
           <div>
-            <h1 className="text-2xl font-bold">Support Tickets</h1>
-            <p className="text-sm text-muted-foreground mt-0.5">{total} total messages</p>
+            <h1 className="text-2xl font-bold"><UiCopy>{"Support Tickets"}</UiCopy></h1>
+            <p className="text-sm text-muted-foreground mt-0.5">{total}{" "}<UiCopy>{"total messages"}</UiCopy></p>
           </div>
           <button onClick={() => refetch()} className="flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors">
-            <RefreshCw className="w-4 h-4" /> Refresh
-          </button>
+            <RefreshCw className="w-4 h-4" />{" "}<UiCopy>{"Refresh"}</UiCopy></button>
         </div>
 
         <div className="flex gap-2 flex-wrap">
@@ -70,14 +70,14 @@ export function AdminSupportPage() {
           {!isLoading && tickets.length === 0 && (
             <div className="text-center py-16 text-muted-foreground">
               <MessageSquare className="w-10 h-10 mx-auto mb-3 opacity-30" />
-              <p>No tickets found</p>
+              <p><UiCopy>{"No tickets found"}</UiCopy></p>
             </div>
           )}
         </div>
 
         {pages > 1 && (
           <div className="flex items-center justify-between">
-            <p className="text-sm text-muted-foreground">Page {page} of {pages}</p>
+            <p className="text-sm text-muted-foreground"><UiCopy>{"Page"}</UiCopy>{" "}{page}{" "}<UiCopy>{"of"}</UiCopy>{" "}{pages}</p>
             <div className="flex items-center gap-2">
               <button onClick={() => setPage(p => Math.max(1, p - 1))} disabled={page === 1} className="p-1.5 rounded-lg hover:bg-muted disabled:opacity-40"><ChevronLeft className="w-4 h-4" /></button>
               <button onClick={() => setPage(p => Math.min(pages, p + 1))} disabled={page === pages} className="p-1.5 rounded-lg hover:bg-muted disabled:opacity-40"><ChevronRight className="w-4 h-4" /></button>

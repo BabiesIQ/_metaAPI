@@ -1,0 +1,24 @@
+/* The shared header owns sticky positioning; the banner stays in its normal
+   layout flow so it cannot cover page content or duplicate on navigation. */
+.iq-rewards-gift{position:relative;isolation:isolate;display:block;width:100%;overflow:hidden;overflow:clip;background:linear-gradient(100deg,#0596691c,#10b98138 48%,#0596691c);border-block:1px solid #10b98155;color:var(--foreground);text-decoration:none}
+.iq-rewards-gift-inner{position:relative;z-index:1;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:9px;min-height:44px;max-width:72rem;margin-inline:auto;padding:5px 12px;font-size:12px;line-height:1.3}
+.iq-rewards-celebration{position:relative;display:grid;place-items:center;flex:none;width:34px;height:32px}
+.iq-rewards-gift-icon{position:relative;z-index:2;width:30px;height:30px;transform-origin:center 85%;animation:iq-reward-pop 4.6s cubic-bezier(.22,1,.36,1) infinite}
+.iq-rewards-halo{position:absolute;inset:4px;border:1px solid #34d399;border-radius:50%;opacity:0;animation:iq-reward-halo 4.6s ease-out infinite}
+.iq-rewards-confetti{position:absolute;z-index:0;left:calc(50% - 2px);top:calc(50% - 2px);width:4px;height:5px;border-radius:1px;background:var(--burst-color);opacity:0;animation:iq-reward-confetti 4.6s ease-out infinite;animation-delay:var(--burst-delay)}
+.iq-rewards-confetti:nth-of-type(2n){border-radius:50%;width:4px;height:4px}
+.iq-rewards-shine{position:absolute;inset:0 auto 0 -32%;width:28%;pointer-events:none;background:linear-gradient(100deg,transparent,#a7f3d02e,transparent);transform:skewX(-20deg);animation:iq-reward-sweep 7s ease-in-out infinite}
+.iq-rewards-gift-label{position:relative;font-weight:750;min-width:0;overflow-wrap:anywhere}
+.iq-rewards-gift-status{font-size:11px;font-weight:600;color:var(--primary);border-inline-start:1px solid #10b98165;padding-inline-start:8px;overflow-wrap:anywhere}
+.iq-rewards-gift-discount{display:none;font-weight:600;color:var(--primary);border-inline-start:1px solid #10b98155;padding-inline-start:8px}
+.iq-rewards-gift-arrow{flex:none;color:var(--primary)}
+[dir=rtl] .iq-rewards-gift-arrow{transform:scaleX(-1)}
+.iq-rewards-gift:hover{background:linear-gradient(100deg,#05966928,#10b98145,#05966928)}
+.iq-rewards-gift:focus-visible{outline:2px solid #10b981;outline-offset:-3px}
+@media(min-width:640px){.iq-rewards-gift-discount{display:inline}.iq-rewards-gift-inner{font-size:13px;gap:12px}.iq-rewards-gift-status{font-size:12px}}
+@media(max-width:360px){.iq-rewards-gift-inner{gap:6px;padding-inline:8px}.iq-rewards-gift-status{padding-inline-start:6px;font-size:10px}}
+@keyframes iq-reward-pop{0%,100%{transform:translateY(0) rotate(0) scale(1)}7%{transform:translateY(-4px) rotate(-9deg) scale(1.12)}14%{transform:translateY(1px) rotate(7deg) scale(.96)}21%{transform:translateY(-2px) rotate(-4deg) scale(1.06)}29%,98%{transform:translateY(0) rotate(0) scale(1)}}
+@keyframes iq-reward-confetti{0%,3%{opacity:0;transform:translate(0,0) scale(.3)}8%{opacity:.95}23%{opacity:.85;transform:translate(var(--burst-x),var(--burst-y)) rotate(var(--burst-rotation)) scale(1)}33%,100%{opacity:0;transform:translate(var(--burst-x),calc(var(--burst-y) + 8px)) rotate(var(--burst-rotation)) scale(.5)}}
+@keyframes iq-reward-halo{0%,3%{opacity:0;transform:scale(.6)}9%{opacity:.65}29%,100%{opacity:0;transform:scale(2.1)}}
+@keyframes iq-reward-sweep{0%,20%{transform:translateX(0) skewX(-20deg)}45%,100%{transform:translateX(500%) skewX(-20deg)}}
+@media(prefers-reduced-motion:reduce){.iq-rewards-gift-icon,.iq-rewards-halo,.iq-rewards-confetti,.iq-rewards-shine{animation:none}.iq-rewards-halo,.iq-rewards-confetti,.iq-rewards-shine{display:none}}

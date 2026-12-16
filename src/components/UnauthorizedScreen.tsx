@@ -1,3 +1,4 @@
+import { UiCopy } from "@/components/UiCopy";
 /**
  * UnauthorizedScreen — BabiesIQ Premium Unauthorized Deployment Block
  *
@@ -165,29 +166,19 @@ export function UnauthorizedScreen() {
           {/* Badge */}
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-500/10 border border-red-500/20 mb-5">
             <div className="w-1.5 h-1.5 rounded-full bg-red-400 animate-pulse" />
-            <span className="text-xs font-medium text-red-400 uppercase tracking-wider">
-              Unauthorized Deployment
-            </span>
+            <span className="text-xs font-medium text-red-400 uppercase tracking-wider"><UiCopy>{"Unauthorized Deployment"}</UiCopy></span>
           </div>
 
           {/* Title */}
-          <h1 className="text-2xl md:text-3xl font-bold text-white mb-3 tracking-tight">
-            Your Domain Isn't Verified
-          </h1>
+          <h1 className="text-2xl md:text-3xl font-bold text-white mb-3 tracking-tight"><UiCopy>{"Your Domain Isn't Verified"}</UiCopy></h1>
 
           {/* Description */}
-          <p className="text-sm md:text-base text-white/50 leading-relaxed mb-8">
-            This deployment has not been verified by the BabiesIQ Team.
-            <br />
-            This project is protected against unauthorized deployments.
-            <br />
-            Please contact the BabiesIQ Owner to verify your domain.
-          </p>
+          <p className="text-sm md:text-base text-white/50 leading-relaxed mb-8"><UiCopy>{"This deployment has not been verified by the BabiesIQ Team."}</UiCopy><br /><UiCopy>{"This project is protected against unauthorized deployments."}</UiCopy><br /><UiCopy>{"Please contact the BabiesIQ Owner to verify your domain."}</UiCopy></p>
 
           {/* Divider */}
           <div className="flex items-center gap-3 mb-6">
             <div className="flex-1 h-px bg-white/[0.06]" />
-            <span className="text-xs text-white/30 uppercase tracking-wider">Contact Us</span>
+            <span className="text-xs text-white/30 uppercase tracking-wider"><UiCopy>{"Contact Us"}</UiCopy></span>
             <div className="flex-1 h-px bg-white/[0.06]" />
           </div>
 
@@ -213,11 +204,9 @@ export function UnauthorizedScreen() {
           </div>
 
           {/* Footer note */}
-          <p className="mt-8 text-xs text-white/20">
-            Powered by{" "}
+          <p className="mt-8 text-xs text-white/20"><UiCopy>{"Powered by"}</UiCopy>{" "}
             <span className="text-white/40 font-medium">BabiesIQ</span>
-            {" "}· Domain Protection v2
-          </p>
+            {" "}<UiCopy>{"· Domain Protection v2"}</UiCopy></p>
         </div>
       </div>
     </div>

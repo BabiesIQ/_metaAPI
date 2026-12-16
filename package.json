@@ -9,13 +9,17 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "vite build && npm run copy:env && node scripts/generate-seo-pages.mjs",
+    "build": "node scripts/serve-platform.mjs --build",
     "copy:env": "cp env.json dist/",
+    "i18n:audit": "node scripts/audit-locales.mjs",
     "typecheck": "tsc --noEmit",
     "check": "biome check src",
     "fix": "biome check --write src",
-    "start": "node server.js",
-    "heroku-postbuild": "npm install --include=dev && npm run build"
+    "start": "node scripts/serve-platform.mjs",
+    "heroku-postbuild": "npm install --include=dev --prefix cloud && npm run build",
+    "build:music": "vite build && npm run copy:env && node scripts/generate-seo-pages.mjs",
+    "start:music": "node server.js",
+    "dev:platform": "node scripts/serve-platform.mjs --preview"
   },
   "dependencies": {
     "express": "^4.21.0",

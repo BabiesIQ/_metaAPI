@@ -1,3 +1,4 @@
+import { UiCopy } from "@/components/UiCopy";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -83,15 +84,11 @@ export function TryItWidget({ compact = false }: TryItWidgetProps) {
           api-playground
         </span>
         <PlayCircle className="w-4 h-4 text-primary ml-auto" />
-        <span className="font-display font-semibold text-sm text-foreground">
-          Try It Live
-        </span>
+        <span className="font-display font-semibold text-sm text-foreground"><UiCopy>{"Try It Live"}</UiCopy></span>
         <Badge
           variant="outline"
           className="ml-2 text-[10px] border-primary/30 text-primary"
-        >
-          Live API
-        </Badge>
+        ><UiCopy>{"Live API"}</UiCopy></Badge>
       </div>
 
       <div className={`${pad} space-y-4`}>
@@ -100,9 +97,7 @@ export function TryItWidget({ compact = false }: TryItWidgetProps) {
           <label
             htmlFor="try-endpoint"
             className="block text-[11px] font-mono text-muted-foreground uppercase tracking-wider mb-2"
-          >
-            Endpoint
-          </label>
+          ><UiCopy>{"Endpoint"}</UiCopy></label>
           <select
             id="try-endpoint"
             value={endpoint}
@@ -151,14 +146,11 @@ export function TryItWidget({ compact = false }: TryItWidgetProps) {
             <label
               htmlFor="try-apikey"
               className="text-[11px] font-mono text-muted-foreground uppercase tracking-wider"
-            >
-              API Key
-            </label>
+            ><UiCopy>{"API Key"}</UiCopy></label>
             <Link
               to="/panel/api-keys"
               className="text-[11px] text-primary hover:underline flex items-center gap-1"
-            >
-              Get your key <ExternalLink className="w-2.5 h-2.5" />
+            ><UiCopy>{"Get your key"}</UiCopy>{" "}<ExternalLink className="w-2.5 h-2.5" />
             </Link>
           </div>
           <input
@@ -182,14 +174,10 @@ export function TryItWidget({ compact = false }: TryItWidgetProps) {
         >
           {loading ? (
             <>
-              <Loader2 className="w-4 h-4 animate-spin" />
-              Sending…
-            </>
+              <Loader2 className="w-4 h-4 animate-spin" /><UiCopy>{"Sending…"}</UiCopy></>
           ) : (
             <>
-              <PlayCircle className="w-4 h-4" />
-              Send Request
-            </>
+              <PlayCircle className="w-4 h-4" /><UiCopy>{"Send Request"}</UiCopy></>
           )}
         </Button>
 
@@ -200,9 +188,7 @@ export function TryItWidget({ compact = false }: TryItWidgetProps) {
             data-ocid="try_it.response.panel"
           >
             <div className="flex items-center justify-between px-4 py-2 border-b border-border bg-muted/40">
-              <span className="text-[10px] font-mono text-muted-foreground uppercase tracking-widest">
-                Response
-              </span>
+              <span className="text-[10px] font-mono text-muted-foreground uppercase tracking-widest"><UiCopy>{"Response"}</UiCopy></span>
               {response && !loading && (
                 <button
                   type="button"
@@ -212,8 +198,7 @@ export function TryItWidget({ compact = false }: TryItWidgetProps) {
                   }}
                   className="text-[10px] font-mono text-muted-foreground hover:text-primary flex items-center gap-1"
                 >
-                  <Copy className="w-3 h-3" /> Copy
-                </button>
+                  <Copy className="w-3 h-3" />{" "}<UiCopy>{"Copy"}</UiCopy></button>
               )}
             </div>
             <div className={`p-4 ${maxH} overflow-y-auto`}>
@@ -229,8 +214,7 @@ export function TryItWidget({ compact = false }: TryItWidgetProps) {
                 <p
                   className="text-xs text-destructive font-mono"
                   data-ocid="try_it.error_state"
-                >
-                  Error: {error}
+                ><UiCopy>{"Error:"}</UiCopy>{" "}{error}
                 </p>
               )}
               {response && !loading && (

@@ -66,11 +66,11 @@ export function SignupPage() {
 
   if (isAuthLoading) {
     return (
-      <AuthShell>
+      <AuthShell accountForm>
         <div className="flex min-h-48 items-center justify-center">
           <span
             className="h-6 w-6 animate-spin rounded-full border-2 border-primary/30 border-t-primary"
-            aria-label="Checking your session"
+            aria-label={t("Checking your session", { ns: "copy", keySeparator: false, nsSeparator: false, defaultValue: "Checking your session" })}
           />
         </div>
       </AuthShell>
@@ -79,7 +79,7 @@ export function SignupPage() {
 
   if (isAuthenticated) {
     return (
-      <AuthShell>
+      <AuthShell accountForm>
         <AlertDialog open>
           <AlertDialogContent>
             <AlertDialogHeader>
@@ -133,7 +133,7 @@ export function SignupPage() {
   };
 
   return (
-    <AuthShell>
+    <AuthShell accountForm>
       <motion.div
         initial={{ opacity: 0, y: 14 }}
         animate={{ opacity: 1, y: 0 }}
@@ -382,14 +382,14 @@ export function SignupPage() {
               >
                 {t("auth.terms_agree")}{" "}
                 <a
-                  href="/terms"
+                  href={import.meta.env.BASE_URL + "terms"}
                   className="text-primary hover:underline transition-colors"
                 >
                   {t("auth.terms_of_service")}
                 </a>{" "}
                 {t("auth.and")}{" "}
                 <a
-                  href="/privacy"
+                  href={import.meta.env.BASE_URL + "privacy"}
                   className="text-primary hover:underline transition-colors"
                 >
                   {t("auth.privacy_policy")}

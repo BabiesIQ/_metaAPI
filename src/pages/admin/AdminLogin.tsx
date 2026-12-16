@@ -1,3 +1,4 @@
+import { UiCopy } from "@/components/UiCopy";
 import { adminLogin } from "@/lib/admin-api";
 import { useAdminAuthStore } from "@/store/adminAuth";
 import { useNavigate } from "@tanstack/react-router";
@@ -33,14 +34,14 @@ export function AdminLoginPage() {
           <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-primary/10 mb-4">
             <Shield className="w-7 h-7 text-primary" />
           </div>
-          <h1 className="text-2xl font-bold">Admin Panel</h1>
-          <p className="text-muted-foreground mt-1 text-sm">BabiesIQ — Secure Admin Access</p>
+          <h1 className="text-2xl font-bold"><UiCopy>{"Admin Panel"}</UiCopy></h1>
+          <p className="text-muted-foreground mt-1 text-sm"><UiCopy>{"BabiesIQ — Secure Admin Access"}</UiCopy></p>
         </div>
 
         <div className="bg-card border border-border rounded-2xl p-6 shadow-lg">
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="block text-sm font-medium mb-1.5">Email</label>
+              <label className="block text-sm font-medium mb-1.5"><UiCopy>{"Email"}</UiCopy></label>
               <input
                 type="email"
                 value={email}
@@ -50,7 +51,7 @@ export function AdminLoginPage() {
               />
             </div>
             <div>
-              <label className="block text-sm font-medium mb-1.5">Password</label>
+              <label className="block text-sm font-medium mb-1.5"><UiCopy>{"Password"}</UiCopy></label>
               <input
                 type="password"
                 value={password}
@@ -74,9 +75,7 @@ export function AdminLoginPage() {
           </form>
         </div>
 
-        <p className="text-center text-xs text-muted-foreground mt-4">
-          Unauthorized access is strictly prohibited.
-        </p>
+        <p className="text-center text-xs text-muted-foreground mt-4"><UiCopy>{"Unauthorized access is strictly prohibited."}</UiCopy></p>
       </div>
     </div>
   );

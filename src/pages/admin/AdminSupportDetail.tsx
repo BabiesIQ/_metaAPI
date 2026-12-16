@@ -1,3 +1,4 @@
+import { UiCopy } from "@/components/UiCopy";
 import { AdminLayout } from "@/components/AdminLayout";
   import { getSupportTicket, replyToTicket, updateTicketStatus } from "@/lib/admin-api";
   import { TICKET_STATUS_COLORS, type ContactMessage } from "@/types/admin";
@@ -59,7 +60,7 @@ import { AdminLayout } from "@/components/AdminLayout";
 
     if (!ticket) return (
       <AdminLayout>
-        <div className="text-center py-16 text-muted-foreground">Ticket not found.</div>
+        <div className="text-center py-16 text-muted-foreground"><UiCopy>{"Ticket not found."}</UiCopy></div>
       </AdminLayout>
     );
 
@@ -81,9 +82,9 @@ import { AdminLayout } from "@/components/AdminLayout";
               onChange={(e) => handleStatusChange(e.target.value)}
               className="text-sm border border-border rounded-lg px-3 py-1.5 bg-background cursor-pointer"
             >
-              <option value="open">Open</option>
-              <option value="replied">Replied</option>
-              <option value="closed">Closed</option>
+              <option value="open"><UiCopy>{"Open"}</UiCopy></option>
+              <option value="replied"><UiCopy>{"Replied"}</UiCopy></option>
+              <option value="closed"><UiCopy>{"Closed"}</UiCopy></option>
             </select>
           </div>
 
@@ -111,7 +112,7 @@ import { AdminLayout } from "@/components/AdminLayout";
           {/* Previous replies */}
           {ticket.replies && ticket.replies.length > 0 && (
             <div className="space-y-3">
-              <h2 className="text-sm font-semibold text-muted-foreground uppercase tracking-wide">Previous Replies</h2>
+              <h2 className="text-sm font-semibold text-muted-foreground uppercase tracking-wide"><UiCopy>{"Previous Replies"}</UiCopy></h2>
               {ticket.replies.map((r, i) => (
                 <div key={i} className="bg-primary/5 border border-primary/20 rounded-xl p-4">
                   <div className="flex items-center justify-between mb-2">
@@ -126,7 +127,7 @@ import { AdminLayout } from "@/components/AdminLayout";
 
           {/* Reply box */}
           <div className="bg-card border border-border rounded-xl p-4 space-y-4">
-            <h2 className="text-sm font-semibold">Send Reply</h2>
+            <h2 className="text-sm font-semibold"><UiCopy>{"Send Reply"}</UiCopy></h2>
 
             <textarea
               value={replyText}
@@ -138,7 +139,7 @@ import { AdminLayout } from "@/components/AdminLayout";
 
             {/* Notification channel toggles */}
             <div className="space-y-2">
-              <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">Notify via</p>
+              <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide"><UiCopy>{"Notify via"}</UiCopy></p>
               <div className="flex flex-wrap gap-2">
 
                 <label className={cn(
@@ -159,9 +160,7 @@ import { AdminLayout } from "@/components/AdminLayout";
                     : "border-border text-muted-foreground hover:border-muted-foreground"
                 )}>
                   <input type="checkbox" checked={sendEmail} onChange={(e) => setSendEmail(e.target.checked)} className="hidden" />
-                  <Mail className="w-4 h-4" />
-                  Email
-                </label>
+                  <Mail className="w-4 h-4" /><UiCopy>{"Email"}</UiCopy></label>
 
                 <label className={cn(
                   "flex items-center gap-2 px-3 py-2 rounded-lg border cursor-pointer text-sm transition-colors select-none",
@@ -172,7 +171,7 @@ import { AdminLayout } from "@/components/AdminLayout";
                   <input type="checkbox" checked={sendTelegram} onChange={(e) => setSendTelegram(e.target.checked)} className="hidden" />
                   <Bot className="w-4 h-4" />
                   Telegram
-                  <span className="text-xs opacity-50">(if connected)</span>
+                  <span className="text-xs opacity-50"><UiCopy>{"(if connected)"}</UiCopy></span>
                 </label>
 
               </div>

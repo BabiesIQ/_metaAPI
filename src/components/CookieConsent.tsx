@@ -80,7 +80,7 @@ export function CookieConsent() {
             <p className="text-[11px] text-muted-foreground">
               {t("cookie.learnMore")}{" "}
               <a
-                href="/privacy"
+                href={import.meta.env.BASE_URL + "privacy"}
                 className="underline underline-offset-2 hover:text-foreground transition-colors duration-150"
                 data-ocid="cookie_consent.privacy_link"
               >

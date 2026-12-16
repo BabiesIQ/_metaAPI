@@ -1,3 +1,4 @@
+import { UiCopy } from "@/components/UiCopy";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Link, useRouter, useSearch } from "@tanstack/react-router";
 import { ArrowLeft, CheckCircle2, Eye, EyeOff, Lock } from "lucide-react";
@@ -93,20 +94,13 @@ export function ResetPasswordPage() {
           <div className="w-14 h-14 rounded-2xl bg-destructive/10 border border-destructive/20 flex items-center justify-center mb-5">
             <Lock className="w-7 h-7 text-destructive" />
           </div>
-          <h1 className="font-display font-bold text-2xl text-foreground mb-2">
-            Invalid Reset Link
-          </h1>
-          <p className="text-sm text-muted-foreground leading-relaxed mb-6">
-            This link is missing a reset token. Please request a new password
-            reset link.
-          </p>
+          <h1 className="font-display font-bold text-2xl text-foreground mb-2"><UiCopy>{"Invalid Reset Link"}</UiCopy></h1>
+          <p className="text-sm text-muted-foreground leading-relaxed mb-6"><UiCopy>{"This link is missing a reset token. Please request a new password reset link."}</UiCopy></p>
           <Link to="/forgot-password" className="w-full">
             <Button
               type="button"
               className="w-full h-11 gradient-primary font-semibold text-sm text-white hover:opacity-90 transition-smooth border-0"
-            >
-              Request new link
-            </Button>
+            ><UiCopy>{"Request new link"}</UiCopy></Button>
           </Link>
         </motion.div>
       </AuthShell>
@@ -132,13 +126,8 @@ export function ResetPasswordPage() {
           >
             <CheckCircle2 className="w-8 h-8 text-green-500" />
           </motion.div>
-          <h1 className="font-display font-bold text-2xl text-foreground mb-2">
-            Password updated!
-          </h1>
-          <p className="text-sm text-muted-foreground leading-relaxed mb-6">
-            Your password has been reset successfully. Taking you to your
-            dashboard…
-          </p>
+          <h1 className="font-display font-bold text-2xl text-foreground mb-2"><UiCopy>{"Password updated!"}</UiCopy></h1>
+          <p className="text-sm text-muted-foreground leading-relaxed mb-6"><UiCopy>{"Your password has been reset successfully. Taking you to your dashboard…"}</UiCopy></p>
           <div className="w-5 h-5 border-2 border-primary border-t-transparent rounded-full animate-spin" />
         </motion.div>
       </AuthShell>
@@ -165,9 +154,7 @@ export function ResetPasswordPage() {
           <h1 className="font-display font-bold text-2xl text-foreground mb-1.5">
             {t("auth.reset_title")}
           </h1>
-          <p className="text-sm text-muted-foreground">
-            Choose a new password for your account.
-          </p>
+          <p className="text-sm text-muted-foreground"><UiCopy>{"Choose a new password for your account."}</UiCopy></p>
         </div>
 
         <form

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore BabiesIQ Cloud hosting and the BabiesIQ Music API.">
+  <title>BabiesIQ | Cloud & Music API</title>
+  <link rel="icon" href="/cloud/babiesiq-cloud-logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/platform.css">
+  <script src="/platform-theme.js"></script>
+  <script defer src="/platform-navigation.js"></script>
+  <script defer src="/platform-spotlight.js"></script>
+  <!-- shared support assets -->
+</head>
+<body class="hub">
+  <header class="hub-header">
+    <nav class="shell" aria-label="Main navigation">
+      <a class="brand" href="/"><img src="/cloud/babiesiq-cloud-logo.svg" width="34" height="34" alt="">BabiesIQ</a>
+      <div class="links spotlight-pill"><a class="spotlight-item" href="/" aria-current="page"><span data-platform-copy="Home">Home</span></a><a class="spotlight-item" href="/cloud/">Cloud</a><a class="spotlight-item" href="/music/">Music API</a></div>
+      <div class="header-actions">
+        <a class="nav-docs spotlight-item" href="/music/docs"><span data-platform-copy="Documentation">API docs</span> <span aria-hidden="true">↗</span></a>
+        <button class="platform-theme-toggle spotlight-item" type="button" id="platform-theme-toggle" aria-label="Switch to light mode" title="Switch to light mode">
+          <span class="theme-icon theme-sun" aria-hidden="true">☀</span>
+          <span class="theme-icon theme-moon" aria-hidden="true">☾</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+  <div id="platform-home">
+  <main>
+    <section class="hero" aria-labelledby="headline">
+      <div class="shell hero-layout">
+        <div class="hero-copy">
+          <h1 id="headline">Build it.<br>Host it.<br><span>Give it sound.</span></h1>
+          <p>Launch apps on BabiesIQ Cloud. Add music search, lyrics, and streaming with the BabiesIQ Music API.</p>
+          <div class="hero-actions">
+            <a class="button primary" href="/cloud/">Explore Cloud <span aria-hidden="true">↗</span></a>
+            <a class="button secondary" href="/music/">Explore Music API <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div class="showcase">
+          <div class="orbit orbit-outer"></div><div class="orbit orbit-inner"></div>
+          <div class="preview cloud-preview">
+            <div class="preview-header">
+              <img src="/cloud/babiesiq-cloud-logo.svg" width="42" height="42" alt="">
+              <div><strong>Cloud Console</strong><small>Compute preview</small></div>
+            </div>
+            <div class="instance">
+              <div class="instance-row"><strong>web-production</strong><span><i></i> Running</span></div>
+              <div class="instance-meta"><span>Linux instance</span><strong>24 cores · 24 GB RAM</strong></div>
+              <div class="meter"><div></div></div>
+            </div>
+          </div>
+          <div class="preview music-preview">
+            <div class="preview-header">
+              <img src="/cloud/assets/brands/babiesiq-music-api.svg" width="42" height="42" alt="">
+              <div><strong>Music API</strong><small>Streaming data</small></div>
+              <div class="response-target"><strong>&lt; 1s</strong><small>Response target</small></div>
+            </div>
+            <div class="waveform" aria-hidden="true">
+              <span style="--height:22%"></span><span style="--height:38%"></span><span style="--height:58%"></span><span style="--height:34%"></span><span style="--height:74%"></span><span style="--height:54%"></span><span style="--height:90%"></span><span style="--height:67%"></span><span style="--height:100%"></span><span style="--height:78%"></span><span style="--height:43%"></span><span style="--height:65%"></span><span style="--height:30%"></span><span style="--height:51%"></span><span style="--height:24%"></span><span style="--height:39%"></span><span style="--height:16%"></span>
+            </div>
+            <p class="streaming-copy">Built for apps, bots and websites.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="shell products" aria-labelledby="products-heading">
+      <h2 id="products-heading">Services</h2>
+      <div class="services">
+        <article class="service">
+          <a class="service-main" href="/cloud/">
+            <div class="service-icon"><img src="/cloud/babiesiq-cloud-logo.svg" alt="" width="46" height="46"></div>
+            <h3>BabiesIQ Cloud</h3>
+            <p>Deploy virtual servers and manage your instances, domains, and networking from one console.</p>
+            <span class="service-arrow" aria-hidden="true">↗</span>
+          </a>
+          <div class="shortcuts"><a href="/cloud/pricing">View pricing</a><a href="/cloud/dashboard">Dashboard</a><a href="/cloud/docs">API docs</a></div>
+        </article>
+        <article class="service service-music">
+          <a class="service-main" href="/music/">
+            <div class="service-icon"><img src="/cloud/assets/brands/babiesiq-music-api.svg" alt="" width="46" height="46"></div>
+            <h3>BabiesIQ Music API</h3>
+            <p>Bring search, metadata, lyrics, and audio or video streaming into your app.</p>
+            <span class="service-arrow" aria-hidden="true">↗</span>
+          </a>
+          <div class="shortcuts"><a href="/music/docs">API docs</a><a href="/music/pricing">View pricing</a></div>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer class="shell hub-footer">
+    <a class="brand" href="/"><img src="/cloud/babiesiq-cloud-logo.svg" width="28" height="28" alt="">BabiesIQ</a>
+    <nav class="spotlight-list" aria-label="Footer navigation"><a href="/cloud/">Cloud</a><a href="/music/">Music API</a></nav>
+  </footer>
+  </div>
+  <div id="platform-services" hidden>
+    <p class="platform-loading" role="status" hidden>Opening service…</p>
+    <section class="platform-service-error" aria-labelledby="platform-service-error-title" hidden>
+      <div>
+        <h1 id="platform-service-error-title"></h1>
+        <p role="status"></p>
+        <div class="platform-service-actions">
+          <button class="button secondary" type="button">Retry</button>
+          <a class="button primary" href="https://babiesiq.tech/" target="_blank" rel="noopener noreferrer">Open live Music API <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+  </div>
+  <div id="platform-support-root"></div>
+</body>
+</html>

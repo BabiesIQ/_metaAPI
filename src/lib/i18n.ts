@@ -2,60 +2,19 @@ import i18n from "i18next";
 import { initReactI18next } from "react-i18next";
 import { localeCompletion } from "./locale-completion";
 
-export const SUPPORTED_LANGUAGES = [
-  {
-    code: "en",
-    name: "English",
-    nativeName: "English",
-    flag: "🇺🇸",
-    dir: "ltr",
-  },
-  { code: "hi", name: "Hindi", nativeName: "हिन्दी", flag: "🇮🇳", dir: "ltr" },
-  {
-    code: "es",
-    name: "Spanish",
-    nativeName: "Español",
-    flag: "🇪🇸",
-    dir: "ltr",
-  },
-  {
-    code: "fr",
-    name: "French",
-    nativeName: "Français",
-    flag: "🇫🇷",
-    dir: "ltr",
-  },
-  { code: "ar", name: "Arabic", nativeName: "العربية", flag: "🇸🇦", dir: "rtl" },
-  {
-    code: "pt",
-    name: "Portuguese",
-    nativeName: "Português",
-    flag: "🇧🇷",
-    dir: "ltr",
-  },
-  { code: "de", name: "German", nativeName: "Deutsch", flag: "🇩🇪", dir: "ltr" },
-  {
-    code: "ja",
-    name: "Japanese",
-    nativeName: "日本語",
-    flag: "🇯🇵",
-    dir: "ltr",
-  },
-  { code: "ko", name: "Korean", nativeName: "한국어", flag: "🇰🇷", dir: "ltr" },
-  { code: "zh", name: "Chinese", nativeName: "中文", flag: "🇨🇳", dir: "ltr" },
-];
+import type { Resource } from "i18next";
+import locales from "./platform-locales.json";
+import { initialLanguage, LANGUAGE_STORAGE_KEY, resolveLanguage, SUPPORTED_LANGUAGES } from "./language-preferences";
 
-export function applyDocumentDir(langCode: string) {
-  const lang = SUPPORTED_LANGUAGES.find((l) => l.code === langCode);
-  const dir = lang?.dir ?? "ltr";
-  document.documentElement.setAttribute("dir", dir);
-  document.documentElement.setAttribute("lang", langCode);
-  try {
-    localStorage.setItem("babiesiq-lang", langCode);
-  } catch {}
+export { SUPPORTED_LANGUAGES };
+
+export function applyDocumentDir(code: string) {
+  const language = SUPPORTED_LANGUAGES.find(item => item.code === code);
+  document.documentElement.dir = language?.dir ?? "ltr";
+  document.documentElement.lang = language?.code ?? "en";
 }
 
-const resources = {
+const originalResources = {
   en: {
     translation: {
       nav: {
@@ -71,9 +30,9 @@ const resources = {
       },
       hero: {
         badge: "Trusted by 300,000+ developers",
-        title: "Stream Any Song, Instantly",
+        title: "Search and stream music in your app.",
         subtitle:
-          "The most reliable YouTube audio & video API for developers. One key, unlimited possibilities.",
+          "Use one API key to search YouTube and get audio or video streams for your app, bot, or website.",
         cta_primary: "Get Free API Key",
         cta_secondary: "View Documentation",
         stats_requests: "API Requests/day",
@@ -645,6 +604,8 @@ const resources = {
         months: "months",
       },
       api_keys_page: {
+        app_name_label: "Application name",
+        cancel: "Cancel",
         title: "API Keys",
         subtitle: "Manage your API access keys",
         created: "Created",
@@ -674,7 +635,6 @@ const resources = {
         revoke_confirm_named_pre: "Are you sure you want to revoke the key for",
         revoke_confirm_named_post: "? This action cannot be undone. Services using this key will lose access immediately.",
       },
-    },
       channel: {
         official_channel: "Official Announcements Channel",
         description: "Official updates, new features, and important announcements from the BabiesIQ team.",
@@ -683,6 +643,7 @@ const resources = {
         empty_desc: "Check back soon for updates",
         footer: "BabiesIQ Update · Official Channel · Verified",
       },
+    },
   },
   hi: {
     translation: {
@@ -1152,6 +1113,7 @@ const resources = {
         months: "महीने",
       },
       api_keys_page: {
+        app_name_label: "एप्लिकेशन का नाम",
         title: "API कुंजियाँ",
         subtitle: "अपनी API एक्सेस कुंजियाँ प्रबंधित करें",
         created: "बनाई गई",
@@ -1283,7 +1245,6 @@ const resources = {
         show_less: "कम दिखाएं",
         show_all: "सभी {{count}} चालान दिखाएं",
       },
-    },
       channel: {
         official_channel: "आधिकारिक घोषणा चैनल",
         description: "BabiesIQ टीम के आधिकारिक अपडेट, नई सुविधाएं और महत्वपूर्ण घोषणाएं।",
@@ -1292,6 +1253,7 @@ const resources = {
         empty_desc: "अपडेट के लिए जल्द वापस आएं",
         footer: "BabiesIQ अपडेट · आधिकारिक चैनल · सत्यापित",
       },
+    },
   },
   es: {
     translation: {
@@ -1877,6 +1839,7 @@ const resources = {
         months: "meses",
       },
       api_keys_page: {
+        app_name_label: "Nombre de aplicación",
         title: "Claves API",
         subtitle: "Gestiona tus claves de acceso API",
         created: "Creada",
@@ -1936,7 +1899,6 @@ const resources = {
         section_cli: "Herramienta CLI",
         section_try_it: "Pruébalo en Vivo",
       },
-    },
       channel: {
         official_channel: "Canal Oficial de Anuncios",
         description: "Actualizaciones oficiales, nuevas funciones e importantes anuncios del equipo de BabiesIQ.",
@@ -1945,6 +1907,7 @@ const resources = {
         empty_desc: "Vuelve pronto para ver actualizaciones",
         footer: "BabiesIQ Update · Canal Oficial · Verificado",
       },
+    },
   },
   fr: {
     translation: {
@@ -2525,6 +2488,7 @@ const resources = {
         months: "mois",
       },
       api_keys_page: {
+        app_name_label: "Nom de l'application",
         title: "Clés API",
         subtitle: "Gérez vos clés d'accès API",
         created: "Créée le",
@@ -2584,7 +2548,6 @@ const resources = {
         section_cli: "Outil CLI",
         section_try_it: "Essayer en direct",
       },
-    },
       channel: {
         official_channel: "Canal d'Annonces Officiel",
         description: "Mises à jour officielles, nouvelles fonctionnalités et annonces importantes de l'équipe BabiesIQ.",
@@ -2593,6 +2556,7 @@ const resources = {
         empty_desc: "Revenez bientôt pour des mises à jour",
         footer: "BabiesIQ Update · Canal Officiel · Vérifié",
       },
+    },
   },
   ar: {
     translation: {
@@ -3159,6 +3123,7 @@ const resources = {
         months: "أشهر",
       },
       api_keys_page: {
+        app_name_label: "اسم التطبيق",
         title: "مفاتيح API",
         subtitle: "إدارة مفاتيح وصول API الخاصة بك",
         created: "تاريخ الإنشاء",
@@ -3215,7 +3180,6 @@ const resources = {
         section_cli: "أداة CLI",
         section_try_it: "جربها مباشرة",
       },
-    },
       channel: {
         official_channel: "قناة الإعلانات الرسمية",
         description: "التحديثات الرسمية والميزات الجديدة والإعلانات المهمة من فريق BabiesIQ.",
@@ -3224,6 +3188,7 @@ const resources = {
         empty_desc: "تحقق مجددًا قريبًا للحصول على التحديثات",
         footer: "BabiesIQ Update · قناة رسمية · موثقة",
       },
+    },
   },
   pt: {
     translation: {
@@ -3802,6 +3767,7 @@ const resources = {
         months: "meses",
       },
       api_keys_page: {
+        app_name_label: "Nome do aplicativo",
         title: "Chaves API",
         subtitle: "Gerencie suas chaves de acesso à API",
         created: "Criada em",
@@ -3861,7 +3827,6 @@ const resources = {
         section_cli: "Ferramenta CLI",
         section_try_it: "Experimente ao Vivo",
       },
-    },
       channel: {
         official_channel: "Canal Oficial de Anúncios",
         description: "Atualizações oficiais, novos recursos e anúncios importantes da equipe BabiesIQ.",
@@ -3870,6 +3835,7 @@ const resources = {
         empty_desc: "Volte em breve para ver atualizações",
         footer: "BabiesIQ Update · Canal Oficial · Verificado",
       },
+    },
   },
   de: {
     translation: {
@@ -4449,6 +4415,7 @@ const resources = {
         months: "Monate",
       },
       api_keys_page: {
+        app_name_label: "Anwendungsname",
         title: "API-Schlüssel",
         subtitle: "Verwalten Sie Ihre API-Zugriffsschlüssel",
         created: "Erstellt am",
@@ -4486,7 +4453,6 @@ const resources = {
         decline: "Ablehnen",
         learnMore: "Mehr erfahren",
       },
-    },
       channel: {
         official_channel: "Offizieller Ankündigungskanal",
         description: "Offizielle Updates, neue Funktionen und wichtige Ankündigungen des BabiesIQ-Teams.",
@@ -4495,6 +4461,7 @@ const resources = {
         empty_desc: "Schauen Sie bald wieder vorbei",
         footer: "BabiesIQ Update · Offizieller Kanal · Verifiziert",
       },
+    },
   },
   ja: {
     translation: {
@@ -5066,6 +5033,7 @@ const resources = {
         months: "ヶ月",
       },
       api_keys_page: {
+        app_name_label: "アプリケーション名",
         title: "APIキー",
         subtitle: "APIアクセスキーを管理",
         created: "作成日",
@@ -5103,7 +5071,6 @@ const resources = {
         decline: "拒否する",
         learnMore: "詳細を見る",
       },
-    },
       channel: {
         official_channel: "公式アナウンスチャンネル",
         description: "BabiesIQチームからの公式アップデート、新機能、重要なお知らせ。",
@@ -5112,6 +5079,7 @@ const resources = {
         empty_desc: "もうすぐ更新があります。またご確認ください",
         footer: "BabiesIQ Update · 公式チャンネル · 認証済み",
       },
+    },
   },
   ko: {
     translation: {
@@ -5682,6 +5650,7 @@ const resources = {
         months: "개월",
       },
       api_keys_page: {
+        app_name_label: "애플리케이션 이름",
         title: "API 키",
         subtitle: "API 액세스 키 관리",
         created: "생성일",
@@ -5719,7 +5688,6 @@ const resources = {
         decline: "거부",
         learnMore: "자세히 알아보기",
       },
-    },
       channel: {
         official_channel: "공식 공지 채널",
         description: "BabiesIQ 팀의 공식 업데이트, 새 기능 및 중요 공지.",
@@ -5728,6 +5696,7 @@ const resources = {
         empty_desc: "곧 업데이트를 확인하세요",
         footer: "BabiesIQ Update · 공식 채널 · 인증됨",
       },
+    },
   },
   zh: {
     translation: {
@@ -6284,6 +6253,7 @@ const resources = {
         months: "个月",
       },
       api_keys_page: {
+        app_name_label: "应用程序名称",
         title: "API 密钥",
         subtitle: "管理您的 API 访问密钥",
         created: "创建于",
@@ -6333,45 +6303,70 @@ const resources = {
   },
 };
 
-// Keep the existing dictionaries and fill the missing interface keys.
+type Dictionary = Record<string, Record<string, string>>;
+
+const legacy = originalResources as unknown as Record<string, { translation: Dictionary }>;
 for (const [code, additions] of Object.entries(localeCompletion)) {
-  const resource = resources[code as keyof typeof resources].translation as unknown as Record<string, Record<string, string>>;
+  const translation = legacy[code].translation;
   for (const [group, entries] of Object.entries(additions)) {
-    resource[group] = { ...resource[group], ...entries };
+    translation[group] = { ...translation[group], ...entries };
   }
 }
 
-const resolveLanguage = (code: string) => {
-  const base = code.toLowerCase().split(/[-_]/)[0];
-  return SUPPORTED_LANGUAGES.some((item) => item.code === base) ? base : undefined;
-};
-
-const savedLang = (() => {
-  try {
-    const saved = resolveLanguage(localStorage.getItem("babiesiq-lang") || "");
-    if (saved) return saved;
-  } catch {}
-  if (typeof navigator !== "undefined") {
-    for (const code of navigator.languages || [navigator.language]) {
-      const supported = resolveLanguage(code);
-      if (supported) return supported;
+export const resources: Resource = {};
+const english = legacy.en.translation;
+for (const [code, { words: sharedWords }] of Object.entries(locales)) {
+  const words: Record<string, string> = sharedWords;
+  const base = code.split("-")[0];
+  const existing = legacy[code]?.translation;
+  const baseTranslation = base !== code ? legacy[base]?.translation : undefined;
+  const translation: Dictionary = {};
+  const copy = { ...words };
+  for (const [group, entries] of Object.entries(english)) {
+    const resolved: Record<string, string> = {};
+    for (const [key, source] of Object.entries(entries)) {
+      const authored = existing?.[group]?.[key] ?? baseTranslation?.[group]?.[key];
+      const value = code === "en" ? source : words[source] ?? authored;
+      if (value) {
+        resolved[key] = value;
+        if (value !== source && !Object.hasOwn(copy, source)) copy[source] = value;
+      }
     }
+    if (Object.keys(resolved).length) translation[group] = resolved;
   }
-  return "en";
-})();
+  // Retain locale-only entries, including plural suffixes used by i18next.
+  for (const [group, entries] of Object.entries(existing ?? {})) {
+    translation[group] = { ...entries, ...translation[group] };
+  }
+  resources[code] = { translation, copy };
+}
 
-i18n.on("languageChanged", (code) => {
-  if (typeof document !== "undefined") applyDocumentDir(resolveLanguage(code) || "en");
-});
-
+const savedLang = initialLanguage();
+i18n.on("languageChanged", code => applyDocumentDir(resolveLanguage(code) ?? "en"));
 i18n.use(initReactI18next).init({
   resources,
   lng: savedLang,
-  supportedLngs: SUPPORTED_LANGUAGES.map((item) => item.code),
+  supportedLngs: SUPPORTED_LANGUAGES.map(item => item.code),
+  ns: ["translation", "copy"],
+  defaultNS: "translation",
   fallbackLng: "en",
+  returnEmptyString: false,
   interpolation: { escapeValue: false },
 });
+applyDocumentDir(savedLang);
 
-if (typeof document !== "undefined") applyDocumentDir(savedLang);
+export async function setPreferredLanguage(code: string) {
+  const language = resolveLanguage(code);
+  if (!language) return;
+  try { localStorage.setItem(LANGUAGE_STORAGE_KEY, language); } catch {}
+  await i18n.changeLanguage(language);
+}
+
+window.addEventListener("storage", event => {
+  if (event.key === LANGUAGE_STORAGE_KEY) {
+    const language = initialLanguage();
+    if (language !== i18n.language) void i18n.changeLanguage(language);
+  }
+});
 
 export default i18n;

@@ -56,7 +56,7 @@ export function OAuthCallbackPage() {
       setStatus("error");
       // Give the user a moment to see the message before redirecting
       setTimeout(() => {
-        window.location.replace(`/signin?error=${encodeURIComponent(code)}`);
+        window.location.replace(`${import.meta.env.BASE_URL}signin?error=${encodeURIComponent(code)}`);
       }, 3000);
       return;
     }
@@ -64,14 +64,14 @@ export function OAuthCallbackPage() {
     activateSession(token)
       .then((res) => {
         if (res.success) {
-          window.location.replace("/panel/dashboard");
+          window.location.replace(import.meta.env.BASE_URL + "panel/dashboard");
         } else {
           // Backend returned {success:false} — most likely Sessions.Get failed
           const code = "session_failed";
           setErrorMsg(getErrorMessage(code));
           setStatus("error");
           setTimeout(() => {
-            window.location.replace(`/signin?error=${encodeURIComponent(code)}&reason=${encodeURIComponent(res.error ?? "")}`);
+            window.location.replace(`${import.meta.env.BASE_URL}signin?error=${encodeURIComponent(code)}&reason=${encodeURIComponent(res.error ?? "")}`);
           }, 3000);
         }
       })
@@ -87,7 +87,7 @@ export function OAuthCallbackPage() {
         setErrorMsg(getErrorMessage(code));
         setStatus("error");
         setTimeout(() => {
-          window.location.replace(`/signin?error=${encodeURIComponent(code)}&reason=${encodeURIComponent(raw)}`);
+          window.location.replace(`${import.meta.env.BASE_URL}signin?error=${encodeURIComponent(code)}&reason=${encodeURIComponent(raw)}`);
         }, 3000);
       });
   }, []);

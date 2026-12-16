@@ -1,3 +1,4 @@
+import { UiCopy } from "@/components/UiCopy";
 import { AdminLayout } from "@/components/AdminLayout";
 import { listAdminUsers } from "@/lib/admin-api";
 import { ROLE_COLORS, ROLE_LABELS, STATUS_COLORS, type AdminUserRow } from "@/types/admin";
@@ -46,12 +47,11 @@ export function AdminUsersPage() {
       <div className="space-y-5">
         <div className="flex items-center justify-between gap-4 flex-wrap">
           <div>
-            <h1 className="text-2xl font-bold">Users</h1>
-            <p className="text-sm text-muted-foreground mt-0.5">{total} total users</p>
+            <h1 className="text-2xl font-bold"><UiCopy>{"Users"}</UiCopy></h1>
+            <p className="text-sm text-muted-foreground mt-0.5">{total}{" "}<UiCopy>{"total users"}</UiCopy></p>
           </div>
           <button onClick={() => refetch()} className="flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors">
-            <RefreshCw className="w-4 h-4" /> Refresh
-          </button>
+            <RefreshCw className="w-4 h-4" />{" "}<UiCopy>{"Refresh"}</UiCopy></button>
         </div>
 
         {/* Filters */}
@@ -67,19 +67,19 @@ export function AdminUsersPage() {
           </div>
           <select value={role} onChange={(e) => { setRole(e.target.value); setPage(1); }}
             className="px-3 py-2 rounded-lg border border-border bg-card text-sm focus:outline-none">
-            <option value="">All Roles</option>
-            <option value="free">Free</option>
-            <option value="pro">Pro</option>
-            <option value="pro_plus">Pro Plus</option>
-            <option value="business">Business</option>
+            <option value=""><UiCopy>{"All Roles"}</UiCopy></option>
+            <option value="free"><UiCopy>{"Free"}</UiCopy></option>
+            <option value="pro"><UiCopy>{"Pro"}</UiCopy></option>
+            <option value="pro_plus"><UiCopy>{"Pro Plus"}</UiCopy></option>
+            <option value="business"><UiCopy>{"Business"}</UiCopy></option>
           </select>
           <select value={status} onChange={(e) => { setStatus(e.target.value); setPage(1); }}
             className="px-3 py-2 rounded-lg border border-border bg-card text-sm focus:outline-none">
-            <option value="">All Status</option>
-            <option value="active">Active</option>
-            <option value="banned">Banned</option>
-            <option value="restricted">Restricted</option>
-            <option value="pending">Pending</option>
+            <option value=""><UiCopy>{"All Status"}</UiCopy></option>
+            <option value="active"><UiCopy>{"Active"}</UiCopy></option>
+            <option value="banned"><UiCopy>{"Banned"}</UiCopy></option>
+            <option value="restricted"><UiCopy>{"Restricted"}</UiCopy></option>
+            <option value="pending"><UiCopy>{"Pending"}</UiCopy></option>
           </select>
         </div>
 
@@ -89,12 +89,12 @@ export function AdminUsersPage() {
             <table className="w-full text-sm">
               <thead>
                 <tr className="border-b border-border">
-                  <th className="text-left px-4 py-3 font-medium text-muted-foreground">User</th>
-                  <th className="text-left px-4 py-3 font-medium text-muted-foreground">Role</th>
-                  <th className="text-left px-4 py-3 font-medium text-muted-foreground">Status</th>
-                  <th className="text-left px-4 py-3 font-medium text-muted-foreground">Request Analysis</th>
-                  <th className="text-left px-4 py-3 font-medium text-muted-foreground">Joined</th>
-                  <th className="text-left px-4 py-3 font-medium text-muted-foreground">Actions</th>
+                  <th className="text-left px-4 py-3 font-medium text-muted-foreground"><UiCopy>{"User"}</UiCopy></th>
+                  <th className="text-left px-4 py-3 font-medium text-muted-foreground"><UiCopy>{"Role"}</UiCopy></th>
+                  <th className="text-left px-4 py-3 font-medium text-muted-foreground"><UiCopy>{"Status"}</UiCopy></th>
+                  <th className="text-left px-4 py-3 font-medium text-muted-foreground"><UiCopy>{"Request Analysis"}</UiCopy></th>
+                  <th className="text-left px-4 py-3 font-medium text-muted-foreground"><UiCopy>{"Joined"}</UiCopy></th>
+                  <th className="text-left px-4 py-3 font-medium text-muted-foreground"><UiCopy>{"Actions"}</UiCopy></th>
                 </tr>
               </thead>
               <tbody>
@@ -115,9 +115,7 @@ export function AdminUsersPage() {
                         type="button"
                         onClick={() => void refetch()}
                         className="mt-3 rounded-lg border border-border px-3 py-1.5 text-sm hover:bg-muted"
-                      >
-                        Retry
-                      </button>
+                      ><UiCopy>{"Retry"}</UiCopy></button>
                     </td>
                   </tr>
                 )}
@@ -146,9 +144,9 @@ export function AdminUsersPage() {
                     </td>
                     <td className="px-4 py-3">
                       <div className="inline-grid grid-cols-2 gap-x-4 gap-y-1 rounded-lg border border-border/70 bg-muted/20 px-3 py-2 text-xs">
-                        <span className="text-muted-foreground">Today</span>
+                        <span className="text-muted-foreground"><UiCopy>{"Today"}</UiCopy></span>
                         <span className="text-right font-semibold tabular-nums text-foreground">{u.daily_usage.toLocaleString()}</span>
-                        <span className="text-muted-foreground">Total</span>
+                        <span className="text-muted-foreground"><UiCopy>{"Total"}</UiCopy></span>
                         <span className="text-right font-semibold tabular-nums text-foreground">{u.total_usage.toLocaleString()}</span>
                       </div>
                     </td>
@@ -160,14 +158,12 @@ export function AdminUsersPage() {
                         to="/admin/users/$id"
                         params={{ id: String(u.id) }}
                         className="text-xs text-primary hover:underline font-medium"
-                      >
-                        Manage →
-                      </Link>
+                      ><UiCopy>{"Manage →"}</UiCopy></Link>
                     </td>
                   </tr>
                 ))}
                 {!isLoading && !isError && users.length === 0 && (
-                  <tr><td colSpan={6} className="text-center py-10 text-muted-foreground">No users found</td></tr>
+                  <tr><td colSpan={6} className="text-center py-10 text-muted-foreground"><UiCopy>{"No users found"}</UiCopy></td></tr>
                 )}
               </tbody>
             </table>
@@ -176,7 +172,7 @@ export function AdminUsersPage() {
           {/* Pagination */}
           {pages > 1 && (
             <div className="flex items-center justify-between px-4 py-3 border-t border-border">
-              <p className="text-sm text-muted-foreground">Page {page} of {pages}</p>
+              <p className="text-sm text-muted-foreground"><UiCopy>{"Page"}</UiCopy>{" "}{page}{" "}<UiCopy>{"of"}</UiCopy>{" "}{pages}</p>
               <div className="flex items-center gap-2">
                 <button onClick={() => setPage(p => Math.max(1, p - 1))} disabled={page === 1}
                   className="p-1.5 rounded-lg hover:bg-muted disabled:opacity-40 transition-colors">

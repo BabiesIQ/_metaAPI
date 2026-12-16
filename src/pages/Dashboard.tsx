@@ -1,3 +1,4 @@
+import { UiCopy } from "@/components/UiCopy";
 import { DashboardLayout } from "@/components/DashboardLayout";
 import { ProtectedRoute } from "@/components/ProtectedRoute";
 import { Badge } from "@/components/ui/badge";
@@ -131,8 +132,7 @@ function DashboardContent() {
                 <Badge
                   className={`px-3 py-1 text-xs font-body font-medium rounded-full ${PLAN_BADGE[(plan?.code as PlanCode) ?? "free"]}`}
                 >
-                  {plan?.name ?? "Free"} Plan
-                </Badge>
+                  {plan?.name ?? "Free"}{" "}<UiCopy>{"Plan"}</UiCopy></Badge>
               )}
             </div>
           </div>

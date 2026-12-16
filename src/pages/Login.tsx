@@ -151,7 +151,7 @@ export function LoginPage() {
   };
 
   return (
-    <AuthShell>
+    <AuthShell accountForm>
       <motion.div
         initial={{ opacity: 0, y: 14 }}
         animate={{ opacity: 1, y: 0 }}

@@ -1,3 +1,4 @@
+import { UiCopy } from "@/components/UiCopy";
 import { MetaIcon } from "@/components/MetaIcon";
 import { DashboardLayout } from "@/components/DashboardLayout";
 import { ProtectedRoute } from "@/components/ProtectedRoute";
@@ -353,8 +354,7 @@ export function ProfileSettingsPage() {
                             variant="outline"
                             className={`text-xs border-border ${PLAN_COLORS[planCode]}`}
                           >
-                            {PLAN_LABELS[planCode]} Plan
-                          </Badge>
+                            {PLAN_LABELS[planCode]}{" "}<UiCopy>{"Plan"}</UiCopy></Badge>
                         </div>
                       </div>
                     )}
@@ -682,14 +682,10 @@ function ConnectedAppsCard() {
           <CardTitle className="font-display text-base flex items-center gap-2">
             <div className="w-7 h-7 rounded-lg bg-primary/10 flex items-center justify-center">
               <Link2 className="w-4 h-4 text-primary" />
-            </div>
-            Connected Apps
-          </CardTitle>
+            </div><UiCopy>{"Connected Apps"}</UiCopy></CardTitle>
         </CardHeader>
         <CardContent>
-          <p className="text-sm text-muted-foreground mb-4">
-            Connect external apps to enable quick login and bot commands.
-          </p>
+          <p className="text-sm text-muted-foreground mb-4"><UiCopy>{"Connect external apps to enable quick login and bot commands."}</UiCopy></p>
 
           <div className="rounded-xl border border-border bg-background p-4">
             <div className="flex items-center justify-between gap-4 flex-wrap">
@@ -704,17 +700,16 @@ function ConnectedAppsCard() {
                   ) : isConnected ? (
                     <div className="flex items-center gap-1.5 mt-0.5">
                       <div className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-                      <span className="text-xs text-emerald-500">Connected</span>
+                      <span className="text-xs text-emerald-500"><UiCopy>{"Connected"}</UiCopy></span>
                       {data?.telegram_id && (
-                        <span className="text-xs text-muted-foreground">
-                          · ID {data.telegram_id}
+                        <span className="text-xs text-muted-foreground"><UiCopy>{"· ID"}</UiCopy>{" "}{data.telegram_id}
                         </span>
                       )}
                     </div>
                   ) : (
                     <div className="flex items-center gap-1.5 mt-0.5">
                       <div className="w-1.5 h-1.5 rounded-full bg-muted-foreground/40" />
-                      <span className="text-xs text-muted-foreground">Not connected</span>
+                      <span className="text-xs text-muted-foreground"><UiCopy>{"Not connected"}</UiCopy></span>
                     </div>
                   )}
                 </div>
@@ -734,9 +729,7 @@ function ConnectedAppsCard() {
                       <Spinner />
                     ) : (
                       <Link2Off className="w-3.5 h-3.5" />
-                    )}
-                    Disconnect
-                  </Button>
+                    )}<UiCopy>{"Disconnect"}</UiCopy></Button>
                 ) : (
                   <a
                     href={botUrl}
@@ -744,20 +737,16 @@ function ConnectedAppsCard() {
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-border hover:border-primary/40 text-xs font-medium text-foreground transition-colors"
                   >
-                    <TelegramIcon className="w-3.5 h-3.5 text-[#229ED9]" />
-                    Connect via Bot
-                  </a>
+                    <TelegramIcon className="w-3.5 h-3.5 text-[#229ED9]" /><UiCopy>{"Connect via Bot"}</UiCopy></a>
                 )}
               </div>
             </div>
 
             {!isConnected && !isLoading && (
               <div className="mt-3 pt-3 border-t border-border/50">
-                <p className="text-xs text-muted-foreground">
-                  Open the Telegram bot and use{" "}
+                <p className="text-xs text-muted-foreground"><UiCopy>{"Open the Telegram bot and use"}</UiCopy>{" "}
                   <code className="bg-muted px-1 py-0.5 rounded">/login</code> →{" "}
-                  <span className="text-foreground font-medium">◈ Automated Login</span> to connect.
-                </p>
+                  <span className="text-foreground font-medium"><UiCopy>{"◈ Automated Login"}</UiCopy></span>{" "}<UiCopy>{"to connect."}</UiCopy></p>
               </div>
             )}
           </div>

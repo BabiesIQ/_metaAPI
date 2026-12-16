@@ -87,8 +87,8 @@ export const useAuthStore = create<AuthState>((set) => ({
               avatar: res.data.user.avatar,
             },
           });
-          if (!window.location.pathname.startsWith("/banned")) {
-            window.location.href = "/banned";
+          if (!window.location.pathname.startsWith(import.meta.env.BASE_URL + "banned")) {
+            window.location.href = import.meta.env.BASE_URL + "banned";
           }
           return;
         }

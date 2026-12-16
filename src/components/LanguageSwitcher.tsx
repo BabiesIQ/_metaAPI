@@ -2,14 +2,14 @@ import { useState } from "react";
 import { Check, ChevronDown, Search } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
-import { SUPPORTED_LANGUAGES } from "@/lib/i18n";
+import { setPreferredLanguage, SUPPORTED_LANGUAGES } from "@/lib/i18n";
 import { MetaIcon, MetaLogo } from "./MetaIcon";
 
 export function LanguageSwitcher({ variant = "compact" }: { variant?: "compact" | "row" | "floating" }) {
   const { t, i18n } = useTranslation();
   const [open, setOpen] = useState(false);
   const [search, setSearch] = useState("");
-  const current = (i18n.resolvedLanguage || i18n.language || "en").split("-")[0];
+  const current = i18n.language || "en";
   const term = search.trim().toLocaleLowerCase();
   const choices = SUPPORTED_LANGUAGES.filter((lang) => [lang.code, lang.name, lang.nativeName].some(value => value.toLocaleLowerCase().includes(term)));
   const onOpenChange = (next: boolean) => { setOpen(next); if (!next) setSearch(""); };
@@ -34,7 +34,7 @@ export function LanguageSwitcher({ variant = "compact" }: { variant?: "compact" 
           <p className="py-3 text-xs text-muted-foreground">{t("common.language")} · {SUPPORTED_LANGUAGES.length}</p>
         </div>
         <div className="grid min-h-0 flex-1 grid-cols-2 content-start gap-2 overflow-y-auto overscroll-contain px-5 pb-6 sm:grid-cols-3 sm:px-8">
-          {choices.map(lang => <button key={lang.code} type="button" aria-pressed={current === lang.code} data-ocid={`header.lang.${lang.code}.button`} onClick={async () => { await i18n.changeLanguage(lang.code); onOpenChange(false); }} className={`flex min-h-14 min-w-0 items-center gap-2 rounded-xl border p-3 text-start text-sm transition-colors hover:bg-muted ${current === lang.code ? "border-primary bg-primary/10" : "border-border"}`}><span aria-hidden="true" className="shrink-0 text-xl">{lang.flag}</span><span lang={lang.code} dir={lang.dir} className="min-w-0 flex-1 break-words">{lang.nativeName}</span>{current === lang.code && <Check className="h-4 w-4 shrink-0 text-primary"/>}</button>)}
+          {choices.map(lang => <button key={lang.code} type="button" aria-pressed={current === lang.code} data-ocid={`header.lang.${lang.code}.button`} onClick={async () => { await setPreferredLanguage(lang.code); onOpenChange(false); }} className={`flex min-h-14 min-w-0 items-center gap-2 rounded-xl border p-3 text-start text-sm transition-colors hover:bg-muted ${current === lang.code ? "border-primary bg-primary/10" : "border-border"}`}><span aria-hidden="true" className="shrink-0 text-xl">{lang.flag}</span><span lang={lang.code} dir={lang.dir} className="min-w-0 flex-1 break-words">{lang.nativeName}</span>{current === lang.code && <Check className="h-4 w-4 shrink-0 text-primary"/>}</button>)}
           {choices.length === 0 && <p className="col-span-full py-8 text-center text-sm text-muted-foreground">{t("common.no_language_results")}</p>}
         </div>
         <p className="border-t border-border px-5 py-3 text-xs text-muted-foreground sm:px-8">{t("common.language_saved")}</p>

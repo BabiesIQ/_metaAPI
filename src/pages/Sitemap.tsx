@@ -1,3 +1,4 @@
+import { UiCopy } from "@/components/UiCopy";
 import { Link } from "@tanstack/react-router";
 import { motion } from "motion/react";
 import {
@@ -76,10 +77,9 @@ export function SitemapPage() {
         <div className="mx-auto max-w-6xl">
           <header className="mx-auto mb-12 max-w-3xl text-center">
             <span className="mb-4 inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-primary">
-              <Map className="h-4 w-4" aria-hidden="true" /> Website guide
-            </span>
-            <h1 className="font-display text-4xl font-bold tracking-tight text-foreground md:text-5xl">Explore BabiesIQ</h1>
-            <p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-muted-foreground">Find product information, API references, pricing, support, and policies. Each page is grouped by purpose for a quicker route to what you need.</p>
+              <Map className="h-4 w-4" aria-hidden="true" />{" "}<UiCopy>{"Website guide"}</UiCopy></span>
+            <h1 className="font-display text-4xl font-bold tracking-tight text-foreground md:text-5xl"><UiCopy>{"Explore BabiesIQ"}</UiCopy></h1>
+            <p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-muted-foreground"><UiCopy>{"Find product information, API references, pricing, support, and policies. Each page is grouped by purpose for a quicker route to what you need."}</UiCopy></p>
           </header>
 
           <div className="space-y-12">
@@ -113,18 +113,18 @@ export function SitemapPage() {
               aria-labelledby="sitemap-account-heading"
             >
               <div className="mb-5">
-                <h2 id="sitemap-account-heading" className="font-display text-xl font-bold text-foreground">Your account</h2>
-                <p className="mt-1 text-sm text-muted-foreground">Account pages are available to members and are intentionally excluded from search indexing.</p>
+                <h2 id="sitemap-account-heading" className="font-display text-xl font-bold text-foreground"><UiCopy>{"Your account"}</UiCopy></h2>
+                <p className="mt-1 text-sm text-muted-foreground"><UiCopy>{"Account pages are available to members and are intentionally excluded from search indexing."}</UiCopy></p>
               </div>
               <div className="grid gap-4 sm:grid-cols-2">
                 <Link to="/signup" className="group flex items-center gap-4 rounded-2xl border border-border bg-card/80 p-5 transition-all hover:-translate-y-1 hover:border-primary/40 hover:bg-primary/5">
                   <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-500"><UserRoundPlus className="h-5 w-5" aria-hidden="true" /></span>
-                  <span><span className="block font-display font-semibold text-foreground">Create an account</span><span className="mt-1 block text-sm text-muted-foreground">Start using the BabiesIQ developer platform.</span></span>
+                  <span><span className="block font-display font-semibold text-foreground"><UiCopy>{"Create an account"}</UiCopy></span><span className="mt-1 block text-sm text-muted-foreground"><UiCopy>{"Start using the BabiesIQ developer platform."}</UiCopy></span></span>
                   <ArrowUpRight className="ml-auto h-4 w-4 text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
                 </Link>
                 <Link to="/signin" className="group flex items-center gap-4 rounded-2xl border border-border bg-card/80 p-5 transition-all hover:-translate-y-1 hover:border-primary/40 hover:bg-primary/5">
                   <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-sky-500/10 text-sky-500"><LogIn className="h-5 w-5" aria-hidden="true" /></span>
-                  <span><span className="block font-display font-semibold text-foreground">Sign in</span><span className="mt-1 block text-sm text-muted-foreground">Open your account and API dashboard.</span></span>
+                  <span><span className="block font-display font-semibold text-foreground"><UiCopy>{"Sign in"}</UiCopy></span><span className="mt-1 block text-sm text-muted-foreground"><UiCopy>{"Open your account and API dashboard."}</UiCopy></span></span>
                   <ArrowUpRight className="ml-auto h-4 w-4 text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
                 </Link>
               </div>
@@ -132,9 +132,8 @@ export function SitemapPage() {
           </div>
 
           <div className="mt-12 flex justify-center">
-            <a href="/sitemap.xml" className="inline-flex items-center gap-2 rounded-lg border border-border px-4 py-2.5 text-sm font-medium text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground">
-              <FileText className="h-4 w-4" aria-hidden="true" /> Open machine-readable XML sitemap
-            </a>
+            <a href={import.meta.env.BASE_URL + "sitemap.xml"} className="inline-flex items-center gap-2 rounded-lg border border-border px-4 py-2.5 text-sm font-medium text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground">
+              <FileText className="h-4 w-4" aria-hidden="true" />{" "}<UiCopy>{"Open machine-readable XML sitemap"}</UiCopy></a>
           </div>
         </div>
       </section>

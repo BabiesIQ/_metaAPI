@@ -1,3 +1,4 @@
+import { UiCopy } from "@/components/UiCopy";
 import { MetaIcon } from "@/components/MetaIcon";
 import { useState } from "react";
 import { motion } from "motion/react";
@@ -292,17 +293,10 @@ export function SdkPage() {
           <div className="max-w-5xl mx-auto">
             <div className="flex items-center gap-2 mb-3">
               <Package className="w-4 h-4 text-primary" />
-              <span className="text-[10px] font-mono text-primary uppercase tracking-widest">
-                SDKs &amp; CLI
-              </span>
+              <span className="text-[10px] font-mono text-primary uppercase tracking-widest"><UiCopy>{"SDKs & CLI"}</UiCopy></span>
             </div>
-            <h1 className="font-display font-semibold text-3xl md:text-4xl text-foreground mb-3 flex flex-wrap items-center gap-3 tracking-tight justify-center"><MetaIcon name="sdk" size={44} />
-              Official Client Libraries
-            </h1>
-            <p className="text-sm text-muted-foreground font-body max-w-xl mb-8 leading-relaxed">
-              Typed, zero-boilerplate SDKs for Python, JavaScript, Go, and PHP.
-              Plus a native CLI for terminal-based workflows.
-            </p>
+            <h1 className="font-display font-semibold text-3xl md:text-4xl text-foreground mb-3 flex flex-wrap items-center gap-3 tracking-tight justify-center"><MetaIcon name="sdk" size={44} /><UiCopy>{"Official Client Libraries"}</UiCopy></h1>
+            <p className="text-sm text-muted-foreground font-body max-w-xl mb-8 leading-relaxed"><UiCopy>{"Typed, zero-boilerplate SDKs for Python, JavaScript, Go, and PHP. Plus a native CLI for terminal-based workflows."}</UiCopy></p>
             <div className="flex flex-wrap gap-3">
               {[
                 { icon: Shield, text: "MIT Licensed" },
@@ -323,9 +317,7 @@ export function SdkPage() {
                 rel="noopener noreferrer"
                 className="flex items-center gap-1.5 text-xs text-primary border border-primary/30 rounded-full px-3 py-1 hover:bg-primary/5 transition-colors"
               >
-                <GitBranch className="w-3 h-3" />
-                View on GitHub
-                <ExternalLink className="w-2.5 h-2.5" />
+                <GitBranch className="w-3 h-3" /><UiCopy>{"View on GitHub"}</UiCopy><ExternalLink className="w-2.5 h-2.5" />
               </a>
             </div>
           </div>
@@ -334,9 +326,7 @@ export function SdkPage() {
         <div className="max-w-5xl mx-auto px-6 py-10 space-y-14">
           {/* ── SDK Tabs ── */}
           <section>
-            <h2 className="font-display font-bold text-xl text-foreground mb-6">
-              Choose your language
-            </h2>
+            <h2 className="font-display font-bold text-xl text-foreground mb-6"><UiCopy>{"Choose your language"}</UiCopy></h2>
 
             {/* Tab bar */}
             <div className="flex flex-wrap gap-2 mb-8">
@@ -373,8 +363,7 @@ export function SdkPage() {
                   </div>
                   <div>
                     <h3 className="font-display font-bold text-lg text-foreground">
-                      {sdk.label} SDK
-                    </h3>
+                      {sdk.label}{" "}<UiCopy>{"SDK"}</UiCopy></h3>
                     <div className="flex items-center gap-2 mt-1">
                       <Badge variant="outline" className="text-[10px] font-mono px-2 py-0 border-border">
                         {sdk.badge}
@@ -391,17 +380,13 @@ export function SdkPage() {
                   rel="noopener noreferrer"
                   className={`flex items-center gap-1.5 text-[11px] font-medium ${sdk.accent} hover:opacity-80 transition-opacity`}
                 >
-                  <Download className="w-3.5 h-3.5" />
-                  Source
-                  <ExternalLink className="w-3 h-3" />
+                  <Download className="w-3.5 h-3.5" /><UiCopy>{"Source"}</UiCopy><ExternalLink className="w-3 h-3" />
                 </a>
               </div>
 
               {/* Install */}
               <div className="mb-5">
-                <p className="text-[10px] font-mono text-muted-foreground uppercase tracking-widest mb-2">
-                  Install
-                </p>
+                <p className="text-[10px] font-mono text-muted-foreground uppercase tracking-widest mb-2"><UiCopy>{"Install"}</UiCopy></p>
                 <InstallBlock cmd={sdk.install} />
                 {sdk.importNote && (
                   <p className="text-[11px] text-muted-foreground font-body mt-2 pl-1">
@@ -412,7 +397,7 @@ export function SdkPage() {
 
               {/* Package name */}
               <div className="mb-5 flex items-center gap-3 text-xs font-mono">
-                <span className="text-muted-foreground">Package:</span>
+                <span className="text-muted-foreground"><UiCopy>{"Package:"}</UiCopy></span>
                 <code className={`${sdk.accent} bg-background/50 px-2 py-0.5 rounded`}>
                   {sdk.pkg}
                 </code>
@@ -420,9 +405,7 @@ export function SdkPage() {
 
               {/* Usage */}
               <div>
-                <p className="text-[10px] font-mono text-muted-foreground uppercase tracking-widest mb-2">
-                  Quick Example
-                </p>
+                <p className="text-[10px] font-mono text-muted-foreground uppercase tracking-widest mb-2"><UiCopy>{"Quick Example"}</UiCopy></p>
                 <CodeBlock code={sdk.usage} lang={sdk.label.toLowerCase().split("/")[0].trim()} />
               </div>
             </motion.div>
@@ -430,12 +413,8 @@ export function SdkPage() {
 
           {/* ── All SDKs overview ── */}
           <section>
-            <h2 className="font-display font-bold text-xl text-foreground mb-2">
-              All packages at a glance
-            </h2>
-            <p className="text-sm text-muted-foreground mb-6">
-              One command to get started in any language.
-            </p>
+            <h2 className="font-display font-bold text-xl text-foreground mb-2"><UiCopy>{"All packages at a glance"}</UiCopy></h2>
+            <p className="text-sm text-muted-foreground mb-6"><UiCopy>{"One command to get started in any language."}</UiCopy></p>
             <div className="space-y-3">
               {SDKS.map((s, i) => (
                 <motion.div
@@ -463,9 +442,7 @@ export function SdkPage() {
                     type="button"
                     onClick={() => setActiveSDK(s.id)}
                     className="flex items-center gap-1 text-[11px] text-primary hover:text-primary/80 transition-colors shrink-0"
-                  >
-                    View details
-                    <ChevronRight className="w-3 h-3" />
+                  ><UiCopy>{"View details"}</UiCopy><ChevronRight className="w-3 h-3" />
                   </button>
                 </motion.div>
               ))}
@@ -476,11 +453,9 @@ export function SdkPage() {
           <section>
             <div className="flex items-center gap-2 mb-2">
               <Terminal className="w-5 h-5 text-primary" />
-              <h2 className="font-display font-bold text-xl text-foreground">CLI Tool</h2>
+              <h2 className="font-display font-bold text-xl text-foreground"><UiCopy>{"CLI Tool"}</UiCopy></h2>
             </div>
-            <p className="text-sm text-muted-foreground mb-6">
-              Native Go binary — search, stream, and download from your terminal. No runtime needed.
-            </p>
+            <p className="text-sm text-muted-foreground mb-6"><UiCopy>{"Native Go binary — search, stream, and download from your terminal. No runtime needed."}</UiCopy></p>
 
             <div className="rounded-xl border border-border bg-card overflow-hidden">
               <div className="flex items-center gap-2 px-4 py-2.5 border-b border-border bg-muted/30">
@@ -489,7 +464,7 @@ export function SdkPage() {
                   <div className="w-2.5 h-2.5 rounded-full bg-yellow-500/60" />
                   <div className="w-2.5 h-2.5 rounded-full bg-green-500/60" />
                 </div>
-                <span className="text-[10px] font-mono text-muted-foreground ml-2">Terminal</span>
+                <span className="text-[10px] font-mono text-muted-foreground ml-2"><UiCopy>{"Terminal"}</UiCopy></span>
               </div>
               <div className="p-5 space-y-5">
                 {[
@@ -518,16 +493,13 @@ export function SdkPage() {
 
             <div className="mt-4 flex items-center justify-between gap-3 rounded-lg border border-border bg-muted/20 px-4 py-3">
               <div className="flex items-center gap-2 text-xs text-muted-foreground">
-                <Globe className="w-3.5 h-3.5 text-primary" />
-                Cross-platform — macOS, Linux, Windows (WSL)
-              </div>
+                <Globe className="w-3.5 h-3.5 text-primary" /><UiCopy>{"Cross-platform — macOS, Linux, Windows (WSL)"}</UiCopy></div>
               <a
                 href="https://github.com/BabiesIQ/web/tree/main/cli"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-1 text-[11px] text-primary hover:text-primary/80 transition-colors"
-              >
-                Source <ExternalLink className="w-3 h-3" />
+              ><UiCopy>{"Source"}</UiCopy>{" "}<ExternalLink className="w-3 h-3" />
               </a>
             </div>
           </section>
@@ -536,20 +508,14 @@ export function SdkPage() {
           <section>
             <div className="flex items-center gap-2 mb-2">
               <Upload className="w-5 h-5 text-primary" />
-              <h2 className="font-display font-bold text-xl text-foreground">
-                Package ko Public kaise karein?
-              </h2>
+              <h2 className="font-display font-bold text-xl text-foreground"><UiCopy>{"Package ko Public kaise karein?"}</UiCopy></h2>
             </div>
-            <p className="text-sm text-muted-foreground mb-2">
-              Automatically publish nahi hota — ek baar manually setup karna hoga. Phir GitHub Actions se automate kar sakte ho.
-            </p>
+            <p className="text-sm text-muted-foreground mb-2"><UiCopy>{"Publish the first release manually. After that, you can automate releases with GitHub Actions."}</UiCopy></p>
             <div className="mb-8 flex gap-3 p-4 rounded-lg border border-primary/20 bg-primary/5">
               <BookOpen className="w-4 h-4 text-primary shrink-0 mt-0.5" />
               <p className="text-xs text-muted-foreground leading-relaxed">
-                <strong className="text-foreground">Python (PyPI):</strong> Package name{" "}
-                <code className="font-mono text-primary text-[11px]">biq-api</code> already available hai. Niche ke steps follow karo.
-                JavaScript ke liye npm, Go ke liye pkg.go.dev (automatic), PHP ke liye Packagist.
-              </p>
+                <strong className="text-foreground"><UiCopy>{"Python (PyPI):"}</UiCopy></strong>{" "}<UiCopy>{"Package name"}</UiCopy>{" "}
+                <code className="font-mono text-primary text-[11px]">biq-api</code>{" "}<UiCopy>{"already available hai. Niche ke steps follow karo. JavaScript ke liye npm, Go ke liye pkg.go.dev (automatic), PHP ke liye Packagist."}</UiCopy></p>
             </div>
 
             <div className="space-y-4">
@@ -628,24 +594,16 @@ export function SdkPage() {
 
           {/* ── CTA ── */}
           <section className="rounded-2xl border border-primary/20 bg-primary/5 p-8 text-center">
-            <h2 className="font-display font-bold text-2xl text-foreground mb-3">
-              Ready to build?
-            </h2>
-            <p className="text-sm text-muted-foreground mb-6 max-w-md mx-auto">
-              Get your API key, pick your SDK, and start streaming in minutes.
-            </p>
+            <h2 className="font-display font-bold text-2xl text-foreground mb-3"><UiCopy>{"Ready to build?"}</UiCopy></h2>
+            <p className="text-sm text-muted-foreground mb-6 max-w-md mx-auto"><UiCopy>{"Get your API key, pick your SDK, and start streaming in minutes."}</UiCopy></p>
             <div className="flex flex-wrap justify-center gap-3">
               <Link to="/signup">
-                <Button className="gradient-primary text-white font-display font-semibold gap-2">
-                  Get API Key
-                  <ChevronRight className="w-4 h-4" />
+                <Button className="gradient-primary text-white font-display font-semibold gap-2"><UiCopy>{"Get API Key"}</UiCopy><ChevronRight className="w-4 h-4" />
                 </Button>
               </Link>
               <Link to="/docs">
                 <Button variant="outline" className="font-display font-semibold gap-2">
-                  <BookOpen className="w-4 h-4" />
-                  Full Docs
-                </Button>
+                  <BookOpen className="w-4 h-4" /><UiCopy>{"Full Docs"}</UiCopy></Button>
               </Link>
             </div>
           </section>

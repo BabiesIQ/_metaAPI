@@ -14,7 +14,7 @@ let cachedConfig: Config = { ...defaultConfig };
 
 export async function loadConfig(): Promise<void> {
   try {
-    const res = await fetch("/config.json");
+    const res = await fetch(import.meta.env.BASE_URL + "config.json");
     if (res.ok) {
       const data = (await res.json()) as Partial<Config>;
       cachedConfig = {

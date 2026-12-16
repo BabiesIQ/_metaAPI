@@ -1,3 +1,4 @@
+import { UiCopy } from "@/components/UiCopy";
 import { MetaIcon } from "@/components/MetaIcon";
 import { Layout } from "@/components/Layout";
 import { Link } from "@tanstack/react-router";
@@ -141,25 +142,17 @@ export function TermsPage() {
           <div className="max-w-4xl mx-auto">
             <div className="flex items-center gap-2 mb-3">
               <FileText className="w-4 h-4 text-primary" />
-              <span className="text-[10px] font-mono text-primary uppercase tracking-widest">
-                Legal
-              </span>
+              <span className="text-[10px] font-mono text-primary uppercase tracking-widest"><UiCopy>{"Legal"}</UiCopy></span>
             </div>
-            <h1 className="font-display font-semibold text-2xl md:text-3xl text-foreground mb-2 flex flex-wrap items-center gap-3 tracking-tight justify-center"><MetaIcon name="docs" size={44} />
-              Terms of Service
-            </h1>
-            <p className="text-sm text-muted-foreground font-body">
-              Last updated: January 2025 · Effective date: January 2025
-            </p>
+            <h1 className="font-display font-semibold text-2xl md:text-3xl text-foreground mb-2 flex flex-wrap items-center gap-3 tracking-tight justify-center"><MetaIcon name="docs" size={44} /><UiCopy>{"Terms of Service"}</UiCopy></h1>
+            <p className="text-sm text-muted-foreground font-body"><UiCopy>{"Last updated: January 2025 · Effective date: January 2025"}</UiCopy></p>
           </div>
         </div>
 
         <div className="max-w-4xl mx-auto px-4 py-10 flex gap-10">
           <aside className="hidden lg:block w-52 flex-shrink-0">
             <div className="sticky top-24">
-              <p className="text-[10px] font-mono font-bold text-muted-foreground uppercase tracking-widest mb-3">
-                Contents
-              </p>
+              <p className="text-[10px] font-mono font-bold text-muted-foreground uppercase tracking-widest mb-3"><UiCopy>{"Contents"}</UiCopy></p>
               <nav className="flex flex-col gap-0.5">
                 {SECTIONS.map((s) => (
                   <a
@@ -175,27 +168,18 @@ export function TermsPage() {
           </aside>
 
           <div className="flex-1 min-w-0">
-            <p className="text-sm text-muted-foreground font-body leading-relaxed mb-8 p-4 rounded-lg bg-card border border-border">
-              These Terms of Service govern your use of the BabiesIQ platform at{" "}
+            <p className="text-sm text-muted-foreground font-body leading-relaxed mb-8 p-4 rounded-lg bg-card border border-border"><UiCopy>{"These Terms of Service govern your use of the BabiesIQ platform at"}</UiCopy>{" "}
               <a
                 href="https://babiesiq.com"
                 className="text-primary hover:underline"
               >
                 babiesiq.com
-              </a>
-              . Please read them carefully before using the service.
-            </p>
+              </a><UiCopy>{". Please read them carefully before using the service."}</UiCopy></p>
             {SECTIONS.map((s) => (
               <PolicySection key={s.id} {...s} />
             ))}
-            <p className="text-xs text-muted-foreground font-body mt-8 pt-6 border-t border-border">
-              By using BabiesIQ you acknowledge that you have read and agree to
-              these Terms.{" "}
-              <Link to="/contact" className="text-primary hover:underline">
-                Contact us
-              </Link>{" "}
-              with any questions.
-            </p>
+            <p className="text-xs text-muted-foreground font-body mt-8 pt-6 border-t border-border"><UiCopy>{"By using BabiesIQ you acknowledge that you have read and agree to these Terms."}</UiCopy>{" "}
+              <Link to="/contact" className="text-primary hover:underline"><UiCopy>{"Contact us"}</UiCopy></Link>{" "}<UiCopy>{"with any questions."}</UiCopy></p>
           </div>
         </div>
       </motion.div>

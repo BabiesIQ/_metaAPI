@@ -1,3 +1,4 @@
+import { UiCopy } from "@/components/UiCopy";
 "use client";
 
 import { Slot } from "@radix-ui/react-slot";
@@ -196,8 +197,8 @@ function Sidebar({
           side={side}
         >
           <SheetHeader className="sr-only">
-            <SheetTitle>Sidebar</SheetTitle>
-            <SheetDescription>Displays the mobile sidebar.</SheetDescription>
+            <SheetTitle><UiCopy>{"Sidebar"}</UiCopy></SheetTitle>
+            <SheetDescription><UiCopy>{"Displays the mobile sidebar."}</UiCopy></SheetDescription>
           </SheetHeader>
           <div className="flex h-full w-full flex-col">{children}</div>
         </SheetContent>
@@ -274,7 +275,7 @@ function SidebarTrigger({
       {...props}
     >
       <PanelLeftIcon />
-      <span className="sr-only">Toggle Sidebar</span>
+      <span className="sr-only"><UiCopy>{"Toggle Sidebar"}</UiCopy></span>
     </Button>
   );
 }

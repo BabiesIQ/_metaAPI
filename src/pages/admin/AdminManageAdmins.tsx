@@ -1,3 +1,4 @@
+import { UiCopy } from "@/components/UiCopy";
 import { AdminLayout } from "@/components/AdminLayout";
 import {
   addAdmin, listAdmins, removeAdmin,
@@ -61,13 +62,12 @@ export function AdminManageAdminsPage() {
       <div className="space-y-5 max-w-3xl mx-auto">
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-2xl font-bold">Manage Admins</h1>
-            <p className="text-sm text-muted-foreground mt-0.5">Owner-only — add, remove, and configure admin access</p>
+            <h1 className="text-2xl font-bold"><UiCopy>{"Manage Admins"}</UiCopy></h1>
+            <p className="text-sm text-muted-foreground mt-0.5"><UiCopy>{"Owner-only — add, remove, and configure admin access"}</UiCopy></p>
           </div>
           <button onClick={() => { setNewEmail(""); setNewName(""); setNewPass(""); setNewPerms([]); setModal("add"); }}
             className="flex items-center gap-2 px-4 py-2 rounded-lg bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 transition-colors">
-            <Plus className="w-4 h-4" /> Add Admin
-          </button>
+            <Plus className="w-4 h-4" />{" "}<UiCopy>{"Add Admin"}</UiCopy></button>
         </div>
 
         <div className="space-y-3">
@@ -85,8 +85,7 @@ export function AdminManageAdminsPage() {
                     <span className="font-medium">{admin.name}</span>
                     {admin.is_owner && (
                       <span className="text-xs px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/30 flex items-center gap-1">
-                        <Crown className="w-3 h-3" /> Owner
-                      </span>
+                        <Crown className="w-3 h-3" />{" "}<UiCopy>{"Owner"}</UiCopy></span>
                     )}
                     <span className={cn("text-xs px-2 py-0.5 rounded-full border capitalize",
                       admin.status === "active" ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/30" : "bg-red-500/10 text-red-400 border-red-500/30")}>
@@ -97,7 +96,7 @@ export function AdminManageAdminsPage() {
                   {!admin.is_owner && (
                     <div className="flex flex-wrap gap-1 mt-2">
                       {admin.permissions.length === 0 ? (
-                        <span className="text-xs text-muted-foreground">No permissions set</span>
+                        <span className="text-xs text-muted-foreground"><UiCopy>{"No permissions set"}</UiCopy></span>
                       ) : admin.permissions.map(p => (
                         <span key={p} className="text-xs px-1.5 py-0.5 rounded bg-muted text-muted-foreground">
                           {PERMISSION_LABELS[p] ?? p}
@@ -133,7 +132,7 @@ export function AdminManageAdminsPage() {
             </div>
           ))}
           {!isLoading && admins.length === 0 && (
-            <div className="text-center py-12 text-muted-foreground">No admins found.</div>
+            <div className="text-center py-12 text-muted-foreground"><UiCopy>{"No admins found."}</UiCopy></div>
           )}
         </div>
       </div>
@@ -145,13 +144,13 @@ export function AdminManageAdminsPage() {
 
             {modal === "add" && (
               <>
-                <h3 className="text-lg font-semibold mb-4">Add New Admin</h3>
+                <h3 className="text-lg font-semibold mb-4"><UiCopy>{"Add New Admin"}</UiCopy></h3>
                 <div className="space-y-3">
                   <input value={newName} onChange={(e) => setNewName(e.target.value)} placeholder="Full name" className="w-full px-3 py-2 rounded-lg border border-border bg-background text-sm focus:outline-none focus:ring-2 focus:ring-primary/40" />
                   <input type="email" value={newEmail} onChange={(e) => setNewEmail(e.target.value)} placeholder="Email" className="w-full px-3 py-2 rounded-lg border border-border bg-background text-sm focus:outline-none focus:ring-2 focus:ring-primary/40" />
                   <input type="password" value={newPass} onChange={(e) => setNewPass(e.target.value)} placeholder="Password (min 8 chars)" className="w-full px-3 py-2 rounded-lg border border-border bg-background text-sm focus:outline-none focus:ring-2 focus:ring-primary/40" />
                   <div>
-                    <p className="text-sm font-medium mb-2">Permissions</p>
+                    <p className="text-sm font-medium mb-2"><UiCopy>{"Permissions"}</UiCopy></p>
                     <div className="grid grid-cols-2 gap-2">
                       {ALL_PERMISSIONS.map((perm) => (
                         <label key={perm} className="flex items-center gap-2 text-xs cursor-pointer p-2 rounded-lg hover:bg-muted transition-colors">
@@ -163,7 +162,7 @@ export function AdminManageAdminsPage() {
                   </div>
                 </div>
                 <div className="flex gap-3 mt-5">
-                  <button onClick={() => setModal(null)} className="flex-1 py-2 rounded-lg border border-border text-sm hover:bg-muted">Cancel</button>
+                  <button onClick={() => setModal(null)} className="flex-1 py-2 rounded-lg border border-border text-sm hover:bg-muted"><UiCopy>{"Cancel"}</UiCopy></button>
                   <button
                     onClick={() => doAction(() => addAdmin({ email: newEmail, name: newName, password: newPass, permissions: newPerms }), "Admin added")}
                     disabled={loading || !newEmail || !newName || newPass.length < 8}
@@ -176,7 +175,7 @@ export function AdminManageAdminsPage() {
 
             {modal === "permissions" && selected && (
               <>
-                <h3 className="text-lg font-semibold mb-1">Edit Permissions</h3>
+                <h3 className="text-lg font-semibold mb-1"><UiCopy>{"Edit Permissions"}</UiCopy></h3>
                 <p className="text-sm text-muted-foreground mb-4">{selected.name} — {selected.email}</p>
                 <div className="grid grid-cols-2 gap-2">
                   {ALL_PERMISSIONS.map((perm) => (
@@ -187,7 +186,7 @@ export function AdminManageAdminsPage() {
                   ))}
                 </div>
                 <div className="flex gap-3 mt-5">
-                  <button onClick={() => setModal(null)} className="flex-1 py-2 rounded-lg border border-border text-sm hover:bg-muted">Cancel</button>
+                  <button onClick={() => setModal(null)} className="flex-1 py-2 rounded-lg border border-border text-sm hover:bg-muted"><UiCopy>{"Cancel"}</UiCopy></button>
                   <button
                     onClick={() => doAction(() => updateAdminPermissions(selected.id, editPerms), "Permissions updated")}
                     disabled={loading}
@@ -200,10 +199,10 @@ export function AdminManageAdminsPage() {
 
             {modal === "remove" && selected && (
               <>
-                <h3 className="text-lg font-semibold mb-2 text-red-400">Remove Admin</h3>
-                <p className="text-sm text-muted-foreground">Are you sure you want to remove <strong>{selected.name}</strong> ({selected.email}) as admin? This cannot be undone.</p>
+                <h3 className="text-lg font-semibold mb-2 text-red-400"><UiCopy>{"Remove Admin"}</UiCopy></h3>
+                <p className="text-sm text-muted-foreground"><UiCopy>{"Are you sure you want to remove"}</UiCopy>{" "}<strong>{selected.name}</strong> ({selected.email}<UiCopy>{") as admin? This cannot be undone."}</UiCopy></p>
                 <div className="flex gap-3 mt-5">
-                  <button onClick={() => setModal(null)} className="flex-1 py-2 rounded-lg border border-border text-sm hover:bg-muted">Cancel</button>
+                  <button onClick={() => setModal(null)} className="flex-1 py-2 rounded-lg border border-border text-sm hover:bg-muted"><UiCopy>{"Cancel"}</UiCopy></button>
                   <button
                     onClick={() => doAction(() => removeAdmin(selected.id), "Admin removed")}
                     disabled={loading}

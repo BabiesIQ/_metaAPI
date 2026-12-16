@@ -1,3 +1,4 @@
+import { UiCopy } from "@/components/UiCopy";
 import { MetaLogo } from "./MetaIcon";
 import { Link } from "@tanstack/react-router";
 import { ArrowUp, Check, Send } from "lucide-react";
@@ -296,33 +297,25 @@ export function Footer() {
                 ))}
               </div>
               <div className="mt-5 space-y-1.5 text-xs text-muted-foreground">
-                <p className="font-semibold uppercase tracking-[0.14em] text-foreground/80">
-                  Official links
-                </p>
+                <p className="font-semibold uppercase tracking-[0.14em] text-foreground/80"><UiCopy>{"Official links"}</UiCopy></p>
                 <a
                   href="https://www.instagram.com/uttam.rathore1m/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="block hover:text-foreground transition-colors"
-                >
-                  Founder Instagram: @uttam.rathore1m
-                </a>
+                ><UiCopy>{"Founder Instagram: @uttam.rathore1m"}</UiCopy></a>
                 <a
                   href="https://www.instagram.com/babiesiq.tech/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="block hover:text-foreground transition-colors"
-                >
-                  BabiesIQ.Tech Instagram
-                </a>
+                ><UiCopy>{"BabiesIQ.Tech Instagram"}</UiCopy></a>
                 <a
                   href="https://t.me/BABY_MUSIC09_BOT"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="block hover:text-foreground transition-colors"
-                >
-                  Official Telegram Bot: @BABY_MUSIC09_BOT
-                </a>
+                ><UiCopy>{"Official Telegram Bot: @BABY_MUSIC09_BOT"}</UiCopy></a>
               </div>
             </motion.div>
 
@@ -364,7 +357,7 @@ export function Footer() {
             transition={{ duration: 0.4, delay: 0.3 }}
           >
             <div className="flex items-center gap-1.5">
-              <span>© {year} BabiesIQ.Tech || Support Devs</span>
+              <span>© {year}{" "}<UiCopy>{"BabiesIQ.Tech || Support Devs"}</UiCopy></span>
             </div>
             <div className="flex items-center gap-4">
               <Link
@@ -388,9 +381,7 @@ export function Footer() {
               <Link
                 to="/sitemap"
                 className="hover:text-foreground transition-colors"
-              >
-                Site map
-              </Link>
+              ><UiCopy>{"Site map"}</UiCopy></Link>
             </div>
           </motion.div>
         </div>

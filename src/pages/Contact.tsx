@@ -1,3 +1,4 @@
+import { UiCopy } from "@/components/UiCopy";
 import { MetaIcon } from "@/components/MetaIcon";
 import { Layout } from "@/components/Layout";
 import { Button } from "@/components/ui/button";
@@ -213,16 +214,9 @@ export function ContactPage() {
             transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
           >
             <div className="inline-flex items-center gap-2 bg-primary/10 border border-primary/20 text-primary text-xs font-mono px-3 py-1 rounded-full mb-4">
-              <Mail className="w-3 h-3" />
-              Get in Touch
-            </div>
-            <h1 className="font-display font-semibold text-3xl md:text-4xl text-foreground mb-3 tracking-tight flex flex-wrap items-center gap-3 tracking-tight justify-center"><MetaIcon name="contact" size={44} />
-              Contact Us
-            </h1>
-            <p className="text-muted-foreground font-body text-sm max-w-md mx-auto">
-              Have a question, bug report, or want to explore the Business plan?
-              We respond within one business day.
-            </p>
+              <Mail className="w-3 h-3" /><UiCopy>{"Get in Touch"}</UiCopy></div>
+            <h1 className="font-display font-semibold text-3xl md:text-4xl text-foreground mb-3 tracking-tight flex flex-wrap items-center gap-3 tracking-tight justify-center"><MetaIcon name="contact" size={44} /><UiCopy>{"Contact Us"}</UiCopy></h1>
+            <p className="text-muted-foreground font-body text-sm max-w-md mx-auto"><UiCopy>{"Have a question, bug report, or want to explore the Business plan? We respond within one business day."}</UiCopy></p>
           </motion.div>
 
           {/* Why contact us */}
@@ -315,9 +309,7 @@ export function ContactPage() {
                   <span className="text-primary">Babies</span>
                   <span className="text-foreground">IQ</span>
                 </p>
-                <p className="text-xs text-muted-foreground font-body">
-                  YouTube Audio and Video Streaming API
-                </p>
+                <p className="text-xs text-muted-foreground font-body"><UiCopy>{"YouTube Audio and Video Streaming API"}</UiCopy></p>
               </div>
             </motion.div>
 
@@ -344,12 +336,8 @@ export function ContactPage() {
                     >
                       <AnimatedCheckmark />
                       <div>
-                        <h2 className="font-display font-semibold text-xl text-foreground mb-1">
-                          Message Sent!
-                        </h2>
-                        <p className="text-sm text-muted-foreground font-body">
-                          Thanks for reaching out. We will be in touch shortly.
-                        </p>
+                        <h2 className="font-display font-semibold text-xl text-foreground mb-1"><UiCopy>{"Message Sent!"}</UiCopy></h2>
+                        <p className="text-sm text-muted-foreground font-body"><UiCopy>{"Thanks for reaching out. We will be in touch shortly."}</UiCopy></p>
                       </div>
                       <Button
                         type="button"
@@ -365,9 +353,7 @@ export function ContactPage() {
                           });
                         }}
                         data-ocid="contact.send_another.button"
-                      >
-                        Send another message
-                      </Button>
+                      ><UiCopy>{"Send another message"}</UiCopy></Button>
                     </motion.div>
                   ) : (
                     <motion.form
@@ -392,8 +378,7 @@ export function ContactPage() {
                             htmlFor="contact-name"
                             className="text-sm font-body flex items-center gap-1.5 text-foreground"
                           >
-                            <MessageSquare className="w-3.5 h-3.5 text-muted-foreground" />
-                            Name{" "}
+                            <MessageSquare className="w-3.5 h-3.5 text-muted-foreground" /><UiCopy>{"Name"}</UiCopy>{" "}
                             <span className="text-destructive ml-0.5">*</span>
                           </Label>
                           <Input
@@ -437,8 +422,7 @@ export function ContactPage() {
                             htmlFor="contact-email"
                             className="text-sm font-body flex items-center gap-1.5 text-foreground"
                           >
-                            <Mail className="w-3.5 h-3.5 text-muted-foreground" />
-                            Email{" "}
+                            <Mail className="w-3.5 h-3.5 text-muted-foreground" /><UiCopy>{"Email"}</UiCopy>{" "}
                             <span className="text-destructive ml-0.5">*</span>
                           </Label>
                           <Input
@@ -484,8 +468,7 @@ export function ContactPage() {
                           htmlFor="contact-subject"
                           className="text-sm font-body flex items-center gap-1.5 text-foreground"
                         >
-                          <Tag className="w-3.5 h-3.5 text-muted-foreground" />
-                          Subject{" "}
+                          <Tag className="w-3.5 h-3.5 text-muted-foreground" /><UiCopy>{"Subject"}</UiCopy>{" "}
                           <span className="text-destructive ml-0.5">*</span>
                         </Label>
                         <Input
@@ -528,8 +511,7 @@ export function ContactPage() {
                         <Label
                           htmlFor="contact-message"
                           className="text-sm font-body flex items-center gap-1.5 text-foreground"
-                        >
-                          Message{" "}
+                        ><UiCopy>{"Message"}</UiCopy>{" "}
                           <span className="text-destructive ml-0.5">*</span>
                         </Label>
                         <Textarea
@@ -580,20 +562,14 @@ export function ContactPage() {
                               <span
                                 className="w-4 h-4 border-2 border-current border-t-transparent rounded-full animate-spin"
                                 aria-hidden="true"
-                              />
-                              Sending
-                            </>
+                              /><UiCopy>{"Sending"}</UiCopy></>
                           ) : (
                             <>
-                              <Send className="w-4 h-4" />
-                              Send Message
-                            </>
+                              <Send className="w-4 h-4" /><UiCopy>{"Send Message"}</UiCopy></>
                           )}
                         </Button>
                       </motion.div>
-                      <p className="text-center text-xs text-muted-foreground font-body">
-                        We typically respond within one business day.
-                      </p>
+                      <p className="text-center text-xs text-muted-foreground font-body"><UiCopy>{"We typically respond within one business day."}</UiCopy></p>
                     </motion.form>
                   )}
                 </AnimatePresence>

@@ -1,3 +1,4 @@
+import { UiCopy } from "@/components/UiCopy";
 import { MetaLogo } from "./MetaIcon";
 import { useAdminAuth } from "@/hooks/useAdminAuth";
 import { Link, useLocation } from "@tanstack/react-router";
@@ -64,7 +65,7 @@ export function AdminLayout({ children }: { children: React.ReactNode }) {
         <div className="flex items-center justify-between px-5 h-16 border-b border-border shrink-0">
           <Link to="/admin/dashboard" className="flex items-center gap-2 font-bold text-lg">
             <Shield className="w-5 h-5 text-primary" />
-            <span>Admin Panel</span>
+            <span><UiCopy>{"Admin Panel"}</UiCopy></span>
           </Link>
           <button onClick={() => setSidebarOpen(false)} className="lg:hidden text-muted-foreground hover:text-foreground">
             <X className="w-5 h-5" />
@@ -72,7 +73,7 @@ export function AdminLayout({ children }: { children: React.ReactNode }) {
         </div>
 
         {/* Nav */}
-        <nav className="flex-1 overflow-y-auto px-3 py-4 space-y-1">
+        <nav className="spotlight-list flex-1 overflow-y-auto px-3 py-4 space-y-1">
           {NAV_ITEMS.filter(canSee).map((item) => {
             const Icon = item.icon;
             const active = pathname === item.path || pathname.startsWith(item.path + "/");
@@ -80,6 +81,7 @@ export function AdminLayout({ children }: { children: React.ReactNode }) {
               <Link
                 key={item.path}
                 to={item.path}
+                aria-current={active ? "page" : undefined}
                 className={cn(
                   "flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors",
                   active
@@ -106,18 +108,14 @@ export function AdminLayout({ children }: { children: React.ReactNode }) {
               <p className="text-xs text-muted-foreground truncate">{admin?.email}</p>
             </div>
             {admin?.is_owner && (
-              <span className="text-xs px-1.5 py-0.5 rounded bg-amber-500/10 text-amber-400 border border-amber-500/30">
-                Owner
-              </span>
+              <span className="text-xs px-1.5 py-0.5 rounded bg-amber-500/10 text-amber-400 border border-amber-500/30"><UiCopy>{"Owner"}</UiCopy></span>
             )}
           </div>
           <button
             onClick={logout}
             className="flex items-center gap-2 w-full px-3 py-2 rounded-lg text-sm text-muted-foreground hover:bg-muted hover:text-foreground transition-colors"
           >
-            <LogOut className="w-4 h-4" />
-            Sign Out
-          </button>
+            <LogOut className="w-4 h-4" /><UiCopy>{"Sign Out"}</UiCopy></button>
         </div>
       </aside>
 
@@ -141,9 +139,7 @@ export function AdminLayout({ children }: { children: React.ReactNode }) {
             <Menu className="w-5 h-5" />
           </button>
           <div className="flex-1">
-            <h2 className="font-semibold text-sm text-muted-foreground">
-              BabiesIQ Admin
-            </h2>
+            <h2 className="font-semibold text-sm text-muted-foreground"><UiCopy>{"BabiesIQ Admin"}</UiCopy></h2>
           </div>
           <div className="flex items-center gap-2 text-xs text-muted-foreground">
             <Shield className="w-3.5 h-3.5 text-primary" />

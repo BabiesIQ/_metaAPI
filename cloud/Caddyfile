@@ -1,0 +1,57 @@
+{
+ admin off
+ persist_config off
+ auto_https off
+}
+:{$PORT:8080} {
+ root * /app/dist
+ encode zstd gzip
+ header {
+  X-Content-Type-Options nosniff
+  -Server
+  Referrer-Policy strict-origin-when-cross-origin
+ }
+ route {
+  respond /health "OK" 200
+  # Private route HTML is never indexable, including dynamic account links.
+  @private path /admin /admin/* /dashboard /dashboard/* /domains /domains/* /security /settings /notifications /login /signup /forgot-password /reset-password /verify-email /auth/* /configure /instances /instances/* /create-server /create-instance /account-shell.html
+  header @private {
+   X-Robots-Tag "noindex, follow"
+   Cache-Control "no-store"
+  }
+  # Serve exact page HTML without exposing /index.html as canonical.
+  @home path /
+  handle @home {
+   rewrite * /index.html
+   header Cache-Control "no-cache"
+   file_server
+  }
+  @page file {
+   try_files {path}/index.html
+  }
+  handle @page {
+   rewrite * {http.matchers.file.relative}
+   file_server
+  }
+  @dynamic path_regexp account ^/(domains/[^/]+|dashboard/instances/[^/]+/reset-password|admin/.+)$
+  handle @dynamic {
+   rewrite * /account-shell.html
+   file_server
+  }
+  # Hashed Vite chunks only; ordinary SVGs and brand assets may change.
+  @hashed path_regexp fingerprint ^/assets/[^/]+-[A-Za-z0-9_-]{8,}\.(js|css|woff2)$
+  header @hashed Cache-Control "public, max-age=31536000, immutable"
+  @existing file
+  handle @existing {
+   file_server
+  }
+  handle {
+   header X-Robots-Tag "noindex, follow"
+   header Cache-Control "no-cache"
+   rewrite * /account-shell.html
+   file_server {
+    status 404
+   }
+  }
+ }
+}

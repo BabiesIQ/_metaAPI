@@ -32,10 +32,10 @@ export interface ApiResponse<T> {
  */
 function handle401(): ApiResponse<never> {
   useAuthStore.getState().setUser(null);
-  const path = window.location.pathname;
+  const path = "/" + window.location.pathname.slice(import.meta.env.BASE_URL.length);
   const onSignInPage = path === "/login" || path === "/signin";
   if (!onSignInPage) {
-    window.location.replace("/signin");
+    window.location.replace(import.meta.env.BASE_URL + "signin");
   }
   return { success: false, data: null as never, error: "Unauthorized" };
 }
@@ -63,6 +63,16 @@ async function parseResponse<T>(res: Response): Promise<ApiResponse<T>> {
   return json;
 }
 
+function localizedHeaders(overrides?: HeadersInit) {
+  const headers = new Headers({
+    "Content-Type": "application/json",
+    "X-Requested-With": "XMLHttpRequest",
+    "Accept-Language": document.documentElement.lang || "en",
+  });
+  new Headers(overrides).forEach((value, name) => headers.set(name, value));
+  return headers;
+}
+
 /**
  * Auth fetch — sends credentials: 'include' so the browser sends AND receives
  * cookies for cross-origin requests. Required for login/signup/verify-otp
@@ -76,12 +86,8 @@ async function authApiClient<T>(
   const url = `${BASE_URL()}${path}`;
   const res = await fetchWithTimeout(url, {
     credentials: "include",
-    headers: {
-      "Content-Type": "application/json",
-      "X-Requested-With": "XMLHttpRequest",
-      ...((options.headers as Record<string, string>) ?? {}),
-    },
     ...options,
+    headers: localizedHeaders(options.headers),
   });
   return parseResponse<T>(res);
 }
@@ -97,12 +103,8 @@ async function publicApiClient<T>(
   const url = `${BASE_URL()}${path}`;
   const res = await fetchWithTimeout(url, {
     credentials: "omit",
-    headers: {
-      "Content-Type": "application/json",
-      "X-Requested-With": "XMLHttpRequest",
-      ...((options.headers as Record<string, string>) ?? {}),
-    },
     ...options,
+    headers: localizedHeaders(options.headers),
   });
   return parseResponse<T>(res);
 }
@@ -118,12 +120,8 @@ async function protectedApiClient<T>(
   const url = `${BASE_URL()}${path}`;
   const res = await fetchWithTimeout(url, {
     credentials: "include",
-    headers: {
-      "Content-Type": "application/json",
-      "X-Requested-With": "XMLHttpRequest",
-      ...((options.headers as Record<string, string>) ?? {}),
-    },
     ...options,
+    headers: localizedHeaders(options.headers),
   });
 
   if (res.status === 401) {
@@ -225,7 +223,7 @@ export function googleOAuth() {
   // back to the correct partner frontend — more reliable than relying on Referer,
   // which can be stripped by browser privacy settings or partner proxies.
   const returnTo = encodeURIComponent(window.location.origin);
-  window.location.href = `${BASE_URL()}/api/v1/auth/google?return_to=${returnTo}`;
+  (window.top || window).location.href = `${BASE_URL()}/api/v1/auth/google?return_to=${returnTo}`;
 }
 
 /**
@@ -348,7 +346,7 @@ export function getBillingCurrent() {
 }
 
 export function goToBillingCheckout(plan: string, months: number) {
-  window.location.href = `${BASE_URL()}/panel/billing-callback.php?plan=${encodeURIComponent(plan)}&months=${months}`;
+  (window.top || window).location.href = `${BASE_URL()}/panel/billing-callback.php?plan=${encodeURIComponent(plan)}&months=${months}`;
 }
 
 // ── Plans — PUBLIC ────────────────────────────────────────────────────────────

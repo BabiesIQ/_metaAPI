@@ -1,3 +1,4 @@
+import { UiCopy } from "@/components/UiCopy";
 import { DashboardLayout } from "@/components/DashboardLayout";
 import { ProtectedRoute } from "@/components/ProtectedRoute";
 import { Badge } from "@/components/ui/badge";
@@ -105,12 +106,8 @@ function DashboardUsageContent() {
   return (
     <div className="space-y-6" data-ocid="usage.page">
       <div>
-        <h1 className="text-2xl font-display font-bold text-foreground">
-          Usage Analytics
-        </h1>
-        <p className="text-sm text-muted-foreground font-body mt-1">
-          Daily API usage breakdown — last 30 days
-        </p>
+        <h1 className="text-2xl font-display font-bold text-foreground"><UiCopy>{"Usage Analytics"}</UiCopy></h1>
+        <p className="text-sm text-muted-foreground font-body mt-1"><UiCopy>{"Daily API usage breakdown — last 30 days"}</UiCopy></p>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -139,9 +136,7 @@ function DashboardUsageContent() {
 
       <Card className="bg-card border-border" data-ocid="usage.daily.card">
         <CardHeader>
-          <CardTitle className="text-base font-display">
-            Daily Breakdown
-          </CardTitle>
+          <CardTitle className="text-base font-display"><UiCopy>{"Daily Breakdown"}</UiCopy></CardTitle>
         </CardHeader>
         <CardContent className="p-0">
           {isLoading ? (
@@ -158,18 +153,10 @@ function DashboardUsageContent() {
               <Table>
                 <TableHeader>
                   <TableRow className="border-border hover:bg-transparent">
-                    <TableHead className="font-body text-muted-foreground w-36">
-                      Date
-                    </TableHead>
-                    <TableHead className="font-body text-muted-foreground text-right w-28">
-                      Requests
-                    </TableHead>
-                    <TableHead className="font-body text-muted-foreground w-24">
-                      Status
-                    </TableHead>
-                    <TableHead className="font-body text-muted-foreground">
-                      Distribution
-                    </TableHead>
+                    <TableHead className="font-body text-muted-foreground w-36"><UiCopy>{"Date"}</UiCopy></TableHead>
+                    <TableHead className="font-body text-muted-foreground text-right w-28"><UiCopy>{"Requests"}</UiCopy></TableHead>
+                    <TableHead className="font-body text-muted-foreground w-24"><UiCopy>{"Status"}</UiCopy></TableHead>
+                    <TableHead className="font-body text-muted-foreground"><UiCopy>{"Distribution"}</UiCopy></TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -188,7 +175,7 @@ function DashboardUsageContent() {
                       <TableCell>
                         <Badge
                           variant="outline"
-                          className={`text-[10px] capitalize ${STATUS_BADGE[day.status]}`}
+                          className={`text-[10px] capitalize ${day.status ? STATUS_BADGE[day.status] ?? "" : ""}`}
                         >
                           {day.status}
                         </Badge>
@@ -207,9 +194,7 @@ function DashboardUsageContent() {
               data-ocid="usage.daily.empty_state"
             >
               <BarChart2 className="w-10 h-10 text-muted-foreground mx-auto mb-3" />
-              <p className="text-sm font-body text-muted-foreground">
-                No usage data yet. Start making API calls to see analytics here.
-              </p>
+              <p className="text-sm font-body text-muted-foreground"><UiCopy>{"No usage data yet. Start making API calls to see analytics here."}</UiCopy></p>
             </div>
           )}
         </CardContent>

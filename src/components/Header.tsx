@@ -31,7 +31,7 @@ export function Header() {
           <div className="flex min-w-0 items-center gap-2 sm:gap-3">
             <Dialog open={menuOpen} onOpenChange={setMenuOpen}>
               <DialogTrigger asChild>
-                <button type="button" aria-label={t("common.menu")} aria-expanded={menuOpen} data-ocid="header.mobile_menu.toggle" className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-border hover:bg-muted">
+                <button type="button" aria-label={t("common.menu")} aria-expanded={menuOpen} data-ocid="header.mobile_menu.toggle" className="spotlight-item grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-border hover:bg-muted">
                   <Menu className="h-5 w-5" />
                 </button>
               </DialogTrigger>
@@ -43,7 +43,7 @@ export function Header() {
                     <DialogDescription id="meta-nav-description" className="mt-1 truncate text-xs">{isAuthenticated ? user?.user?.email : t("footer.tagline")}</DialogDescription>
                   </div>
                 </div>
-                <nav className="min-h-0 flex-1 space-y-1 overflow-y-auto p-3">
+                <nav aria-label={t("Music API navigation", { ns: "copy", keySeparator: false, nsSeparator: false, defaultValue: "Music API navigation" })} className="spotlight-list min-h-0 flex-1 space-y-1 overflow-y-auto p-3">
                   {NAV_KEYS.map(({ key, to }) => <Link key={to} to={to} onClick={close} activeOptions={{ exact: to === "/" }} activeProps={{ className: "bg-muted text-foreground" }} className={linkClass} data-ocid={`nav.mobile.${key}.link`}><MetaIcon name={key} />{t(`nav.${key}`)}</Link>)}
                   {isAuthenticated && <>
                     <div className="my-3 border-t border-border" />
@@ -65,7 +65,7 @@ export function Header() {
             <button type="button" onClick={() => setChannelOpen(true)} aria-label={t("channel.official_channel")} title={t("channel.official_channel")} data-ocid="header.channel.button" className="hidden h-10 w-10 place-items-center rounded-xl border border-border hover:bg-muted sm:grid"><Megaphone className="h-[18px] w-[18px]"/></button>
             {isAuthenticated && <Link to="/panel/notifications" aria-label={t("dashboard.notifications")} className="grid h-10 w-10 place-items-center rounded-xl border border-border hover:bg-muted" data-ocid="header.notifications.link"><Bell className="h-[18px] w-[18px]"/></Link>}
             <ThemeSwitcher />
-            {isAuthenticated ? <Link to="/panel/dashboard" aria-label={t("nav.dashboard")} title={t("nav.dashboard")} className="flex h-10 items-center gap-2 rounded-xl border border-border px-1.5 sm:px-3 hover:bg-muted" data-ocid="header.dashboard.link">{avatarUrl ? <img src={avatarUrl} alt={displayName} className="h-7 w-7 rounded-full object-cover"/> : <span className="grid h-7 w-7 place-items-center rounded-full bg-primary text-xs font-bold text-primary-foreground">{displayName.slice(0,1).toUpperCase()}</span>}<span className="hidden max-w-24 truncate text-sm font-medium lg:inline">{t("nav.dashboard")}</span></Link> : <Link to="/signin" className="hidden rounded-xl border border-border px-3 py-2 text-sm font-medium hover:bg-muted min-[380px]:inline-flex" data-ocid="header.login.button">{t("nav.login")}</Link>}
+            {isAuthenticated ? <Link to="/panel/dashboard" aria-label={t("nav.dashboard")} title={t("nav.dashboard")} className="flex h-10 items-center gap-2 rounded-xl border border-border px-1.5 sm:px-3 hover:bg-muted" data-ocid="header.dashboard.link">{avatarUrl ? <img src={avatarUrl} alt={displayName} className="h-7 w-7 rounded-full object-cover"/> : <span className="grid h-7 w-7 place-items-center rounded-full bg-primary text-xs font-bold text-primary-foreground">{displayName.slice(0,1).toUpperCase()}</span>}<span className="hidden max-w-24 truncate text-sm font-medium lg:inline">{t("nav.dashboard")}</span></Link> : <Link to="/signin" className="spotlight-item hidden rounded-xl border border-border px-3 py-2 text-sm font-medium hover:bg-muted min-[380px]:inline-flex" data-ocid="header.login.button">{t("nav.login")}</Link>}
           </div>
         </div>
       </header>

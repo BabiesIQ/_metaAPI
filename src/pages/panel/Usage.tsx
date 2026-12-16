@@ -1,3 +1,4 @@
+import { UiCopy } from "@/components/UiCopy";
 import { MetaIcon } from "@/components/MetaIcon";
 import { DashboardLayout } from "@/components/DashboardLayout";
 import { PageTransition } from "@/components/PageTransition";
@@ -351,17 +352,13 @@ export function UsagePage() {
                 className="flex flex-col gap-3 rounded-xl border border-destructive/30 bg-destructive/5 p-4 sm:flex-row sm:items-center sm:justify-between"
                 role="alert"
               >
-                <p className="text-sm text-foreground">
-                  Could not refresh your usage summary. Showing the latest available values.
-                </p>
+                <p className="text-sm text-foreground"><UiCopy>{"Could not refresh your usage summary. Showing the latest available values."}</UiCopy></p>
                 <Button
                   variant="outline"
                   size="sm"
                   onClick={() => void refetchSummary()}
                   className="shrink-0"
-                >
-                  Retry
-                </Button>
+                ><UiCopy>{"Retry"}</UiCopy></Button>
               </div>
             )}
 
@@ -433,8 +430,7 @@ export function UsagePage() {
                   </div>
                   <div className="flex items-center gap-1.5 text-xs text-muted-foreground pl-5 sm:pl-0" data-ocid="usage.reset_time">
                     <Clock className="w-3 h-3 flex-shrink-0" />
-                    <span>
-                      Daily quota resets in{" "}
+                    <span><UiCopy>{"Daily quota resets in"}</UiCopy>{" "}
                       <span className="font-semibold text-foreground">{resetCountdown}</span>{" "}
                       ({IST_RESET_TIME_LABEL})
                     </span>
@@ -452,12 +448,8 @@ export function UsagePage() {
               <Card className="bg-card border-border" data-ocid="usage.quota_history.section">
                 <CardHeader className="pb-3">
                   <CardTitle className="font-display text-base flex items-center gap-2">
-                    <Gauge className="w-4 h-4 text-primary" />
-                    Temporary quota history
-                  </CardTitle>
-                  <p className="text-xs text-muted-foreground">
-                    Admin changes to your daily request limit. Your regular plan limit resumes after an adjustment expires.
-                  </p>
+                    <Gauge className="w-4 h-4 text-primary" /><UiCopy>{"Temporary quota history"}</UiCopy></CardTitle>
+                  <p className="text-xs text-muted-foreground"><UiCopy>{"Admin changes to your daily request limit. Your regular plan limit resumes after an adjustment expires."}</UiCopy></p>
                 </CardHeader>
                 <CardContent>
                   {quotaAdjustmentsLoading ? (
@@ -466,9 +458,7 @@ export function UsagePage() {
                       <Skeleton className="h-12 w-full" />
                     </div>
                   ) : quotaAdjustments.length === 0 ? (
-                    <p className="text-sm text-muted-foreground py-4">
-                      No temporary quota changes have been made to your account.
-                    </p>
+                    <p className="text-sm text-muted-foreground py-4"><UiCopy>{"No temporary quota changes have been made to your account."}</UiCopy></p>
                   ) : (
                     <div className="space-y-3">
                       {quotaAdjustments.map((adjustment) => (
@@ -484,14 +474,11 @@ export function UsagePage() {
                               {adjustment.daily_limit === -1 ? "Unlimited" : adjustment.daily_limit.toLocaleString()}
                               {" requests/day"}
                             </p>
-                            <p className="text-xs text-muted-foreground mt-1">
-                              Changed {format(parseISO(adjustment.created_at), "MMM d, yyyy")}
-                              {" · "}Expires {format(parseISO(adjustment.expires_at), "MMM d, yyyy")}
-                              {" · "}{adjustment.duration_days} days
-                            </p>
+                            <p className="text-xs text-muted-foreground mt-1"><UiCopy>{"Changed"}</UiCopy>{" "}{format(parseISO(adjustment.created_at), "MMM d, yyyy")}
+                              {" · "}<UiCopy>{"Expires"}</UiCopy>{" "}{format(parseISO(adjustment.expires_at), "MMM d, yyyy")}
+                              {" · "}{adjustment.duration_days}{" "}<UiCopy>{"days"}</UiCopy></p>
                             {adjustment.reason && (
-                              <p className="text-xs text-muted-foreground mt-1 break-words">
-                                Reason: {adjustment.reason}
+                              <p className="text-xs text-muted-foreground mt-1 break-words"><UiCopy>{"Reason:"}</UiCopy>{" "}{adjustment.reason}
                               </p>
                             )}
                           </div>
@@ -618,9 +605,7 @@ export function UsagePage() {
                         size="sm"
                         onClick={() => void refetchUsage()}
                         className="mt-3"
-                      >
-                        Retry
-                      </Button>
+                      ><UiCopy>{"Retry"}</UiCopy></Button>
                     </div>
                   ) : !days || days.length === 0 ? (
                     <div

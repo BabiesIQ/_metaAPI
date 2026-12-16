@@ -1,3 +1,4 @@
+import { UiCopy } from "@/components/UiCopy";
 import { MetaIcon } from "@/components/MetaIcon";
 import { Layout } from "@/components/Layout";
 import { Link } from "@tanstack/react-router";
@@ -129,25 +130,17 @@ export function RefundPage() {
           <div className="max-w-4xl mx-auto">
             <div className="flex items-center gap-2 mb-3">
               <RefreshCw className="w-4 h-4 text-primary" />
-              <span className="text-[10px] font-mono text-primary uppercase tracking-widest">
-                Legal
-              </span>
+              <span className="text-[10px] font-mono text-primary uppercase tracking-widest"><UiCopy>{"Legal"}</UiCopy></span>
             </div>
-            <h1 className="font-display font-semibold text-2xl md:text-3xl text-foreground mb-2 flex flex-wrap items-center gap-3 tracking-tight justify-center"><MetaIcon name="billing" size={44} />
-              Refund Policy
-            </h1>
-            <p className="text-sm text-muted-foreground font-body">
-              Last updated: January 2025 · 7-day refund window
-            </p>
+            <h1 className="font-display font-semibold text-2xl md:text-3xl text-foreground mb-2 flex flex-wrap items-center gap-3 tracking-tight justify-center"><MetaIcon name="billing" size={44} /><UiCopy>{"Refund Policy"}</UiCopy></h1>
+            <p className="text-sm text-muted-foreground font-body"><UiCopy>{"Last updated: January 2025 · 7-day refund window"}</UiCopy></p>
           </div>
         </div>
 
         <div className="max-w-4xl mx-auto px-4 py-10 flex gap-10">
           <aside className="hidden lg:block w-52 flex-shrink-0">
             <div className="sticky top-24">
-              <p className="text-[10px] font-mono font-bold text-muted-foreground uppercase tracking-widest mb-3">
-                Contents
-              </p>
+              <p className="text-[10px] font-mono font-bold text-muted-foreground uppercase tracking-widest mb-3"><UiCopy>{"Contents"}</UiCopy></p>
               <nav className="flex flex-col gap-0.5">
                 {SECTIONS.map((s) => (
                   <a
@@ -166,21 +159,13 @@ export function RefundPage() {
             <div className="flex items-start gap-3 p-4 rounded-lg bg-primary/5 border border-primary/20 mb-8">
               <RefreshCw className="w-4 h-4 text-primary mt-0.5 flex-shrink-0" />
               <p className="text-sm text-foreground font-body leading-relaxed">
-                <strong className="font-display font-semibold">
-                  7-Day Refund Window:
-                </strong>{" "}
-                If you are not satisfied with your purchase, contact us within 7
-                days of payment for a full refund (subject to conditions below).
-              </p>
+                <strong className="font-display font-semibold"><UiCopy>{"7-Day Refund Window:"}</UiCopy></strong>{" "}<UiCopy>{"If you are not satisfied with your purchase, contact us within 7 days of payment for a full refund (subject to conditions below)."}</UiCopy></p>
             </div>
             {SECTIONS.map((s) => (
               <PolicySection key={s.id} {...s} />
             ))}
-            <p className="text-xs text-muted-foreground font-body mt-8 pt-6 border-t border-border">
-              For refund requests, email support@babiesiq.com or visit our{" "}
-              <Link to="/contact" className="text-primary hover:underline">
-                contact page
-              </Link>
+            <p className="text-xs text-muted-foreground font-body mt-8 pt-6 border-t border-border"><UiCopy>{"For refund requests, email support@babiesiq.com or visit our"}</UiCopy>{" "}
+              <Link to="/contact" className="text-primary hover:underline"><UiCopy>{"contact page"}</UiCopy></Link>
               .
             </p>
           </div>

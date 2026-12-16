@@ -1,3 +1,4 @@
+import { UiCopy } from "@/components/UiCopy";
 import { DashboardLayout } from "@/components/DashboardLayout";
 import { ProtectedRoute } from "@/components/ProtectedRoute";
 import { Badge } from "@/components/ui/badge";
@@ -132,12 +133,8 @@ function DashboardSettingsContent() {
   return (
     <div className="space-y-6 max-w-2xl" data-ocid="settings.page">
       <div>
-        <h1 className="text-2xl font-display font-bold text-foreground">
-          Profile Settings
-        </h1>
-        <p className="text-sm text-muted-foreground font-body mt-1">
-          Manage your account information and preferences
-        </p>
+        <h1 className="text-2xl font-display font-bold text-foreground"><UiCopy>{"Profile Settings"}</UiCopy></h1>
+        <p className="text-sm text-muted-foreground font-body mt-1"><UiCopy>{"Manage your account information and preferences"}</UiCopy></p>
       </div>
 
       {/* Avatar + Plan */}
@@ -145,11 +142,9 @@ function DashboardSettingsContent() {
         <CardHeader className="pb-3">
           <div className="flex items-center gap-2">
             <User className="w-4 h-4 text-primary" />
-            <CardTitle className="text-base font-display">Profile</CardTitle>
+            <CardTitle className="text-base font-display"><UiCopy>{"Profile"}</UiCopy></CardTitle>
           </div>
-          <CardDescription className="font-body">
-            Update your personal information
-          </CardDescription>
+          <CardDescription className="font-body"><UiCopy>{"Update your personal information"}</UiCopy></CardDescription>
         </CardHeader>
         <CardContent className="space-y-5">
           {/* Avatar */}
@@ -158,7 +153,7 @@ function DashboardSettingsContent() {
               type="button"
               className="relative w-16 h-16 rounded-full overflow-hidden bg-primary/20 flex items-center justify-center group cursor-pointer border-2 border-transparent hover:border-primary transition-smooth"
               onClick={handleAvatarClick}
-              aria-label="Change avatar"
+              aria-label={t("Change avatar", { ns: "copy", keySeparator: false, nsSeparator: false, defaultValue: "Change avatar" })}
               data-ocid="settings.avatar.upload_button"
             >
               {user?.avatar ? (
@@ -171,7 +166,7 @@ function DashboardSettingsContent() {
                 <User className="w-7 h-7 text-primary" />
               )}
               <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                <span className="text-white text-xs font-medium">Change</span>
+                <span className="text-white text-xs font-medium"><UiCopy>{"Change"}</UiCopy></span>
               </div>
             </button>
             <input
@@ -180,7 +175,7 @@ function DashboardSettingsContent() {
               accept="image/jpeg,image/png,image/webp"
               className="hidden"
               onChange={handleAvatarChange}
-              aria-label="Upload avatar file"
+              aria-label={t("Upload avatar file", { ns: "copy", keySeparator: false, nsSeparator: false, defaultValue: "Upload avatar file" })}
             />
             <div>
               <p className="text-sm font-medium text-foreground">
@@ -190,8 +185,7 @@ function DashboardSettingsContent() {
                 <Badge
                   className={`mt-1 text-xs ${PLAN_BADGE[(plan?.code as PlanCode) ?? "free"]}`}
                 >
-                  {plan?.name ?? "Free"} Plan
-                </Badge>
+                  {plan?.name ?? "Free"}{" "}<UiCopy>{"Plan"}</UiCopy></Badge>
               )}
             </div>
           </div>
@@ -207,27 +201,23 @@ function DashboardSettingsContent() {
             <>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
-                  <Label htmlFor="first-name" className="font-body text-sm">
-                    First Name
-                  </Label>
+                  <Label htmlFor="first-name" className="font-body text-sm"><UiCopy>{"First Name"}</UiCopy></Label>
                   <Input
                     id="first-name"
                     value={firstName}
                     onChange={(e) => setFirstName(e.target.value)}
-                    placeholder="Jane"
+                    placeholder={t("Jane", { ns: "copy", keySeparator: false, nsSeparator: false, defaultValue: "Jane" })}
                     className="bg-background border-input"
                     data-ocid="settings.first_name.input"
                   />
                 </div>
                 <div className="space-y-1.5">
-                  <Label htmlFor="last-name" className="font-body text-sm">
-                    Last Name
-                  </Label>
+                  <Label htmlFor="last-name" className="font-body text-sm"><UiCopy>{"Last Name"}</UiCopy></Label>
                   <Input
                     id="last-name"
                     value={lastName}
                     onChange={(e) => setLastName(e.target.value)}
-                    placeholder="Doe"
+                    placeholder={t("Doe", { ns: "copy", keySeparator: false, nsSeparator: false, defaultValue: "Doe" })}
                     className="bg-background border-input"
                     data-ocid="settings.last_name.input"
                   />
@@ -235,9 +225,7 @@ function DashboardSettingsContent() {
               </div>
 
               <div className="space-y-1.5">
-                <Label htmlFor="settings-email" className="font-body text-sm">
-                  Email Address
-                </Label>
+                <Label htmlFor="settings-email" className="font-body text-sm"><UiCopy>{"Email Address"}</UiCopy></Label>
                 <Input
                   id="settings-email"
                   type="email"
@@ -247,15 +235,11 @@ function DashboardSettingsContent() {
                   className="bg-muted border-input font-body opacity-60"
                   data-ocid="settings.email.input"
                 />
-                <p className="text-xs text-muted-foreground">
-                  Email cannot be changed.
-                </p>
+                <p className="text-xs text-muted-foreground"><UiCopy>{"Email cannot be changed."}</UiCopy></p>
               </div>
 
               <div className="space-y-1.5">
-                <Label htmlFor="country" className="font-body text-sm">
-                  Country
-                </Label>
+                <Label htmlFor="country" className="font-body text-sm"><UiCopy>{"Country"}</UiCopy></Label>
                 <select
                   id="country"
                   value={country}
@@ -310,23 +294,15 @@ function DashboardSettingsContent() {
         data-ocid="settings.danger.card"
       >
         <CardHeader className="pb-3">
-          <CardTitle className="text-base font-display text-destructive">
-            Danger Zone
-          </CardTitle>
-          <CardDescription className="font-body">
-            Actions that affect your account session
-          </CardDescription>
+          <CardTitle className="text-base font-display text-destructive"><UiCopy>{"Danger Zone"}</UiCopy></CardTitle>
+          <CardDescription className="font-body"><UiCopy>{"Actions that affect your account session"}</UiCopy></CardDescription>
         </CardHeader>
         <CardContent>
           <Separator className="mb-4 bg-destructive/20" />
           <div className="flex items-center justify-between gap-4">
             <div>
-              <p className="text-sm font-body text-foreground font-medium">
-                Sign Out
-              </p>
-              <p className="text-xs text-muted-foreground font-body">
-                End your current session
-              </p>
+              <p className="text-sm font-body text-foreground font-medium"><UiCopy>{"Sign Out"}</UiCopy></p>
+              <p className="text-xs text-muted-foreground font-body"><UiCopy>{"End your current session"}</UiCopy></p>
             </div>
             <Button
               type="button"
@@ -335,9 +311,7 @@ function DashboardSettingsContent() {
               className="border-destructive/40 text-destructive hover:bg-destructive/10 shrink-0"
               data-ocid="settings.logout.button"
             >
-              <LogOut className="w-4 h-4 mr-2" />
-              Logout
-            </Button>
+              <LogOut className="w-4 h-4 mr-2" /><UiCopy>{"Logout"}</UiCopy></Button>
           </div>
         </CardContent>
       </Card>
@@ -349,16 +323,12 @@ function DashboardSettingsContent() {
           data-ocid="settings.change_password.dialog"
         >
           <DialogHeader>
-            <DialogTitle className="font-display">Change Password</DialogTitle>
-            <DialogDescription className="font-body">
-              Enter your current password and choose a new one.
-            </DialogDescription>
+            <DialogTitle className="font-display"><UiCopy>{"Change Password"}</UiCopy></DialogTitle>
+            <DialogDescription className="font-body"><UiCopy>{"Enter your current password and choose a new one."}</UiCopy></DialogDescription>
           </DialogHeader>
           <div className="space-y-4 py-2">
             <div className="space-y-1.5">
-              <Label className="text-sm text-muted-foreground">
-                Current Password
-              </Label>
+              <Label className="text-sm text-muted-foreground"><UiCopy>{"Current Password"}</UiCopy></Label>
               <div className="relative">
                 <Input
                   type={showCurrent ? "text" : "password"}
@@ -383,15 +353,13 @@ function DashboardSettingsContent() {
               </div>
             </div>
             <div className="space-y-1.5">
-              <Label className="text-sm text-muted-foreground">
-                New Password
-              </Label>
+              <Label className="text-sm text-muted-foreground"><UiCopy>{"New Password"}</UiCopy></Label>
               <div className="relative">
                 <Input
                   type={showNew ? "text" : "password"}
                   value={newPwd}
                   onChange={(e) => setNewPwd(e.target.value)}
-                  placeholder="Min. 6 characters"
+                  placeholder={t("Min. 6 characters", { ns: "copy", keySeparator: false, nsSeparator: false, defaultValue: "Min. 6 characters" })}
                   minLength={6}
                   className="pr-10"
                   data-ocid="settings.new_password.input"

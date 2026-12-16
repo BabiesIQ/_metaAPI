@@ -1,0 +1,242 @@
+{
+  "en": {
+    "Home": "Home",
+    "Documentation": "Documentation"
+  },
+  "hi": {
+    "Home": "मुख्य पृष्ठ",
+    "Documentation": "सहायता और जानकारी"
+  },
+  "es": {
+    "Home": "Inicio",
+    "Documentation": "Documentación"
+  },
+  "fr": {
+    "Home": "Accueil",
+    "Documentation": "Documentation"
+  },
+  "de": {
+    "Home": "Startseite",
+    "Documentation": "Dokumentation"
+  },
+  "pt": {
+    "Home": "Início",
+    "Documentation": "Documentação"
+  },
+  "it": {
+    "Home": "Home",
+    "Documentation": "Documentazione"
+  },
+  "nl": {
+    "Home": "Startpagina",
+    "Documentation": "Documentatie"
+  },
+  "ru": {
+    "Home": "Главная",
+    "Documentation": "Документация"
+  },
+  "uk": {
+    "Home": "Головна",
+    "Documentation": "Документація"
+  },
+  "pl": {
+    "Home": "Strona główna",
+    "Documentation": "Dokumentacja"
+  },
+  "tr": {
+    "Home": "Ana sayfa",
+    "Documentation": "Belgeler"
+  },
+  "ar": {
+    "Home": "الرئيسية",
+    "Documentation": "دليل الاستخدام"
+  },
+  "fa": {
+    "Home": "صفحه اصلی",
+    "Documentation": "راهنما"
+  },
+  "ur": {
+    "Home": "مرکزی صفحہ",
+    "Documentation": "رہنمائی"
+  },
+  "he": {
+    "Home": "דף הבית",
+    "Documentation": "תיעוד"
+  },
+  "zh": {
+    "Home": "首页",
+    "Documentation": "帮助文档"
+  },
+  "ja": {
+    "Home": "ホーム",
+    "Documentation": "ドキュメント"
+  },
+  "ko": {
+    "Home": "홈",
+    "Documentation": "사용 안내"
+  },
+  "bn": {
+    "Home": "হোম",
+    "Documentation": "সহায়িকা"
+  },
+  "ta": {
+    "Home": "முகப்பு",
+    "Documentation": "உதவி ஆவணங்கள்"
+  },
+  "te": {
+    "Home": "హోమ్",
+    "Documentation": "సహాయ పత్రాలు"
+  },
+  "ml": {
+    "Home": "ഹോം",
+    "Documentation": "സഹായ രേഖകൾ"
+  },
+  "kn": {
+    "Home": "ಮುಖಪುಟ",
+    "Documentation": "ಸಹಾಯ ದಾಖಲೆಗಳು"
+  },
+  "gu": {
+    "Home": "મુખ્ય પાનું",
+    "Documentation": "મદદ દસ્તાવેજો"
+  },
+  "mr": {
+    "Home": "मुख्यपृष्ठ",
+    "Documentation": "मदत दस्तऐवज"
+  },
+  "pa": {
+    "Home": "ਮੁੱਖ ਪੰਨਾ",
+    "Documentation": "ਮਦਦ ਦਸਤਾਵੇਜ਼"
+  },
+  "ne": {
+    "Home": "गृहपृष्ठ",
+    "Documentation": "सहायता कागजात"
+  },
+  "si": {
+    "Home": "මුල් පිටුව",
+    "Documentation": "උපකාරක ලේඛන"
+  },
+  "th": {
+    "Home": "หน้าแรก",
+    "Documentation": "คู่มือ"
+  },
+  "vi": {
+    "Home": "Trang chủ",
+    "Documentation": "Tài liệu hướng dẫn"
+  },
+  "id": {
+    "Home": "Beranda",
+    "Documentation": "Dokumentasi"
+  },
+  "ms": {
+    "Home": "Laman utama",
+    "Documentation": "Dokumentasi"
+  },
+  "tl": {
+    "Home": "Home",
+    "Documentation": "Gabay"
+  },
+  "sw": {
+    "Home": "Nyumbani",
+    "Documentation": "Nyaraka za msaada"
+  },
+  "am": {
+    "Home": "መነሻ",
+    "Documentation": "የእገዛ ሰነዶች"
+  },
+  "ha": {
+    "Home": "Gida",
+    "Documentation": "Takardun taimako"
+  },
+  "yo": {
+    "Home": "Ilé",
+    "Documentation": "Ìwé ìrànlọ́wọ́"
+  },
+  "zu": {
+    "Home": "Ikhaya",
+    "Documentation": "Imibhalo yosizo"
+  },
+  "af": {
+    "Home": "Tuisblad",
+    "Documentation": "Dokumentasie"
+  },
+  "fr-CA": {
+    "Home": "Accueil",
+    "Documentation": "Documentation"
+  },
+  "es-MX": {
+    "Home": "Inicio",
+    "Documentation": "Documentación"
+  },
+  "pt-BR": {
+    "Home": "Início",
+    "Documentation": "Documentação"
+  },
+  "zh-TW": {
+    "Home": "首頁",
+    "Documentation": "說明文件"
+  },
+  "sv": {
+    "Home": "Hem",
+    "Documentation": "Dokumentation"
+  },
+  "no": {
+    "Home": "Hjem",
+    "Documentation": "Dokumentasjon"
+  },
+  "da": {
+    "Home": "Hjem",
+    "Documentation": "Dokumentation"
+  },
+  "fi": {
+    "Home": "Etusivu",
+    "Documentation": "Ohjeet"
+  },
+  "el": {
+    "Home": "Αρχική",
+    "Documentation": "Τεκμηρίωση"
+  },
+  "cs": {
+    "Home": "Domů",
+    "Documentation": "Dokumentace"
+  },
+  "sk": {
+    "Home": "Domov",
+    "Documentation": "Dokumentácia"
+  },
+  "hu": {
+    "Home": "Kezdőlap",
+    "Documentation": "Dokumentáció"
+  },
+  "ro": {
+    "Home": "Acasă",
+    "Documentation": "Documentație"
+  },
+  "bg": {
+    "Home": "Начало",
+    "Documentation": "Документация"
+  },
+  "hr": {
+    "Home": "Početna",
+    "Documentation": "Dokumentacija"
+  },
+  "sr": {
+    "Home": "Почетна",
+    "Documentation": "Документација"
+  },
+  "sl": {
+    "Home": "Domov",
+    "Documentation": "Dokumentacija"
+  },
+  "et": {
+    "Home": "Avaleht",
+    "Documentation": "Dokumentatsioon"
+  },
+  "lv": {
+    "Home": "Sākums",
+    "Documentation": "Dokumentācija"
+  },
+  "lt": {
+    "Home": "Pradžia",
+    "Documentation": "Dokumentacija"
+  }
+}

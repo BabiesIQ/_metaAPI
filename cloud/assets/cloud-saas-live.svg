@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="470" viewBox="0 0 1200 470" role="img" aria-labelledby="title desc">
+<title id="title">BabiesIQ Cloud — animated SaaS workspace banner</title>
+<desc id="desc">Animated emerald and cyan BabiesIQ Cloud banner with a cloud, live portal badge, application dashboard and public API address. This is a conceptual interface illustration, not live operational metrics.</desc>
+<defs>
+ <linearGradient id="base" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#050e19"/><stop offset=".52" stop-color="#071a26"/><stop offset="1" stop-color="#03282b"/></linearGradient>
+ <linearGradient id="mint" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#75f6da"><animate attributeName="stop-color" values="#75f6da;#5cbdff;#75f6da" dur="7s" repeatCount="indefinite"/></stop><stop offset=".52" stop-color="#25d9b5"/><stop offset="1" stop-color="#84dbff"/></linearGradient>
+ <linearGradient id="steel" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#ffffff"/><stop offset=".36" stop-color="#d7ecf7"/><stop offset=".69" stop-color="#81abbd"/><stop offset="1" stop-color="#33566b"/></linearGradient>
+ <linearGradient id="pane" x1="0" y1="0" x2=".9" y2="1"><stop stop-color="#101f32"/><stop offset="1" stop-color="#0a3035"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#11e9c3" stop-opacity=".25"/><stop offset="1" stop-color="#11e9c3" stop-opacity="0"/></radialGradient>
+ <filter id="shadow" x="-30%" y="-40%" width="160%" height="180%"><feDropShadow dx="0" dy="12" stdDeviation="19" flood-color="#01090f" flood-opacity=".65"/></filter>
+ <clipPath id="clip"><rect x="0" y="0" width="1200" height="470" rx="28"/></clipPath>
+ <pattern id="dots" width="27" height="27" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r=".8" fill="#84e8e5" opacity=".10"/></pattern>
+</defs>
+<g clip-path="url(#clip)">
+<rect width="1200" height="470" fill="url(#base)"/>
+<rect width="1200" height="470" fill="url(#dots)"/>
+<circle cx="96" cy="82" r="260" fill="url(#glow)"/>
+<circle cx="1090" cy="395" r="330" fill="url(#glow)" opacity=".65"/>
+<path d="M-35 376 Q215 275 450 408 T1235 312" fill="none" stroke="#1af6ce" stroke-width="2" opacity=".29" stroke-dasharray="8 15"><animate attributeName="stroke-dashoffset" values="0;-135" dur="11s" repeatCount="indefinite"/></path>
+<path d="M-30 396 Q260 330 460 424 T1230 360" fill="none" stroke="#53a8ff" stroke-width="1.3" opacity=".23" stroke-dasharray="4 13"><animate attributeName="stroke-dashoffset" values="0;170" dur="13s" repeatCount="indefinite"/></path>
+<g opacity=".2" stroke="#60c7ca" stroke-width="1"><path d="M0 90H1200 M0 180H1200 M0 270H1200 M0 360H1200 M100 0V470 M200 0V470 M300 0V470 M400 0V470 M500 0V470 M600 0V470 M700 0V470 M800 0V470 M900 0V470 M1000 0V470 M1100 0V470" opacity=".21"/></g>
+<rect x="1.5" y="1.5" width="1197" height="467" rx="27" fill="none" stroke="#55e8d1" stroke-width="1.5" stroke-opacity=".33"/>
+
+<g transform="translate(71 57)" filter="url(#shadow)">
+ <path d="M16 63C-3 52 1 28 22 25C25 4 48 -7 65 8C81 -7 112 2 117 27C137 26 148 43 141 60C137 74 122 78 110 78H35C26 78 21 72 16 63Z" fill="url(#steel)" stroke="#c5f7f3" stroke-width="2.5"/>
+ <rect x="35" y="35" width="78" height="29" rx="9" fill="#092e39" stroke="#3ef0cf" stroke-width="2.5"/>
+ <path d="M45 45H72 M45 53H65" stroke="#8cf7e3" stroke-width="2.5" stroke-linecap="round"/><circle cx="100" cy="49" r="4" fill="#25f5ba"><animate attributeName="opacity" values="1;.38;1" dur="2.2s" repeatCount="indefinite"/></circle>
+ <path d="M53 78V94M91 78V94" stroke="#2ff3c4" stroke-width="4" stroke-linecap="round"/><circle cx="53" cy="97" r="5" fill="#3af9cd"/><circle cx="91" cy="97" r="5" fill="#3af9cd"/>
+ <ellipse cx="74" cy="48" rx="77" ry="35" transform="rotate(-13 74 48)" fill="none" stroke="#18f3c9" stroke-width="2.5" opacity=".46"><animateTransform attributeName="transform" type="rotate" values="-13 74 48;-5 74 48;-13 74 48" dur="9s" repeatCount="indefinite"/></ellipse>
+</g>
+<text x="242" y="100" font-size="48" font-weight="800" font-family="Arial,DejaVu Sans,sans-serif" fill="#ecfffb" letter-spacing="-1.6">BabiesIQ <tspan fill="url(#mint)">Cloud</tspan></text>
+<text x="73" y="191" font-size="52" font-weight="800" font-family="Arial,DejaVu Sans,sans-serif" fill="#eafff9" letter-spacing="-2">Your cloud.</text>
+<text x="73" y="252" font-size="62" font-weight="800" font-family="Arial,DejaVu Sans,sans-serif" fill="url(#mint)" letter-spacing="-2">Your control.</text>
+<text x="76" y="287" font-size="18" font-family="Arial,DejaVu Sans,sans-serif" fill="#a6c8cd">Linux containers · SSH gateway · Managed dashboard</text>
+<g font-family="Arial,DejaVu Sans,sans-serif" font-size="14" font-weight="700">
+ <rect x="72" y="314" width="133" height="36" rx="18" fill="#0d3b3b" stroke="#30e5b6" stroke-opacity=".48"/><text x="92" y="337" fill="#98ffe0">◆ Linux VPS</text>
+ <rect x="216" y="314" width="127" height="36" rx="18" fill="#102d3c" stroke="#4ab2df" stroke-opacity=".48"/><text x="233" y="337" fill="#b9dff2">◇ Developer API</text>
+ <rect x="353" y="314" width="121" height="36" rx="18" fill="#293122" stroke="#b1bc72" stroke-opacity=".47"/><text x="369" y="337" fill="#e3eaa7">⌁ RDP Soon</text>
+</g>
+<text x="76" y="406" fill="#70f3d4" font-size="17" font-family="Arial,DejaVu Sans,sans-serif" font-weight="700">cloud.babiesiq.tech</text>
+<text x="76" y="429" fill="#91b9c2" font-size="13" font-family="Arial,DejaVu Sans,sans-serif">API  ·  api.cloud.babiesiq.tech</text>
+
+<g filter="url(#shadow)">
+ <rect x="610" y="52" width="532" height="359" rx="20" fill="url(#pane)" stroke="#4adbc7" stroke-opacity=".68" stroke-width="1.5"/>
+ <rect x="611" y="53" width="530" height="49" rx="19" fill="#133039"/>
+ <path d="M611 102H1141" stroke="#2c535c"/>
+ <circle cx="634" cy="78" r="5" fill="#fa8b85"/><circle cx="655" cy="78" r="5" fill="#f2d17c"/><circle cx="676" cy="78" r="5" fill="#65e3b8"/>
+ <rect x="720" y="65" width="225" height="25" rx="11" fill="#071c2a" stroke="#38636c"/><text x="741" y="82" fill="#b9d3d9" font-size="11" font-family="Arial,DejaVu Sans,sans-serif">cloud.babiesiq.tech</text>
+ <circle cx="1084" cy="79" r="5" fill="#3cf8c1"><animate attributeName="opacity" values="1;.3;1" dur="2s" repeatCount="indefinite"/></circle><text x="1095" y="83" fill="#a6ffe6" font-size="10" font-family="Arial,DejaVu Sans,sans-serif">UI</text>
+ <rect x="626" y="117" width="121" height="275" rx="11" fill="#0b212f" stroke="#254953"/>
+ <text x="642" y="148" font-family="Arial,DejaVu Sans,sans-serif" font-size="12" fill="#60f5d1" font-weight="700">◈ Cloud</text>
+ <rect x="637" y="165" width="99" height="31" rx="8" fill="#1d4a45"/><text x="647" y="185" font-family="Arial,DejaVu Sans,sans-serif" font-size="11" fill="#c8fff1">Dashboard</text>
+ <text x="646" y="224" font-size="11" font-family="Arial,DejaVu Sans,sans-serif" fill="#a1bfc8">Instances</text>
+ <text x="646" y="260" font-size="11" font-family="Arial,DejaVu Sans,sans-serif" fill="#a1bfc8">Billing</text>
+ <text x="646" y="296" font-size="11" font-family="Arial,DejaVu Sans,sans-serif" fill="#a1bfc8">Domains</text>
+ <text x="646" y="332" font-size="11" font-family="Arial,DejaVu Sans,sans-serif" fill="#a1bfc8">API Docs</text>
+ <text x="766" y="144" font-family="Arial,DejaVu Sans,sans-serif" font-weight="700" font-size="22" fill="#f0fffc">Workspace</text>
+ <text x="766" y="164" font-family="Arial,DejaVu Sans,sans-serif" font-size="11" fill="#91abb8">A clean place to manage your cloud</text>
+ <rect x="995" y="122" width="130" height="34" rx="11" fill="#26edc0"/><text x="1014" y="143" fill="#063b3e" font-size="12" font-weight="800" font-family="Arial,DejaVu Sans,sans-serif">+ New instance</text>
+ <rect x="765" y="186" width="356" height="98" rx="14" fill="#0f3a3c" stroke="#2a9e91"/>
+ <rect x="778" y="200" width="48" height="47" rx="12" fill="#1e6560"/>
+ <path d="M792 218H811M792 228H806M792 238H811" stroke="#b7fff0" stroke-width="3" stroke-linecap="round"/>
+ <text x="843" y="216" fill="#e8fff8" font-size="16" font-family="Arial,DejaVu Sans,sans-serif" font-weight="700">Linux container</text>
+ <text x="843" y="237" fill="#a4c9c9" font-size="12" font-family="Arial,DejaVu Sans,sans-serif">Ubuntu · SSH access</text>
+ <rect x="1014" y="201" width="92" height="25" rx="12" fill="#164c45"/><text x="1026" y="218" font-family="Arial,DejaVu Sans,sans-serif" font-size="10" fill="#a7ffdc">Provisioning</text>
+ <path d="M783 266H1097" stroke="#416b69" stroke-linecap="round"/><path d="M783 266H951" stroke="#49e1bd" stroke-width="3" stroke-linecap="round"><animate attributeName="stroke-dasharray" values="2 175;145 25;2 175" dur="9s" repeatCount="indefinite"/></path>
+ <rect x="765" y="301" width="169" height="75" rx="12" fill="#112a3a" stroke="#345a67"/><rect x="948" y="301" width="172" height="75" rx="12" fill="#112a3a" stroke="#345a67"/>
+ <text x="779" y="323" font-family="Arial,DejaVu Sans,sans-serif" font-size="11" fill="#93c3c9">Network</text><text x="779" y="348" font-family="Arial,DejaVu Sans,sans-serif" font-size="16" font-weight="700" fill="#e7fffa">SSH Gateway</text>
+ <text x="962" y="323" font-family="Arial,DejaVu Sans,sans-serif" font-size="11" fill="#93c3c9">Developer Tools</text><text x="962" y="348" font-family="Arial,DejaVu Sans,sans-serif" font-size="16" font-weight="700" fill="#e7fffa">Cloud API</text>
+</g>
+<text x="611" y="442" font-family="Arial,DejaVu Sans,sans-serif" font-size="12" fill="#7fb0b4">Illustrative dashboard · not live usage or uptime data</text>
+</g>
+</svg>

@@ -1,3 +1,4 @@
+import { UiCopy } from "@/components/UiCopy";
 import { MetaIcon } from "@/components/MetaIcon";
 import { Layout } from "@/components/Layout";
 import { TryItWidget } from "@/components/TryItWidget";
@@ -344,7 +345,7 @@ function DeveloperGirlScene() {
       />
       <div className="relative w-full max-w-[420px]">
         <FloatingNotes />
-        <img src="/assets/meta/music-api-hero.svg" alt="" className="w-full rounded-3xl shadow-elevated" draggable={false} />
+        <img src={import.meta.env.BASE_URL + "assets/meta/music-api-hero.svg"} alt="" className="w-full rounded-3xl shadow-elevated" draggable={false} />
         <div className="flex justify-center mt-2">
           <MiniEqBars />
         </div>
@@ -357,9 +358,7 @@ function DeveloperGirlScene() {
             ease: "easeInOut",
           }}
         >
-          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-          12ms response
-        </motion.div>
+          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" /><UiCopy>{"12ms response"}</UiCopy></motion.div>
         <motion.div
           className="absolute top-[28%] left-[0%] flex items-center gap-1 px-2.5 py-1 rounded-full border border-accent/30 bg-card/80 backdrop-blur-sm text-[10px] font-mono text-accent shadow-lg"
           animate={{ y: [0, -8, 0] }}
@@ -369,9 +368,7 @@ function DeveloperGirlScene() {
             ease: "easeInOut",
             delay: 0.8,
           }}
-        >
-          99.9% uptime
-        </motion.div>
+        ><UiCopy>{"99.9% uptime"}</UiCopy></motion.div>
         <motion.div
           className="absolute bottom-[22%] right-[0%] flex items-center gap-1 px-2.5 py-1 rounded-full border border-border bg-card/80 backdrop-blur-sm text-[10px] font-mono text-muted-foreground shadow-lg"
           animate={{ y: [0, -5, 0] }}
@@ -381,9 +378,7 @@ function DeveloperGirlScene() {
             ease: "easeInOut",
             delay: 1.5,
           }}
-        >
-          30+ EQ presets
-        </motion.div>
+        ><UiCopy>{"30+ EQ presets"}</UiCopy></motion.div>
       </div>
       <motion.div
         className="relative w-full max-w-[380px] rounded-xl border border-primary/20 bg-card/90 backdrop-blur-md shadow-elevated overflow-hidden mt-4"
@@ -397,12 +392,10 @@ function DeveloperGirlScene() {
             <div className="w-3 h-3 rounded-full bg-yellow-500/70" />
             <div className="w-3 h-3 rounded-full bg-emerald-500/70" />
           </div>
-          <span className="text-[10px] font-mono text-muted-foreground ml-2">
-            BabiesIQ Console
-          </span>
+          <span className="text-[10px] font-mono text-muted-foreground ml-2"><UiCopy>{"BabiesIQ Console"}</UiCopy></span>
           <div className="ml-auto flex items-center gap-1">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-            <span className="text-[9px] font-mono text-emerald-400">LIVE</span>
+            <span className="text-[9px] font-mono text-emerald-400"><UiCopy>{"LIVE"}</UiCopy></span>
           </div>
         </div>
         <div className="px-5 py-4">
@@ -799,7 +792,7 @@ export function HomePage() {
           </div>
 
           {/* Mobile API preview */}
-          <div className="lg:hidden mt-8 space-y-4"><img src="/assets/meta/music-api-hero.svg" alt="" className="w-full max-w-[460px] mx-auto rounded-3xl" draggable={false}/>
+          <div className="lg:hidden mt-8 space-y-4"><img src={import.meta.env.BASE_URL + "assets/meta/music-api-hero.svg"} alt="" className="w-full max-w-[460px] mx-auto rounded-3xl" draggable={false}/>
             <motion.div
               className="relative w-full max-w-[460px] mx-auto rounded-xl border border-primary/20 bg-card/90 backdrop-blur-md shadow-2xl shadow-primary/15 overflow-hidden"
               initial={{ opacity: 0, y: 20 }}
@@ -812,14 +805,10 @@ export function HomePage() {
                   <div className="w-3 h-3 rounded-full bg-yellow-500/70" />
                   <div className="w-3 h-3 rounded-full bg-emerald-500/70" />
                 </div>
-                <span className="text-[10px] font-mono text-muted-foreground ml-2">
-                  BabiesIQ Console
-                </span>
+                <span className="text-[10px] font-mono text-muted-foreground ml-2"><UiCopy>{"BabiesIQ Console"}</UiCopy></span>
                 <div className="ml-auto flex items-center gap-1">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                  <span className="text-[9px] font-mono text-emerald-400">
-                    LIVE
-                  </span>
+                  <span className="text-[9px] font-mono text-emerald-400"><UiCopy>{"LIVE"}</UiCopy></span>
                 </div>
               </div>
               <div className="px-5 py-4">
@@ -1018,15 +1007,11 @@ export function HomePage() {
                     <Badge
                       variant="outline"
                       className="text-[10px] border-primary/30 text-primary font-mono"
-                    >
-                      eq=bass_boost
-                    </Badge>
+                    ><UiCopy>{"eq=bass_boost"}</UiCopy></Badge>
                     <Badge
                       variant="outline"
                       className="text-[10px] border-border text-muted-foreground font-mono"
-                    >
-                      seek=0
-                    </Badge>
+                    ><UiCopy>{"seek=0"}</UiCopy></Badge>
                   </div>
                 </div>
                 <div className="w-full opacity-30">
@@ -1128,9 +1113,7 @@ export function HomePage() {
                     />
                   ))}
                 </div>
-                <p className="text-sm text-foreground/85 font-body leading-relaxed flex-1">
-                  &ldquo;{testimonial.quote}&rdquo;
-                </p>
+                <p className="text-sm text-foreground/85 font-body leading-relaxed flex-1">&ldquo;{testimonial.quote}&rdquo;</p>
                 <div className="flex items-center gap-3 pt-3 border-t border-border">
                   <div
                     className={`w-9 h-9 rounded-full flex items-center justify-center text-xs font-display font-bold flex-shrink-0 ${testimonial.color}`}

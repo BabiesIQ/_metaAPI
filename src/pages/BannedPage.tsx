@@ -23,7 +23,7 @@ export function BannedPage() {
       // best effort
     }
     setBannedUser(null);
-    window.location.replace("/signin");
+    window.location.replace(import.meta.env.BASE_URL + "signin");
   };
 
   const displayName =
@@ -103,14 +103,14 @@ export function BannedPage() {
           <p className="text-muted-foreground text-sm leading-relaxed mb-8">
             {t("banned.review")}{" "}
             <a
-              href="/terms"
+              href={import.meta.env.BASE_URL + "terms"}
               className="text-primary underline underline-offset-2 hover:text-primary/70 transition-colors"
             >
               {t("banned.terms_link")}
             </a>{" "}
             {t("auth.and")}{" "}
             <a
-              href="/contact"
+              href={import.meta.env.BASE_URL + "contact"}
               className="text-primary underline underline-offset-2 hover:text-primary/70 transition-colors"
             >
               {t("banned.contact_link")}
@@ -136,7 +136,7 @@ export function BannedPage() {
             <Button
               variant="outline"
               className="gap-2"
-              onClick={() => (window.location.href = "/contact")}
+              onClick={() => (window.location.href = import.meta.env.BASE_URL + "contact")}
             >
               {t("banned.contact_btn")}
             </Button>

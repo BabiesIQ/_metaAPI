@@ -1,0 +1,2 @@
+# Locale coverage
+Cookie-consent interface: 60 supported locales including English, 12 fixed phrases each. Added authored translations, not a runtime translation API. Native-speaker review is recommended. Other pages, cookie policy paragraphs, admin/growth labels, emails and notifications still require complete per-locale auditing and translation. Run `node scripts/audit-locales.mjs` for missing literal t() calls; it does not cover all JSX or server strings. Existing translations and brand protection are preserved.

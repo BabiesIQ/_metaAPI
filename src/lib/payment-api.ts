@@ -18,9 +18,9 @@ async function parseResponse<T>(res: Response): Promise<ApiResponse<T>> {
   // 401 → clear auth state and go to login
   if (res.status === 401) {
     useAuthStore.getState().setUser(null);
-    const path = window.location.pathname;
+    const path = "/" + window.location.pathname.slice(import.meta.env.BASE_URL.length);
     if (path !== "/login" && path !== "/signin") {
-      window.location.replace("/signin");
+      window.location.replace(import.meta.env.BASE_URL + "signin");
     }
     return { success: false, error: "Unauthorized" };
   }
