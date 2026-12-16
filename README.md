@@ -11,6 +11,8 @@ npm run build
 npm start
 ```
 
+Railway builds the `combine` branch using the root Dockerfile and checks `/health` before switching traffic. Set `PLATFORM_PUBLIC_HOST=babiesiq.tech` for the public service. The container listens on port 8080 by default and supports Railway's `PORT` variable.
+
 The server listens on port 4173 by default. Set `HOST=127.0.0.1 PLATFORM_PUBLIC_HOST=babiesiq.tech` when running the origin behind nginx. Use `npm run dev:platform` to build and preview both apps in one command.
 
 <div align="center">
