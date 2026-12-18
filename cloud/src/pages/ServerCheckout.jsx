@@ -54,16 +54,17 @@ export default function ServerCheckout(){
   return()=>ctrl.abort();
  },[draft,isRenewal,referralKey,instanceId,months,country]);
  const highCapacity=Boolean(draft&&(billingRAM>8||billingCPU>8));
- const [capacityStatus,setCapacityStatus]=useState({checked:false,purchasable:false});
- const paymentBlocked=referralBlocked||(highCapacity&&(!capacityStatus.checked||!capacityStatus.purchasable));
+ const [capacityStatus,setCapacityStatus]=useState('checking');
+ const capacityBlocked=highCapacity&&capacityStatus!=='available';
+ const paymentBlocked=referralBlocked||capacityBlocked;
  useEffect(()=>{
-  if(!draft||!highCapacity){setCapacityStatus({checked:true,purchasable:true});return}
+  if(!draft||!highCapacity)return;
   let active=true;
-  setCapacityStatus({checked:false,purchasable:false});
+  setCapacityStatus('checking');
   apiRequest('/api/v1/instances/quote',{method:'POST',body:{
    ram:billingRAM,cpu:billingCPU,region:draft.region,os:draft.os,billingMonths:months,
-  }}).then(result=>{if(active)setCapacityStatus({checked:true,purchasable:result.purchasable===true})})
-   .catch(()=>{if(active)setCapacityStatus({checked:true,purchasable:false})});
+  }}).then(result=>{if(active)setCapacityStatus(result.purchasable===true?'available':'unavailable')})
+   .catch(()=>{if(active)setCapacityStatus('error')});
   return()=>{active=false};
  },[draft,highCapacity,months]);
  useEffect(()=>{
@@ -232,7 +233,14 @@ export default function ServerCheckout(){
     <div className="mt-4 flex gap-2 rounded-xl border border-amber-500/30 bg-amber-500/5 p-3 text-xs leading-5 text-muted-foreground"><AlertTriangle size={17} className="shrink-0 text-amber-500"/> BabiesIQ Cloud root storage is ephemeral. Expiry followed by redeployment may erase data. Back up important files and renew before expiry.</div>
     {isRenewal&&draft.status==='expired'&&<label className="mt-4 flex items-start gap-2 text-sm"><input className="mt-1" type="checkbox" checked={riskAcknowledged} onChange={e=>setRiskAcknowledged(e.target.checked)}/><span>I understand restarting an expired BabiesIQ Cloud container may lose its files.</span></label>}
     <p className="mt-4 text-xs text-muted-foreground">IPv4 and IPv6 networking is supported. Connect using the assigned SSH hostname and port. Public IP assignments depend on the instance configuration.</p>
-    {highCapacity&&paymentBlocked&&<p role="status" className="mt-4 text-sm text-muted-foreground">{capacityStatus.checked?'Payment is not enabled for this resource tier yet. Your configuration is saved; no charge was created.':'Checking resource availability before payment…'}</p>}
+    {capacityBlocked&&<div role="status" className="mt-4 rounded-xl border border-amber-500/40 p-4 text-sm text-muted-foreground">
+     {capacityStatus==='checking'&&<p>{t('Checking resource availability before payment…')}</p>}
+     {capacityStatus==='error'&&<p>{t('We couldn’t check availability. Refresh this page to try again.')}</p>}
+     {capacityStatus==='unavailable'&&<p>{t('This RAM and CPU combination is currently unavailable for purchase.')}</p>}
+     {capacityStatus==='unavailable'&&!isRenewal&&<p className="mt-2">
+      {t('Your draft is saved.')} <Link to="/dashboard/instances/new" className="font-medium text-primary underline">{t('Choose a plan with up to 8 GB RAM and 8 vCPU to continue.')}</Link>
+     </p>}
+    </div>}
     {isInternational?<div className="mt-6 space-y-4">
       <div>
        <h2 className="text-lg font-bold tracking-tight">{t('Choose a payment method')}</h2>

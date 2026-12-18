@@ -23,10 +23,10 @@ export default function CreateInstance(){
  const [billingMonths,setBillingMonths]=useState(()=>billingTerm(searchParams.get('billingMonths')).months);
  const proTier=ram>8||cpu>8;
  const [proMonthly,setProMonthly]=useState(null);
- const [proPurchasable,setProPurchasable]=useState(false);
+ const [proPurchasable,setProPurchasable]=useState(null);
  const monthlyPrice=proTier?(isInternational?computeInternationalPrice(ram,cpu):(proMonthly??computePrice(ram,cpu))):computePrice(ram,cpu);
  const billing=termQuoteFromMonthlyPrice(monthlyPrice,billingMonths);
- const proOrderLocked=proTier&&!proPurchasable;
+ const proOrderLocked=proTier&&proPurchasable===false;
  const [region,setRegion]=useState('ap-southeast');
  const [rootPassword,setRootPassword]=useState('');
  const [confirmRootPassword,setConfirmRootPassword]=useState('');
@@ -38,15 +38,15 @@ export default function CreateInstance(){
  const [checking,setChecking]=useState(false);
  useEffect(()=>{setDryRun(null)},[ram,cpu,region,os,billingMonths]);
  useEffect(()=>{
-  if(!proTier){setProMonthly(null);setProPurchasable(false);return}
+  if(!proTier){setProMonthly(null);setProPurchasable(null);return}
   let active=true;
-  setProMonthly(null);setProPurchasable(false);
+  setProMonthly(null);setProPurchasable(null);
   apiRequest('/api/v1/instances/quote',{method:'POST',body:{ram,cpu,region,os,billingMonths}})
    .then(result=>{if(active){
     if(!isInternational&&Number.isInteger(result?.quote?.monthlyPriceINR)&&result.quote.monthlyPriceINR>0)setProMonthly(result.quote.monthlyPriceINR);
     setProPurchasable(result?.purchasable===true);
    }})
-   .catch(()=>{if(active){setProMonthly(null);setProPurchasable(false)}});
+   .catch(()=>{if(active)setProMonthly(null)});
   return()=>{active=false};
  },[proTier,ram,cpu,region,os,billingMonths,isInternational]);
  useEffect(()=>{let active=true;apiRequest('/api/v1/payments/readiness').then(data=>{if(active)setReadiness(data)}).catch(()=>{});return()=>{active=false}},[]);
@@ -75,6 +75,7 @@ export default function CreateInstance(){
   {type==='windows'?<div className="mt-6 rounded-2xl border p-6 text-sm">Windows RDP is coming soon. Windows hosting is not available on this BabiesIQ Cloud container setup.</div>:<>
    <div className="mt-6 rounded-2xl border bg-card p-5"><label htmlFor="instance-os" className="text-sm font-medium">Operating system</label><select id="instance-os" value={os} onChange={e=>setOs(e.target.value)} className="mt-3 w-full rounded-xl border bg-background p-3"><option value="ubuntu-22">Ubuntu 22.04 LTS</option><option value="ubuntu-24">Ubuntu 24.04 LTS</option><option value="ubuntu-26">Ubuntu 26.04 LTS</option><option value="debian-12">Debian 12</option></select><p className="mt-2 text-xs text-muted-foreground">Images require deployment-template verification before purchase.</p></div>
    <div className="mt-4 grid gap-4 sm:grid-cols-2"><ResourceSlider title="RAM" icon={MemoryStick} value={ram} onChange={setRam}/><ResourceSlider title="CPU" icon={Cpu} value={cpu} onChange={setCpu} unit="vCPU"/></div>
+   {proOrderLocked&&<p role="status" className="mt-4 rounded-xl border border-amber-500/40 p-4 text-sm text-muted-foreground">{t('This RAM and CPU combination is currently unavailable for purchase. Choose up to 8 GB RAM and 8 vCPU to continue.')}</p>}
    <button type="button" onClick={()=>{setRam(8);setCpu(4)}} className="mt-4 flex w-full items-center justify-between gap-3 rounded-2xl border border-emerald-500/50 bg-emerald-500/5 p-4 text-left text-sm"><span><span className="font-bold text-emerald-600 dark:text-emerald-400">★ Recommended</span><span className="mt-1 block">8 GB RAM · 4 vCPU</span></span><strong>{formatMonthly(350)} /month</strong></button>
    <BillingTermPicker className="mt-6" months={billingMonths} onChange={setBillingMonths} ram={ram} cpu={cpu} monthlyPriceINR={monthlyPrice} disabled={busy}/>
    <SharedInfrastructure className="mt-4"/>
