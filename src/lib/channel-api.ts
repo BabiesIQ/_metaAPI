@@ -6,6 +6,11 @@ export type ReactionEmoji = (typeof ALLOWED_REACTIONS)[number];
 
 const STORAGE_KEY = "babiesiq-reactions";
 
+function announcementsURL() {
+  const base = document.documentElement.hasAttribute("data-platform-preview") ? "" : getBackendUrl();
+  return base + "/api/v1/announcements";
+}
+
 function getStoredReactions(): Record<number, ReactionEmoji[]> {
   try {
     return JSON.parse(localStorage.getItem(STORAGE_KEY) ?? "{}");
@@ -23,24 +28,21 @@ export function getUserReactions(announcementId: number): ReactionEmoji[] {
 }
 
 export async function fetchAnnouncements(): Promise<AnnouncementListItem[]> {
-  try {
-    const res = await fetch(`${getBackendUrl()}/api/v1/announcements`, {
-      credentials: "omit",
-      headers: { "X-Requested-With": "XMLHttpRequest" },
-      signal: AbortSignal.timeout(8000),
-    });
-    if (!res.ok) return [];
-    const json = await res.json() as { success: boolean; data: AnnouncementListItem[] };
-    return json.success ? (json.data ?? []) : [];
-  } catch {
-    return [];
-  }
+  const res = await fetch(announcementsURL(), {
+    credentials: "omit",
+    headers: { "X-Requested-With": "XMLHttpRequest" },
+    signal: AbortSignal.timeout(8000),
+  });
+  if (!res.ok) throw new Error("Announcements request failed");
+  const json = await res.json() as { success: boolean; data: AnnouncementListItem[] };
+  if (!json.success) throw new Error("Announcements are unavailable");
+  return json.data ?? [];
 }
 
 // Fetches full announcement (with content) AND increments view count on backend
 export async function fetchAnnouncementById(id: number): Promise<Announcement | null> {
   try {
-    const res = await fetch(`${getBackendUrl()}/api/v1/announcements/${id}`, {
+    const res = await fetch(`${announcementsURL()}/${id}`, {
       credentials: "omit",
       headers: { "X-Requested-With": "XMLHttpRequest" },
       signal: AbortSignal.timeout(8000),
@@ -59,7 +61,7 @@ export async function reactToAnnouncement(
   action: "add" | "remove"
 ): Promise<Record<string, number> | null> {
   try {
-    const res = await fetch(`${getBackendUrl()}/api/v1/announcements/${id}/react`, {
+    const res = await fetch(`${announcementsURL()}/${id}/react`, {
       method: "POST",
       credentials: "omit",
       headers: {

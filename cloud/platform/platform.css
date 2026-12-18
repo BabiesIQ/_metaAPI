@@ -244,6 +244,20 @@ html[data-platform-service="music"].dark {
   justify-self: end;
   gap: 8px;
 }
+.platform-channel-toggle {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--mint);
+  cursor: pointer;
+}
+.platform-channel-toggle:is(:hover, [aria-expanded="true"]) { border-color: var(--mint); }
 .platform-theme-toggle {
   display: flex;
   align-items: center;
@@ -508,7 +522,7 @@ html:has(.platform-auth-stage) :is(.iq-cookie-consent, [data-ocid="cookie_consen
   margin: 0 auto 24px;
 }
 
-@media (max-width: 540px) {
+@media (max-width: 700px) {
   .hub .hub-header nav {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
@@ -516,7 +530,8 @@ html:has(.platform-auth-stage) :is(.iq-cookie-consent, [data-ocid="cookie_consen
     padding-block: 5px 8px;
   }
   .hub .header-actions { gap: 6px; }
-  .hub .nav-docs { display: inline-flex; align-items: center; min-height: 40px; }
+  .hub .nav-docs { display: inline-flex; align-items: center; min-height: 44px; gap: 5px; max-inline-size: clamp(80px, 26vw, 128px); padding-inline: 8px; }
+  .hub .nav-docs [data-platform-copy] { overflow: hidden; text-overflow: ellipsis; }
   .hub .platform-theme-toggle { min-width: 44px; min-height: 44px; justify-content: center; }
   .hub .links.spotlight-pill {
     grid-row: 2;
@@ -526,11 +541,16 @@ html:has(.platform-auth-stage) :is(.iq-cookie-consent, [data-ocid="cookie_consen
     border-radius: 14px;
   }
   .hub .links.spotlight-pill > a { min-height: 44px; border-radius: 10px; font-size: .875rem; }
+}
+@media (max-width: 540px) {
   .hub .showcase { height: clamp(300px, 80vw, 375px); }
   .hub .cloud-preview { top: 8%; transform: rotate(-5deg); }
   .hub .music-preview { bottom: 7%; transform: rotate(5deg); }
   .docs-services > a { min-height: 44px; }
   [data-ocid="docs.mobile_nav"] > button { min-height: 40px; }
+}
+@media (max-width: 380px) {
+  .hub .nav-docs > [aria-hidden] { display: none; }
 }
 @media (pointer: coarse) {
   .spotlight-item,

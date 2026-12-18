@@ -18,6 +18,14 @@ export default defineConfig({
     emptyOutDir: true,
     sourcemap: false,
     minify: "esbuild",
+    ...(process.env.BABIESIQ_PLATFORM_BUILD === "1" && {
+      rollupOptions: {
+        input: {
+          music: fileURLToPath(new URL("./index.html", import.meta.url)),
+          announcements: fileURLToPath(new URL("./platform-announcements.html", import.meta.url)),
+        },
+      },
+    }),
   },
 
   css: {

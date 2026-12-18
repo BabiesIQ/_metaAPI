@@ -17,6 +17,7 @@ const NAV_KEYS = [
 export function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [channelOpen, setChannelOpen] = useState(false);
+  const standalone = document.documentElement.dataset.platformService !== "music";
   const { isAuthenticated, user, logout } = useAuth();
   const { t } = useTranslation();
   const displayName = user?.user?.first_name || user?.user?.email?.split("@")[0] || t("nav.dashboard");
@@ -51,7 +52,7 @@ export function Header() {
                     <Link to="/panel/notifications" onClick={close} className={linkClass}><MetaIcon name="notifications"/>{t("dashboard.notifications")}</Link>
                     <Link to="/panel/profile-settings" onClick={close} className={linkClass}><MetaIcon name="profile-settings"/>{t("nav.settings")}</Link>
                   </>}
-                  <button type="button" onClick={() => { close(); setChannelOpen(true); }} className={`${linkClass} w-full text-start`}><MetaIcon name="updates"/>{t("channel.official_channel")}</button>
+                  {standalone && <button type="button" onClick={() => { close(); setChannelOpen(true); }} className={`${linkClass} w-full text-start`}><MetaIcon name="updates"/>{t("channel.official_channel")}</button>}
                 </nav>
                 <div className="space-y-2 border-t border-border p-3">
                   <LanguageSwitcher variant="row" />
@@ -62,14 +63,14 @@ export function Header() {
             <Link to="/" data-ocid="header.logo.link" className="flex min-w-0 items-center gap-2"><MetaLogo size={38}/><span className="truncate text-sm font-semibold tracking-tight sm:text-lg">BabiesIQ<span className="hidden sm:inline"> Music API</span></span></Link>
           </div>
           <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
-            <button type="button" onClick={() => setChannelOpen(true)} aria-label={t("channel.official_channel")} title={t("channel.official_channel")} data-ocid="header.channel.button" className="hidden h-10 w-10 place-items-center rounded-xl border border-border hover:bg-muted sm:grid"><Megaphone className="h-[18px] w-[18px]"/></button>
+            {standalone && <button type="button" onClick={() => setChannelOpen(true)} aria-label={t("channel.official_channel")} title={t("channel.official_channel")} data-ocid="header.channel.button" className="hidden h-10 w-10 place-items-center rounded-xl border border-border hover:bg-muted sm:grid"><Megaphone className="h-[18px] w-[18px]"/></button>}
             {isAuthenticated && <Link to="/panel/notifications" aria-label={t("dashboard.notifications")} className="grid h-10 w-10 place-items-center rounded-xl border border-border hover:bg-muted" data-ocid="header.notifications.link"><Bell className="h-[18px] w-[18px]"/></Link>}
             <ThemeSwitcher />
             {isAuthenticated ? <Link to="/panel/dashboard" aria-label={t("nav.dashboard")} title={t("nav.dashboard")} className="flex h-10 items-center gap-2 rounded-xl border border-border px-1.5 sm:px-3 hover:bg-muted" data-ocid="header.dashboard.link">{avatarUrl ? <img src={avatarUrl} alt={displayName} className="h-7 w-7 rounded-full object-cover"/> : <span className="grid h-7 w-7 place-items-center rounded-full bg-primary text-xs font-bold text-primary-foreground">{displayName.slice(0,1).toUpperCase()}</span>}<span className="hidden max-w-24 truncate text-sm font-medium lg:inline">{t("nav.dashboard")}</span></Link> : <Link to="/signin" className="spotlight-item hidden rounded-xl border border-border px-3 py-2 text-sm font-medium hover:bg-muted min-[380px]:inline-flex" data-ocid="header.login.button">{t("nav.login")}</Link>}
           </div>
         </div>
       </header>
-      <UpdateChannel open={channelOpen} onClose={() => setChannelOpen(false)} />
+      {standalone && <UpdateChannel open={channelOpen} onClose={() => setChannelOpen(false)} />}
     </>
   );
 }

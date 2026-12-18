@@ -39,7 +39,11 @@ function build(service, { directory }) {
     ], {
       cwd: directory,
       stdio: 'inherit',
-      env: { ...process.env, IQCLOUD_PLATFORM_BUILD: service === 'cloud' ? '1' : '0' },
+      env: {
+        ...process.env,
+        IQCLOUD_PLATFORM_BUILD: service === 'cloud' ? '1' : '0',
+        BABIESIQ_PLATFORM_BUILD: service === 'music' ? '1' : '0',
+      },
     });
     processBuild.once('error', reject);
     processBuild.once('exit', code => {
@@ -63,13 +67,15 @@ const platformFiles = {
   '/platform-spotlight.js': 'platform-spotlight.js',
 };
 
-let supportAssets = '';
+let shellAssets = '';
 
 async function sendPlatform(response, request, name) {
   const body = await readFile(join(apps.cloud.directory, 'platform', name), 'utf8');
-  send(response, request, 200, types[extname(name)], name === 'index.html'
-    ? body.replace('<!-- shared support assets -->', supportAssets)
-    : body);
+  const document = name === 'index.html'
+    ? body.replace('<!-- shared shell assets -->', shellAssets)
+      .replace('<html lang="en">', mode === '--preview' ? '<html lang="en" data-platform-preview>' : '<html lang="en">')
+    : body;
+  send(response, request, 200, types[extname(name)], document);
 }
 
 const missing = new Set(['ENOENT', 'EISDIR', 'ENOTDIR']);
@@ -93,13 +99,57 @@ function send(response, request, status, type, body) {
 }
 
 const legacyMusic = /^\/(?:docs|pricing|contact|privacy|terms|refund|sitemap|panel|auth|signin|signup|login|forgot-password|reset-password|verify-otp|admin|banned|telegram-connect)(?:\/|$)/;
+const previewAnnouncements = /^\/api\/v1\/announcements(?:\/[1-9][0-9]{0,18}(?:\/react)?)?$/;
+
+async function forwardPreviewAnnouncement(request, response, path) {
+  const reaction = path.endsWith('/react');
+  const allowed = reaction ? 'POST' : 'GET';
+  if (request.method !== allowed) {
+    response.writeHead(405, { Allow: allowed }).end();
+    return;
+  }
+
+  let body;
+  const headers = { 'X-Requested-With': 'XMLHttpRequest' };
+  if (reaction) {
+    if (request.headers['content-type'] !== 'application/json' || request.headers['sec-fetch-site'] === 'cross-site') {
+      send(response, request, 415, types['.json'], '{"error":"Expected a same-origin JSON reaction"}');
+      return;
+    }
+    const chunks = [];
+    let size = 0;
+    for await (const chunk of request.iterator({ destroyOnReturn: false })) {
+      size += chunk.length;
+      if (size > 1024) {
+        request.resume();
+        send(response, request, 413, types['.json'], '{"error":"Reaction payload is too large"}');
+        return;
+      }
+      chunks.push(chunk);
+    }
+    body = Buffer.concat(chunks);
+    headers['Content-Type'] = 'application/json';
+  }
+  try {
+    const upstream = await fetch(new URL(path, 'https://api.babiesiq.tech'), {
+      method: allowed, headers, body, redirect: 'error', signal: AbortSignal.timeout(6000),
+    });
+    send(response, request, upstream.status, types['.json'], await upstream.text());
+  } catch {
+    send(response, request, 502, types['.json'], '{"error":"Announcements are unavailable"}');
+  }
+}
 
 async function handle(request, response) {
+  const url = new URL(request.url, 'http://localhost');
+  if (mode === '--preview' && previewAnnouncements.test(url.pathname)) {
+    await forwardPreviewAnnouncement(request, response, url.pathname);
+    return;
+  }
   if (request.method !== 'GET' && request.method !== 'HEAD') {
     response.writeHead(405, { Allow: 'GET, HEAD' }).end();
     return;
   }
-  const url = new URL(request.url, 'http://localhost');
   if (publicHost && legacyCloudHost && request.headers.host === legacyCloudHost) {
     const destination = new URL(`https://${publicHost}`);
     destination.pathname = '/cloud' + url.pathname;
@@ -157,9 +207,14 @@ if (mode === '--build' || mode === '--preview') {
 }
 
 if (mode !== '--build') {
-  const supportDocument = await readFile(join(output, 'cloud/platform/support.html'), 'utf8');
-  supportAssets = supportDocument.match(/<head>([\s\S]*?)<\/head>/i)?.[1];
-  if (!supportAssets) throw new Error('Shared support assets were not built');
+  const sharedPages = ['cloud/platform/support.html', 'music/platform-announcements.html'];
+  const manifests = await Promise.all(sharedPages.map(async page => {
+    const html = await readFile(join(output, page), 'utf8');
+    const assets = html.match(/<head>([\s\S]*?)<\/head>/i)?.[1];
+    if (!assets) throw new Error(`Shared assets were not built for ${page}`);
+    return assets;
+  }));
+  shellAssets = manifests.join('\n');
   const server = createServer((request, response) => {
     handle(request, response).catch(error => {
       if (error instanceof URIError) {

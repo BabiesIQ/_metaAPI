@@ -1,6 +1,5 @@
 import { UiCopy } from "@/components/UiCopy";
 import { useEffect, useRef, useState, useCallback } from "react";
-import { AnimatePresence, motion } from "motion/react";
 import { useTranslation } from "react-i18next";
 import { X, Eye, Pin, Megaphone, RefreshCw, ChevronDown, ChevronUp } from "lucide-react";
 import {
@@ -12,25 +11,18 @@ import {
   type ReactionEmoji,
 } from "@/lib/channel-api";
 import type { AnnouncementListItem } from "@/types/announcements";
+import "./update-channel.css";
 
-function BlueTick({ className = "w-4 h-4" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 20 20" fill="none" className={className} aria-label="Verified">
-      <circle cx="10" cy="10" r="10" fill="#2196F3" />
-      <path d="M5.5 10.5L8.5 13.5L14.5 7" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
-
-function formatDate(d: string | Date): string {
-  const date = new Date(d);
-  const now = new Date();
-  const diff = (now.getTime() - date.getTime()) / 1000;
-  if (diff < 60) return "just now";
-  if (diff < 3600) return `${Math.floor(diff / 60)}m ago`;
-  if (diff < 86400) return `${Math.floor(diff / 3600)}h ago`;
-  if (diff < 604800) return `${Math.floor(diff / 86400)}d ago`;
-  return date.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+function formatDate(value: string, language: string) {
+  const date = new Date(value);
+  const seconds = Math.max(0, (Date.now() - date.getTime()) / 1000);
+  if (!Number.isFinite(seconds)) return "";
+  const relative = new Intl.RelativeTimeFormat(language, { numeric: "auto" });
+  if (seconds < 60) return relative.format(0, "second");
+  if (seconds < 3600) return relative.format(-Math.floor(seconds / 60), "minute");
+  if (seconds < 86400) return relative.format(-Math.floor(seconds / 3600), "hour");
+  if (seconds < 604800) return relative.format(-Math.floor(seconds / 86400), "day");
+  return date.toLocaleDateString(language, { month: "short", day: "numeric" });
 }
 
 // ═══════════════════════════════════════════════════════════════
@@ -201,9 +193,14 @@ function buildCodeBlock(lang: string, code: string): string {
 // Markdown renderer
 // ═══════════════════════════════════════════════════════════════
 function renderMarkdown(md: string): string {
-  return md
-    // Fenced code blocks — must be first
-    .replace(/```(\w*)\n?([\s\S]*?)```/g, (_m, lang, code) => buildCodeBlock(lang, code.trim()))
+  return md.split(/(```\w*\n?[\s\S]*?```)/g).map((part) => {
+    const code = part.match(/^```(\w*)\n?([\s\S]*?)```$/);
+    return code ? buildCodeBlock(code[1], code[2].trim()) : renderMarkdownText(part.trim());
+  }).join("");
+}
+
+function renderMarkdownText(text: string): string {
+  return ESC(text)
     // Inline code
     .replace(/`([^`]+)`/g, '<code class="md-code">$1</code>')
     // Horizontal rule
@@ -217,7 +214,7 @@ function renderMarkdown(md: string): string {
     .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
     .replace(/\*(.+?)\*/g, "<em>$1</em>")
     // Blockquote
-    .replace(/^> (.+)$/gm, '<blockquote class="md-blockquote">$1</blockquote>')
+    .replace(/^&gt; (.+)$/gm, '<blockquote class="md-blockquote">$1</blockquote>')
     // Unordered list
     .replace(/^- (.+)$/gm, '<li class="md-li">$1</li>')
     .replace(/(<li[\s\S]*?<\/li>(\n|$))+/g, (m) => `<ul class="md-ul">${m}</ul>`)
@@ -244,278 +241,173 @@ function renderMarkdown(md: string): string {
 function MarkdownContent({ content }: { content: string }) {
   return (
     <div
-      className="md-root text-sm text-white/75 leading-relaxed"
+      className="md-root"
       dangerouslySetInnerHTML={{ __html: renderMarkdown(content) }}
     />
   );
 }
 
-// ═══════════════════════════════════════════════════════════════
-// PostCard
-// ═══════════════════════════════════════════════════════════════
-type PostState = AnnouncementListItem & { reactions?: Record<string, number> };
-
-function PostCard({ ann, onReact }: {
-  ann: PostState;
-  onReact: (id: number, emoji: ReactionEmoji) => void;
+function PostCard({ post, onReact }: {
+  post: AnnouncementListItem;
+  onReact: (id: number, emoji: ReactionEmoji) => Promise<boolean>;
 }) {
-  const userReactions = getUserReactions(ann.id);
-  const reactions = ann.reactions ?? {};
+  const { t, i18n } = useTranslation("copy");
   const [expanded, setExpanded] = useState(false);
   const [content, setContent] = useState<string | null>(null);
   const [loadingContent, setLoadingContent] = useState(false);
-  const [viewCount, setViewCount] = useState(ann.view_count ?? 0);
+  const [viewCount, setViewCount] = useState(post.view_count ?? 0);
+  const [reacting, setReacting] = useState(false);
+  const [reactionFailed, setReactionFailed] = useState(false);
 
-  const handleExpand = useCallback(async () => {
-    if (!expanded && content === null) {
-      setLoadingContent(true);
-      const full = await fetchAnnouncementById(ann.id);
-      if (full) {
-        setContent(full.content ?? "");
-        setViewCount(full.view_count ?? 0);
-      }
-      setLoadingContent(false);
+  async function toggleContent() {
+    setExpanded(!expanded);
+    if (expanded || content !== null) return;
+    setLoadingContent(true);
+    const full = await fetchAnnouncementById(post.id);
+    if (full) {
+      setContent(full.content ?? "");
+      setViewCount(full.view_count ?? 0);
     }
-    setExpanded((v) => !v);
-  }, [expanded, content, ann.id]);
+    setLoadingContent(false);
+  }
+
+  async function react(emoji: ReactionEmoji) {
+    setReacting(true);
+    setReactionFailed(false);
+    setReactionFailed(!await onReact(post.id, emoji));
+    setReacting(false);
+  }
+
+  const translate = (text: string) => t(text, { defaultValue: text, keySeparator: false, nsSeparator: false });
+  const userReactions = getUserReactions(post.id);
+  const date = formatDate(post.created_at, i18n.language);
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 16 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-      className="rounded-2xl border border-white/8 bg-white/4 backdrop-blur-sm overflow-hidden"
-    >
-      {/* Header */}
-      <div className="flex items-center gap-2.5 px-4 pt-4 pb-3">
-        <div
-          className="w-9 h-9 rounded-full flex items-center justify-center shrink-0 text-white font-bold text-sm"
-          style={{ background: "linear-gradient(135deg,#a855f7 0%,#ec4899 60%,#3b82f6 100%)", boxShadow: "0 0 14px rgba(168,85,247,.45)" }}
-        >B</div>
-        <div className="flex-1 min-w-0">
-          <div className="flex items-center gap-1.5">
-            <span className="text-sm font-bold text-white">BabiesIQ</span>
-            <BlueTick className="w-3.5 h-3.5" />
-            {ann.pinned && (
-              <span className="flex items-center gap-1 text-[10px] text-purple-300 bg-purple-500/15 px-1.5 py-0.5 rounded-full border border-purple-500/25">
-                <Pin className="w-2.5 h-2.5" />{" "}<UiCopy>{"Pinned"}</UiCopy></span>
-            )}
-          </div>
-          <div className="text-[11px] text-white/40 mt-0.5">{formatDate(ann.created_at)}</div>
-        </div>
-        <div className="flex items-center gap-1 text-[11px] text-white/35 shrink-0">
-          <Eye className="w-3 h-3" />
-          <span>{viewCount.toLocaleString()}</span>
-        </div>
+    <article className="update-post">
+      <div className="update-post-meta">
+        {post.pinned && <span className="update-post-pin"><Pin size={13} aria-hidden="true" /><UiCopy>{"Pinned"}</UiCopy></span>}
+        <time dateTime={post.created_at}>{date}</time>
+        <span className="update-post-views" title={translate("Views")}>
+          <Eye size={15} aria-hidden="true" />{viewCount.toLocaleString(i18n.language)}
+        </span>
       </div>
-
-      {/* Tags */}
-      {ann.tags?.length > 0 && (
-        <div className="flex gap-1.5 flex-wrap px-4 pb-2">
-          {ann.tags.map((tag) => (
-            <span key={tag} className="text-[10px] px-2 py-0.5 rounded-full bg-white/8 text-white/50 border border-white/8">#{tag}</span>
-          ))}
+      <h3>{post.title}</h3>
+      {post.description && <p className="update-post-description">{post.description}</p>}
+      {post.tags?.length > 0 && (
+        <ul className="update-post-tags">
+          {post.tags.map((tag) => <li key={tag}>#{tag}</li>)}
+        </ul>
+      )}
+      <button type="button" className="update-post-expand" aria-expanded={expanded} disabled={loadingContent} onClick={toggleContent}>
+        <UiCopy>{expanded ? "Show less" : "Read full post"}</UiCopy>
+        {expanded ? <ChevronUp size={16} aria-hidden="true" /> : <ChevronDown size={16} aria-hidden="true" />}
+      </button>
+      {expanded && (
+        <div className="update-post-content">
+          {loadingContent ? <p role="status"><UiCopy>{"Loading…"}</UiCopy></p> : content
+            ? <MarkdownContent content={content} />
+            : <p><UiCopy>{"No content available."}</UiCopy></p>}
         </div>
       )}
-
-      {/* Title */}
-      <div className="px-4 pb-1">
-        <h3 className="text-base font-semibold text-white leading-snug">{ann.title}</h3>
+      <div className="update-post-reactions">
+        {ALLOWED_REACTIONS.map((emoji) => (
+          <button key={emoji} type="button" aria-pressed={userReactions.includes(emoji)} disabled={reacting} onClick={() => react(emoji)}>
+            {emoji}{(post.reactions?.[emoji] ?? 0) > 0 && <span>{post.reactions[emoji].toLocaleString(i18n.language)}</span>}
+          </button>
+        ))}
       </div>
-
-      {/* Short description */}
-      {ann.description && (
-        <div className="px-4 pb-2">
-          <p className="text-sm text-white/55 leading-relaxed">{ann.description}</p>
-        </div>
-      )}
-
-      {/* Read more / collapse */}
-      <div className="px-4 pb-2">
-        <button
-          type="button"
-          onClick={handleExpand}
-          className="flex items-center gap-1 text-[11px] text-purple-400 hover:text-purple-300 transition-colors duration-150"
-        >
-          {expanded ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
-          {expanded ? "Show less" : "Read full post"}
-        </button>
-      </div>
-
-      {/* Full markdown content */}
-      <AnimatePresence initial={false}>
-        {expanded && (
-          <motion.div
-            key="content"
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className="overflow-hidden"
-          >
-            <div className="px-4 pb-3 border-t border-white/6 pt-3">
-              {loadingContent ? (
-                <div className="flex items-center gap-2 text-white/30 text-xs py-2">
-                  <div className="w-3 h-3 rounded-full border border-purple-400/40 border-t-purple-400 animate-spin" /><UiCopy>{"Loading…"}</UiCopy></div>
-              ) : content ? (
-                <MarkdownContent content={content} />
-              ) : (
-                <p className="text-xs text-white/25 italic"><UiCopy>{"No content available."}</UiCopy></p>
-              )}
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      {/* Reactions */}
-      <div className="flex items-center gap-1.5 flex-wrap px-4 pb-4 pt-1 border-t border-white/6">
-        {ALLOWED_REACTIONS.map((emoji) => {
-          const count = reactions[emoji] ?? 0;
-          const active = userReactions.includes(emoji as ReactionEmoji);
-          return (
-            <button
-              key={emoji}
-              type="button"
-              onClick={() => onReact(ann.id, emoji as ReactionEmoji)}
-              className={`flex items-center gap-1 px-2.5 py-1 rounded-full text-sm transition-all duration-200 border ${
-                active
-                  ? "bg-purple-500/25 border-purple-400/50 text-white scale-105"
-                  : "bg-white/5 border-white/10 text-white/60 hover:bg-white/10 hover:text-white hover:scale-105"
-              }`}
-            >
-              <span>{emoji}</span>
-              {count > 0 && (
-                <span className="text-[11px] font-medium tabular-nums">
-                  {count >= 1000 ? `${(count / 1000).toFixed(1)}k` : count}
-                </span>
-              )}
-            </button>
-          );
-        })}
-      </div>
-    </motion.div>
+      {reactionFailed && <p className="update-post-description" role="status"><UiCopy>{"Couldn’t save your reaction. Try again."}</UiCopy></p>}
+    </article>
   );
 }
 
-// ═══════════════════════════════════════════════════════════════
-// UpdateChannel panel
-// ═══════════════════════════════════════════════════════════════
 export function UpdateChannel({ open, onClose }: { open: boolean; onClose: () => void }) {
   const { t } = useTranslation();
-  const [posts, setPosts] = useState<PostState[]>([]);
+  const [posts, setPosts] = useState<AnnouncementListItem[]>([]);
   const [loading, setLoading] = useState(false);
-  const [lastFetched, setLastFetched] = useState<Date | null>(null);
-  const panelRef = useRef<HTMLDivElement>(null);
+  const [failed, setFailed] = useState(false);
+  const panel = useRef<HTMLDialogElement>(null);
+  const refreshing = useRef(false);
 
   const load = useCallback(async () => {
+    if (refreshing.current) return;
+    refreshing.current = true;
     setLoading(true);
-    const data = await fetchAnnouncements();
-    setPosts(data.map((a) => ({ ...a, reactions: (a as PostState).reactions ?? {} })));
-    setLastFetched(new Date());
-    setLoading(false);
+    setFailed(false);
+    try {
+      setPosts(await fetchAnnouncements());
+    } catch {
+      setFailed(true);
+    } finally {
+      refreshing.current = false;
+      setLoading(false);
+    }
   }, []);
 
-  useEffect(() => { if (open) load(); }, [open, load]);
   useEffect(() => {
-    if (!open) return;
-    const t = setInterval(load, 30_000);
-    return () => clearInterval(t);
+    const dialog = panel.current;
+    if (!open || !dialog) return;
+    dialog.showModal();
+    void load();
+    const timer = window.setInterval(load, 30_000);
+    return () => {
+      dialog.close();
+      window.clearInterval(timer);
+    };
   }, [open, load]);
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
-    document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
-  }, [onClose]);
 
-  const handleReact = async (id: number, emoji: ReactionEmoji) => {
-    const userReactions = getUserReactions(id);
-    const action = userReactions.includes(emoji) ? "remove" : "add";
-    setPosts((prev) =>
-      prev.map((p) => {
-        if (p.id !== id) return p;
-        const current = (p.reactions ?? {})[emoji] ?? 0;
-        return { ...p, reactions: { ...(p.reactions ?? {}), [emoji]: Math.max(0, current + (action === "add" ? 1 : -1)) } };
-      })
-    );
-    const updated = await reactToAnnouncement(id, emoji, action);
-    if (updated) setPosts((prev) => prev.map((p) => (p.id === id ? { ...p, reactions: updated } : p)));
-  };
+  async function handleReact(id: number, emoji: ReactionEmoji) {
+    const action = getUserReactions(id).includes(emoji) ? "remove" : "add";
+    const reactions = await reactToAnnouncement(id, emoji, action);
+    if (!reactions) return false;
+    setPosts((current) => current.map((post) => post.id === id ? { ...post, reactions } : post));
+    return true;
+  }
+
+  function dismiss() {
+    panel.current?.close();
+    onClose();
+  }
+
+  const translate = (text: string) => t(text, { ns: "copy", defaultValue: text, keySeparator: false, nsSeparator: false });
 
   return (
-    <AnimatePresence>
-      {open && (
-        <>
-          <motion.div key="backdrop" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-[200] bg-black/50 backdrop-blur-sm" onClick={onClose} />
-
-          <motion.div key="panel" ref={panelRef}
-            initial={{ opacity: 0, x: 380 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 380 }}
-            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed right-0 top-0 bottom-0 z-[201] w-full max-w-sm flex flex-col"
-            style={{ background: "linear-gradient(180deg,rgba(9,6,20,.97) 0%,rgba(14,10,30,.99) 100%)", borderLeft: "1px solid rgba(255,255,255,.08)", boxShadow: "-24px 0 80px rgba(0,0,0,.6)" }}
-          >
-            {/* Header */}
-            <div className="flex items-center gap-3 px-4 py-4 border-b border-white/8 shrink-0"
-              style={{ background: "linear-gradient(180deg,rgba(168,85,247,.08) 0%,transparent 100%)" }}>
-              <div className="w-10 h-10 rounded-full flex items-center justify-center shrink-0 text-white font-bold"
-                style={{ background: "linear-gradient(135deg,#a855f7 0%,#ec4899 60%,#3b82f6 100%)", boxShadow: "0 0 20px rgba(168,85,247,.5)" }}>B</div>
-              <div className="flex-1 min-w-0">
-                <div className="flex items-center gap-1.5">
-                  <span className="font-bold text-white text-base"><UiCopy>{"BabiesIQ Update"}</UiCopy></span>
-                  <BlueTick className="w-4 h-4" />
-                </div>
-                <div className="flex items-center gap-1.5 text-[11px] text-white/40 mt-0.5">
-                  <Megaphone className="w-3 h-3" />
-                  <span>{t("channel.official_channel")}</span>
-                </div>
-              </div>
-              <div className="flex items-center gap-1">
-                <button type="button" onClick={load} disabled={loading}
-                  className="flex items-center justify-center w-8 h-8 rounded-lg text-white/40 hover:text-white hover:bg-white/8 transition-all duration-200 disabled:opacity-40">
-                  <RefreshCw className={`w-4 h-4 ${loading ? "animate-spin" : ""}`} />
-                </button>
-                <button type="button" onClick={onClose}
-                  className="flex items-center justify-center w-8 h-8 rounded-lg text-white/40 hover:text-white hover:bg-white/8 transition-all duration-200">
-                  <X className="w-4.5 h-4.5" />
-                </button>
-              </div>
+    <dialog
+      id="announcement-channel"
+      ref={panel}
+      className="update-channel"
+      aria-labelledby="announcement-title"
+      aria-describedby="announcement-description"
+      onCancel={(event) => { event.preventDefault(); dismiss(); }}
+      onClick={(event) => { if (event.target === event.currentTarget) dismiss(); }}
+    >
+      <div className="update-channel-panel">
+        <header className="update-channel-header">
+          <div className="update-channel-brand"><Megaphone size={22} aria-hidden="true" /></div>
+          <div className="update-channel-title">
+            <h2 id="announcement-title"><UiCopy>{"Announcements"}</UiCopy></h2>
+            <span>BabiesIQ</span>
+          </div>
+          <button type="button" className="update-channel-action" onClick={() => void load()} disabled={loading} aria-label={translate("Refresh")} title={translate("Refresh")}>
+            <RefreshCw size={17} className={loading ? "update-channel-spin" : undefined} aria-hidden="true" />
+          </button>
+          <button type="button" className="update-channel-action" onClick={dismiss} aria-label={translate("Close")} title={translate("Close")} autoFocus>
+            <X size={20} aria-hidden="true" />
+          </button>
+        </header>
+        <p id="announcement-description" className="update-channel-description">{t("channel.description")}</p>
+        <div className="update-channel-feed" aria-busy={loading}>
+          {failed && <p className="update-channel-empty" role="status"><UiCopy>{"Couldn’t load announcements. Try refreshing."}</UiCopy></p>}
+          {!failed && posts.length === 0 && (
+            <div className="update-channel-empty" role="status">
+              <Megaphone size={26} aria-hidden="true" />
+              <strong>{loading ? t("channel.loading") : t("channel.empty_title")}</strong>
+              {!loading && <span>{t("channel.empty_desc")}</span>}
             </div>
-
-            {/* Channel description */}
-            <div className="px-4 py-2.5 border-b border-white/6 shrink-0 bg-white/2">
-              <p className="text-[11px] text-white/35 leading-relaxed">
-                {t("channel.description")}
-                {lastFetched && <span className="ml-1 text-white/20"><UiCopy>{"· Updated"}</UiCopy>{" "}{formatDate(lastFetched)}</span>}
-              </p>
-            </div>
-
-            {/* Posts */}
-            <div className="flex-1 overflow-y-auto p-3 space-y-3">
-              {loading && posts.length === 0 ? (
-                <div className="flex flex-col items-center justify-center h-48 gap-3 text-white/25">
-                  <div className="w-8 h-8 rounded-full border-2 border-purple-500/40 border-t-purple-400 animate-spin" />
-                  <span className="text-sm">{t("channel.loading")}</span>
-                </div>
-              ) : posts.length === 0 ? (
-                <div className="flex flex-col items-center justify-center h-48 gap-3 text-white/30">
-                  <Megaphone className="w-10 h-10 opacity-30" />
-                  <div className="text-center">
-                    <p className="text-sm font-medium">{t("channel.empty_title")}</p>
-                    <p className="text-xs mt-1 text-white/20">{t("channel.empty_desc")}</p>
-                  </div>
-                </div>
-              ) : (
-                posts.map((ann) => <PostCard key={ann.id} ann={ann} onReact={handleReact} />)
-              )}
-            </div>
-
-            {/* Footer */}
-            <div className="px-4 py-3 border-t border-white/6 shrink-0">
-              <p className="text-[10px] text-white/20 text-center">{t("channel.footer")}</p>
-            </div>
-          </motion.div>
-        </>
-      )}
-    </AnimatePresence>
+          )}
+          {posts.map((post) => <PostCard key={post.id} post={post} onReact={handleReact} />)}
+        </div>
+      </div>
+    </dialog>
   );
 }
