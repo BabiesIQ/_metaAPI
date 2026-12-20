@@ -5,24 +5,23 @@ import { PageTransition } from "@/components/PageTransition";
 import { ProtectedRoute } from "@/components/ProtectedRoute";
 import { PaymentResultModal } from "@/components/PaymentResultModal";
 import { InvoiceExportModal } from "@/components/InvoiceExportModal";
+import { MusicCheckoutPaused, MusicProPlan } from "@/components/MusicProPlan";
+import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useAuth } from "@/hooks/useAuth";
+import { useMusicPlans } from "@/hooks/useMusicPlans";
 import { getInvoices } from "@/lib/api";
 import { createOrder, verifyPayment, getSubscriptions, type SubscriptionEntry } from "@/lib/payment-api";
 import type { Invoice } from "@/types/index";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
-  Building2, Check, Crown, Mail, Sparkles, Star, Zap, Shield, Clock,
-  ArrowRight, Loader2, FileText, Download, ChevronDown, ChevronUp
+  Crown, Clock, Loader2, FileText, Download, ChevronDown, ChevronUp
 } from "lucide-react";
-import { motion, AnimatePresence } from "motion/react";
+import { motion } from "motion/react";
 import { useState, useCallback } from "react";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { useTranslation } from "react-i18next";
-
-type Duration = 1 | 3 | 6 | 12;
-type BillingCycle = "monthly" | "yearly";
 
 declare global {
   interface Window {
@@ -37,31 +36,6 @@ interface RazorpayOptions {
   modal?: { ondismiss?: () => void };
 }
 interface RazorpayInstance { open(): void; }
-
-const PLAN_DATA = [
-  {
-    code: "pro", name: "Pro", monthlyPrice: 49, dailyLimit: "2,500",
-    highlight: false, popular: false, badge: null as string | null, icon: Zap,
-    features: ["All Free features","2,500 API calls / day","Audio & Video streaming","All 30+ equalizer presets","Priority email support"],
-  },
-  {
-    code: "pro_plus", name: "Pro Plus", monthlyPrice: 99, dailyLimit: "5,000",
-    highlight: true, popular: true, badge: "Most Popular", icon: Sparkles,
-    features: ["All Pro features","5,000 API calls / day","Download support","Maximum throughput","Advanced analytics","Dedicated support"],
-  },
-  {
-    code: "business", name: "Business", monthlyPrice: 299, dailyLimit: "Unlimited",
-    highlight: false, popular: false, badge: null, icon: Building2,
-    features: ["All Pro Plus features","Unlimited API calls","Custom rate limits","SLA guarantee","Enterprise support","Custom integration"],
-  },
-];
-
-const DURATIONS: { value: Duration; labelKey: string; best?: boolean }[] = [
-  { value: 1, labelKey: "billing.duration_1_month" },
-  { value: 3, labelKey: "billing.duration_3_months" },
-  { value: 6, labelKey: "billing.duration_6_months", best: true },
-  { value: 12, labelKey: "billing.duration_12_months" },
-];
 
 const PLAN_LABEL: Record<string, string> = {
   free: "Free", pro: "Pro", pro_plus: "Pro Plus", business: "Business",
@@ -87,13 +61,11 @@ export default function BillingPage() {
   const { t } = useTranslation();
   const { user } = useAuth();
   const qc = useQueryClient();
-  const [billing, setBillingCycle] = useState<BillingCycle>("monthly");
-  const [duration, setDuration] = useState<Duration>(1);
-  const [paying, setPaying] = useState<string | null>(null);
+  const { proPrice, checkoutEnabled } = useMusicPlans();
+  const [paying, setPaying] = useState(false);
   const [resultModal, setResultModal] = useState<{
     open: boolean; type: "success" | "failure"; plan?: string; months?: number; amount?: number;
   }>({ open: false, type: "success" });
-  const [lastPlan, setLastPlan] = useState<string | null>(null);
   const [invoiceModal, setInvoiceModal] = useState<Invoice | null>(null);
   const [showAllInvoices, setShowAllInvoices] = useState(false);
 
@@ -109,29 +81,22 @@ export default function BillingPage() {
   const invoices: Invoice[] = invoicesData?.data ?? [];
   const visibleInvoices = showAllInvoices ? invoices : invoices.slice(0, 3);
 
-  const effectiveDuration = billing === "yearly" ? 12 : duration;
-  const getDisplayPrice = (m: number) => billing === "yearly" ? Math.round(m * 0.7 * 100) / 100 : m;
-  const getTotalPrice = (m: number) => Math.round(getDisplayPrice(m) * effectiveDuration * 100) / 100;
-
-  const handleBuy = useCallback(async (planCode: string) => {
-    if (planCode === "business") {
-      window.location.href = "mailto:support@babiesiq.tech?subject=Business Plan Inquiry";
-      return;
-    }
-    setPaying(planCode);
-    setLastPlan(planCode);
+  const handleBuy = useCallback(async () => {
+    if (!checkoutEnabled || paying) return;
+    const planCode = "pro_plus";
+    setPaying(true);
 
     const loaded = await loadRazorpayScript();
-    if (!loaded) { toast.error("Could not load payment gateway."); setPaying(null); return; }
+    if (!loaded) { toast.error("Could not load payment gateway."); setPaying(false); return; }
 
-    const res = await createOrder(planCode, effectiveDuration);
-    if (!res.success || !res.data) { toast.error(res.error ?? "Could not create order"); setPaying(null); return; }
+    const res = await createOrder(planCode, 1);
+    if (!res.success || !res.data) { toast.error(res.error ?? "Could not create order"); setPaying(false); return; }
 
     const { order_id, amount, currency, key_id, plan_name, months, payment_link_url } = res.data;
 
     // Partner proxy flow — open Razorpay's hosted payment page (no domain mismatch)
     if (payment_link_url) {
-      setPaying(null);
+      setPaying(false);
       window.open(payment_link_url, "_blank", "noopener,noreferrer");
       toast.info("Payment page opened in a new tab. Come back once payment is complete.");
       return;
@@ -148,7 +113,7 @@ export default function BillingPage() {
       prefill: { email: userEmail, name: userName },
       handler: async ({ razorpay_order_id, razorpay_payment_id, razorpay_signature }) => {
         const vRes = await verifyPayment({ razorpay_order_id, razorpay_payment_id, razorpay_signature });
-        setPaying(null);
+        setPaying(false);
         if (vRes.success) {
           qc.invalidateQueries({ queryKey: ["me"] });
           qc.invalidateQueries({ queryKey: ["subscriptions"] });
@@ -158,10 +123,10 @@ export default function BillingPage() {
           setResultModal({ open: true, type: "failure" });
         }
       },
-      modal: { ondismiss: () => { setPaying(null); toast.info("Payment cancelled"); } },
+      modal: { ondismiss: () => { setPaying(false); toast.info("Payment cancelled"); } },
     });
     rzp.open();
-  }, [effectiveDuration, userEmail, userName, qc]);
+  }, [checkoutEnabled, paying, userEmail, userName, qc]);
 
   const closeResult = () => {
     setResultModal(r => ({ ...r, open: false }));
@@ -177,8 +142,7 @@ export default function BillingPage() {
             {/* Header */}
             <motion.div initial={{ opacity: 0, y: -16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }} className="text-center">
               <p className="text-xs font-mono text-primary uppercase tracking-widest mb-2">{t("billing.subscription")}</p>
-              <h1 className="text-3xl font-semibold text-foreground font-display mb-2 flex flex-wrap items-center gap-3 tracking-tight justify-center"><MetaIcon name="billing" size={44} />{t("billing.upgrade_title")}</h1>
-              <p className="text-sm text-muted-foreground max-w-md mx-auto"><UiCopy>{"Scale your audio & video streaming API. Instant activation, cancel anytime."}</UiCopy></p>
+              <h1 className="text-3xl font-semibold text-foreground font-display mb-2 flex flex-wrap items-center gap-3 tracking-tight justify-center"><MetaIcon name="billing" size={44} />{t("billing.subscription")}</h1>
             </motion.div>
 
             {/* Current plan banner */}
@@ -208,7 +172,6 @@ export default function BillingPage() {
                   <Clock className="w-4 h-4 text-amber-400 mt-0.5 shrink-0" />
                   <div>
                     <p className="text-sm font-medium text-amber-400">{t("billing.queue_title")}</p>
-                    <p className="text-xs text-muted-foreground mt-0.5"><UiCopy>{"New purchases will extend your access beyond your current expiry."}</UiCopy></p>
                     <div className="mt-2 space-y-1">
                       {futureSubs.map((s, i) => (
                         <div key={i} className="flex items-center gap-2 text-xs">
@@ -224,119 +187,18 @@ export default function BillingPage() {
               </motion.div>
             )}
 
-            {/* Billing cycle toggle */}
-            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.15 }}
-              className="flex items-center justify-center gap-1 p-1 bg-muted/40 border border-border rounded-xl w-fit mx-auto">
-              {(["monthly", "yearly"] as BillingCycle[]).map((c) => (
-                <button key={c} onClick={() => setBillingCycle(c)}
-                  className={cn("px-5 py-2 rounded-lg text-sm font-medium transition-all capitalize",
-                    billing === c ? "bg-card text-foreground shadow-sm border border-border" : "text-muted-foreground hover:text-foreground")}>
-                  {c}
-                  {c === "yearly" && <span className="ml-1.5 text-[10px] font-bold text-emerald-400 bg-emerald-400/10 px-1.5 py-0.5 rounded-full"><UiCopy>{"SAVE 30%"}</UiCopy></span>}
-                </button>
-              ))}
-            </motion.div>
-
-            {/* Duration picker */}
-            <AnimatePresence>
-              {billing === "monthly" && (
-                <motion.div key="duration" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }}
-                  className="flex items-center justify-center gap-2 flex-wrap">
-                  {DURATIONS.map(d => (
-                    <button key={d.value} onClick={() => setDuration(d.value)}
-                      className={cn("relative px-4 py-2 rounded-xl text-sm font-medium transition-all border",
-                        duration === d.value ? "bg-primary text-primary-foreground border-primary shadow-sm" : "bg-muted/30 text-muted-foreground border-border hover:border-primary/40")}>
-                      {t(d.labelKey)}
-                      {d.best && <span className="absolute -top-2 -right-2 text-[9px] bg-amber-400 text-black px-1.5 rounded-full font-bold leading-5"><UiCopy>{"BEST"}</UiCopy></span>}
-                    </button>
-                  ))}
-                </motion.div>
-              )}
-            </AnimatePresence>
-
-            {/* Plan cards */}
-            <div className="grid sm:grid-cols-3 gap-5">
-              {PLAN_DATA.map((plan, i) => {
-                const displayPrice = getDisplayPrice(plan.monthlyPrice);
-                const totalPrice = getTotalPrice(plan.monthlyPrice);
-                const isCurrentPlan = currentPlan === plan.code;
-                const isPayingThis = paying === plan.code;
-                const PlanIcon = plan.icon;
-                return (
-                  <motion.div key={plan.code} initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.4, delay: 0.1 + i * 0.08 }} whileHover={{ y: -4 }} className="relative flex flex-col">
-                    {plan.badge && (
-                      <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 z-10">
-                        <span className="inline-flex items-center gap-1 px-3 py-0.5 rounded-full text-[10px] font-bold text-white bg-gradient-to-r from-violet-500 to-purple-600 shadow-lg shadow-purple-500/30">
-                          <Star className="w-2.5 h-2.5 fill-current" />{plan.badge}
-                        </span>
-                      </div>
-                    )}
-                    <div className={cn("relative flex flex-col flex-1 rounded-3xl border p-6 transition-colors duration-200",
-                      plan.highlight ? "border-primary/50 bg-card shadow-[0_0_32px_-4px_oklch(0.72_0.24_254_/_0.25)] ring-1 ring-primary/20" : "border-border bg-card hover:border-primary/30 hover:shadow-md")}>
-                      <div className="mb-4">
-                        <div className="flex items-center gap-2.5 mb-3">
-                          <div className={cn("w-9 h-9 rounded-xl flex items-center justify-center", plan.highlight ? "bg-gradient-to-br from-violet-500 to-purple-700" : "bg-muted")}>
-                            <PlanIcon className={cn("w-4 h-4", plan.highlight ? "text-white" : "text-muted-foreground")} />
-                          </div>
-                          <h3 className={cn("font-bold text-base font-display", plan.highlight ? "text-primary" : "text-foreground")}>{plan.name}</h3>
-                          {isCurrentPlan && <Badge variant="outline" className="ml-auto text-[10px] text-muted-foreground"><UiCopy>{"Current"}</UiCopy></Badge>}
-                        </div>
-                        <AnimatePresence mode="wait">
-                          <motion.div key={`${billing}-${effectiveDuration}`} initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 4 }} transition={{ duration: 0.15 }}>
-                            <div className="flex items-baseline gap-1.5 mb-1">
-                              <span className="text-4xl font-extrabold text-foreground font-display">₹{displayPrice}</span>
-                              <span className="text-xs text-muted-foreground"><UiCopy>{"/mo"}</UiCopy></span>
-                              {billing === "yearly" && <span className="text-sm text-muted-foreground/60 line-through ml-1">₹{plan.monthlyPrice}</span>}
-                            </div>
-                            <p className="text-xs text-muted-foreground">
-                              {billing === "yearly" ? `₹${(displayPrice * 12).toFixed(0)} billed annually` : effectiveDuration > 1 ? `₹${totalPrice} total for ${effectiveDuration} months` : ""}
-                            </p>
-                          </motion.div>
-                        </AnimatePresence>
-                        <p className="text-xs text-muted-foreground mt-1.5">{plan.dailyLimit}{" "}<UiCopy>{"API calls/day"}</UiCopy></p>
-                      </div>
-                      <div className="border-t border-border mb-4" />
-                      <ul className="space-y-2.5 flex-1 mb-5">
-                        {plan.features.map(f => (
-                          <li key={f} className="flex items-start gap-2 text-xs text-foreground">
-                            <div className={cn("w-4 h-4 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5", plan.highlight ? "bg-primary/20" : "bg-emerald-500/15")}>
-                              <Check className={cn("w-2.5 h-2.5", plan.highlight ? "text-primary" : "text-emerald-500")} />
-                            </div>
-                            {f}
-                          </li>
-                        ))}
-                      </ul>
-                      {isCurrentPlan ? (
-                        <div className="w-full py-2.5 rounded-xl border border-border text-center text-sm text-muted-foreground">{t("billing.current_plan")}</div>
-                      ) : plan.code === "business" ? (
-                        <button onClick={() => handleBuy(plan.code)}
-                          className="w-full py-2.5 rounded-xl border border-border text-sm font-medium hover:border-primary/40 hover:text-primary transition-all flex items-center justify-center gap-2">
-                          <Mail className="w-3.5 h-3.5" /> {t("billing.contact_us")}
-                        </button>
-                      ) : (
-                        <button onClick={() => handleBuy(plan.code)} disabled={isPayingThis || !!paying}
-                          className={cn("w-full py-2.5 rounded-xl text-sm font-semibold transition-all flex items-center justify-center gap-2",
-                            plan.highlight ? "bg-gradient-to-r from-violet-500 to-purple-600 text-white hover:opacity-90 shadow-lg shadow-purple-500/25 disabled:opacity-60"
-                            : "bg-primary text-primary-foreground hover:bg-primary/90 disabled:opacity-60")}>
-                          {isPayingThis
-                            ? <><Loader2 className="w-3.5 h-3.5 animate-spin" /> Processing...</>
-                            : <><Zap className="w-3.5 h-3.5" /> {t("billing.upgrade_to")} {plan.name} <ArrowRight className="w-3.5 h-3.5" /></>}
-                        </button>
-                      )}
-                    </div>
-                  </motion.div>
-                );
-              })}
+            <div className="mx-auto max-w-md">
+              <MusicProPlan price={proPrice}>
+                {!checkoutEnabled ? <MusicCheckoutPaused /> : currentPlan === "pro_plus" ? (
+                  <Button variant="outline" className="w-full" disabled>{t("billing.current_plan")}</Button>
+                ) : (
+                  <Button type="button" onClick={handleBuy} disabled={paying} className="w-full">
+                    {paying && <Loader2 className="mr-2 h-4 w-4 animate-spin" aria-hidden="true" />}
+                    {t("pricing.upgrade")}
+                  </Button>
+                )}
+              </MusicProPlan>
             </div>
-
-            {/* Trust badges */}
-            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.4 }}
-              className="flex items-center justify-center gap-6 text-xs text-muted-foreground flex-wrap">
-              {[{ icon: Shield, textKey: "billing.trust_secure" }, { icon: Check, textKey: "billing.trust_refund" }, { icon: Clock, textKey: "billing.trust_instant" }].map(({ icon: Icon, textKey }) => (
-                <span key={textKey} className="flex items-center gap-1.5"><Icon className="w-3.5 h-3.5 text-muted-foreground/60" />{t(textKey)}</span>
-              ))}
-            </motion.div>
 
             {/* ── Payment History ─────────────────────────────────────────── */}
             <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="space-y-4">
@@ -426,9 +288,9 @@ export default function BillingPage() {
         open={resultModal.open} type={resultModal.type}
         plan={resultModal.plan} months={resultModal.months} amount={resultModal.amount}
         onClose={closeResult}
-        onRetry={resultModal.type === "failure" && lastPlan ? () => {
+        onRetry={resultModal.type === "failure" && checkoutEnabled ? () => {
           setResultModal(r => ({ ...r, open: false }));
-          setTimeout(() => handleBuy(lastPlan!), 300);
+          void handleBuy();
         } : undefined}
       />
 
