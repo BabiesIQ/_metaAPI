@@ -7,6 +7,7 @@ import { PaymentResultModal } from "@/components/PaymentResultModal";
 import { InvoiceExportModal } from "@/components/InvoiceExportModal";
 import { Badge } from "@/components/ui/badge";
 import { useAuth } from "@/hooks/useAuth";
+import { useMusicOffer } from "@/hooks/useMusicOffer";
 import { getInvoices } from "@/lib/api";
 import { createOrder, verifyPayment, getSubscriptions, type SubscriptionEntry } from "@/lib/payment-api";
 import type { Invoice } from "@/types/index";
@@ -97,6 +98,15 @@ export default function BillingPage() {
   const [invoiceModal, setInvoiceModal] = useState<Invoice | null>(null);
   const [showAllInvoices, setShowAllInvoices] = useState(false);
 
+  const { data: offer } = useMusicOffer();
+  const simple = offer?.simple === true;
+  const visiblePlans = simple ? PLAN_DATA.filter(plan => plan.code === "pro_plus").map(plan => ({
+    ...plan,
+    name: "Music Pro",
+    monthlyPrice: offer.proPrice,
+    dailyLimit: "Unlimited",
+    features: ["60 requests per minute", "Unlimited monthly requests", "Priority HLS on supported tracks", "Monthly renewal"],
+  })) : PLAN_DATA;
   const currentPlan = user?.plan?.code ?? "free";
   const userEmail = user?.user?.email ?? "";
   const userName = [user?.user?.first_name, user?.user?.last_name].filter(Boolean).join(" ");
@@ -109,8 +119,8 @@ export default function BillingPage() {
   const invoices: Invoice[] = invoicesData?.data ?? [];
   const visibleInvoices = showAllInvoices ? invoices : invoices.slice(0, 3);
 
-  const effectiveDuration = billing === "yearly" ? 12 : duration;
-  const getDisplayPrice = (m: number) => billing === "yearly" ? Math.round(m * 0.7 * 100) / 100 : m;
+  const effectiveDuration = simple ? 1 : billing === "yearly" ? 12 : duration;
+  const getDisplayPrice = (m: number) => !simple && billing === "yearly" ? Math.round(m * 0.7 * 100) / 100 : m;
   const getTotalPrice = (m: number) => Math.round(getDisplayPrice(m) * effectiveDuration * 100) / 100;
 
   const handleBuy = useCallback(async (planCode: string) => {
@@ -225,6 +235,7 @@ export default function BillingPage() {
             )}
 
             {/* Billing cycle toggle */}
+            {!simple && <>
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.15 }}
               className="flex items-center justify-center gap-1 p-1 bg-muted/40 border border-border rounded-xl w-fit mx-auto">
               {(["monthly", "yearly"] as BillingCycle[]).map((c) => (
@@ -254,12 +265,13 @@ export default function BillingPage() {
               )}
             </AnimatePresence>
 
+            </>}
             {/* Plan cards */}
             <div className="grid sm:grid-cols-3 gap-5">
-              {PLAN_DATA.map((plan, i) => {
+              {visiblePlans.map((plan, i) => {
                 const displayPrice = getDisplayPrice(plan.monthlyPrice);
                 const totalPrice = getTotalPrice(plan.monthlyPrice);
-                const isCurrentPlan = currentPlan === plan.code;
+                const isCurrentPlan = currentPlan === plan.code && !simple;
                 const isPayingThis = paying === plan.code;
                 const PlanIcon = plan.icon;
                 return (

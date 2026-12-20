@@ -1,6 +1,8 @@
 import { UiCopy } from "@/components/UiCopy";
 import { MetaIcon } from "@/components/MetaIcon";
 import { Layout } from "@/components/Layout";
+import { MusicOffer } from "@/components/MusicOffer";
+import { useMusicOffer } from "@/hooks/useMusicOffer";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Link } from "@tanstack/react-router";
@@ -307,6 +309,11 @@ export function PricingPage() {
     return `/panel/billing?plan=${planCode}&months=${months}`;
   }
 
+  const { data: offer } = useMusicOffer();
+
+  if (offer?.simple) {
+    return <Layout><MusicOffer freeLimit={offer.freeLimit} proPrice={offer.proPrice} /></Layout>;
+  }
   return (
     <Layout>
       {/* Hero */}

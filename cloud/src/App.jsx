@@ -18,6 +18,7 @@ import CookieConsent from '@/components/CookieConsent';
 import {openCookiePreferences} from '@/services/cookieConsent';
 import CloudPreferences from '@/components/CloudPreferences';
 import PasswordSettings from '@/components/PasswordSettings';
+import CloudTelegramSettings from '@/components/CloudTelegramSettings';
 import PasswordField from '@/components/PasswordField';
 import Home from '@/pages/Home';
 import RewardsGiftLauncher from '@/components/RewardsGiftLauncher';
@@ -322,7 +323,7 @@ function Shell() {
     <Route path="/verify-email" element={<StatusPage title="Verify email"/>}/>
     <Route path="/security" element={<SecurityCenter/>}/>
     <Route path="/notifications" element={<Notifications/>}/>
-    <Route path="/settings" element={<main className="mx-auto max-w-xl space-y-5 px-5 py-12"><div><p className="text-xs font-semibold uppercase tracking-widest text-emerald-500">Account settings</p><h1 className="mt-2 text-3xl font-semibold">Preferences</h1><p className="mt-2 text-sm text-muted-foreground">Customize your experience and manage account security.</p></div><CloudPreferences/><PasswordSettings/></main>}/>
+    <Route path="/settings" element={<main className="mx-auto max-w-xl space-y-5 px-5 py-12"><div><p className="text-xs font-semibold uppercase tracking-widest text-emerald-500">Account settings</p><h1 className="mt-2 text-3xl font-semibold">Preferences</h1><p className="mt-2 text-sm text-muted-foreground">Customize your experience and manage account security.</p></div><CloudPreferences/><PasswordSettings/><CloudTelegramSettings/></main>}/>
     <Route path="/pricing" element={<Pricing/>}/>
     <Route path="/hosting/:slug" element={<HostingGuide/>}/>
     <Route path="/currency" element={<CurrencyPage/>}/>
