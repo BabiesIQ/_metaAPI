@@ -419,7 +419,7 @@ export function deleteNotifications(ids: string[]) {
 // ── Telegram — PUBLIC + PROTECTED ─────────────────────────────────────────────
 
 export function checkTelegramToken(token: string) {
-  return publicApiClient<{ status: string; telegram_id?: number }>(
+  return publicApiClient<{ status: string; telegram_id?: number; tg_name?: string; tg_username?: string }>(
     `/api/telegram/check?token=${encodeURIComponent(token)}`,
   );
 }

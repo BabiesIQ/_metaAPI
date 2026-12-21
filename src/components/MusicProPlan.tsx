@@ -42,7 +42,10 @@ export function MusicProPlan({ price, dailyLimit, children }: { price: number; d
         </li>
         <li className="flex items-start gap-2.5">
           <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
-          <UiCopy>{"Priority HLS playback on supported tracks"}</UiCopy>
+          <div>
+            <span className="font-medium text-foreground"><UiCopy>{"Under 1 second API response target"}</UiCopy></span>
+            <span className="mt-0.5 block text-xs"><UiCopy>{"Coming with HLS on supported tracks"}</UiCopy></span>
+          </div>
         </li>
       </ul>
       {children}

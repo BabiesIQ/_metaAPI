@@ -609,7 +609,36 @@ html:has(.platform-auth-stage) :is(.iq-cookie-consent, [data-ocid="cookie_consen
 .hub .waveform span:nth-child(3n) { animation-duration: 1.1s; animation-delay: -.85s; }
 .hub .waveform span:nth-child(3n + 1) { animation-duration: 1.6s; animation-delay: -.95s; }
 .hub .waveform span:nth-child(5n) { animation-duration: .9s; animation-delay: -.6s; }
-.hub .streaming-copy { margin-top: 10px; color: #b5d6c8; font-size: .77rem; }
+.music-quota-highlight { position: relative; isolation: isolate; overflow: hidden; }
+.music-quota-highlight::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  content: '';
+  pointer-events: none;
+  background: linear-gradient(110deg, transparent 30%, #b5f8d326 50%, transparent 70%);
+  animation: music-quota-highlight 5s ease-in-out infinite;
+}
+.hub .music-quota {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 9px;
+  padding: 7px 10px;
+  border: 1px solid #70e1b451;
+  border-radius: 9px;
+  background: #132c24;
+  color: #d4f7e8;
+  font-size: .73rem;
+  line-height: 1.25;
+}
+.hub .music-quota strong { color: #a3ffd3; font-size: 1.14rem; font-variant-numeric: tabular-nums; }
+.hub .music-quota small { display: block; color: #b5d6c8; font-size: .62rem; }
+@keyframes music-quota-highlight {
+  0%, 52% { translate: -100% 0; }
+  87%, 100% { translate: 100% 0; }
+}
 
 @keyframes preview-float {
   0%, 100% { translate: 0 0; }
@@ -639,6 +668,7 @@ html:has(.platform-auth-stage) :is(.iq-cookie-consent, [data-ocid="cookie_consen
 }
 @media (prefers-reduced-motion: reduce) {
   .hub :is(.cloud-preview, .music-preview, .instance-row i, .meter div, .waveform span) { animation: none; }
+  .music-quota-highlight::after { display: none; }
 }
 
 @media (max-width: 767px) {

@@ -5,63 +5,70 @@ import { motion, AnimatePresence } from "motion/react";
 import { useAuth } from "@/hooks/useAuth";
 import { checkTelegramToken, linkTelegramAuth } from "@/lib/api";
 import { useTranslation } from "react-i18next";
+import { Button } from "@/components/ui/button";
+import { UiCopy } from "@/components/UiCopy";
+import { clearPendingTelegramConnect, isTelegramConnectToken, savePendingTelegramConnect } from "@/lib/telegramConnect";
 
-type Stage = "loading" | "success" | "error" | "expired";
+type Stage = "loading" | "confirm" | "success" | "error" | "expired";
 
 export function TelegramConnectPage() {
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const { user, isLoading: authLoading, initialize } = useAuth();
+  const { user, isLoading: authLoading } = useAuth();
+  const token = new URLSearchParams(window.location.search).get("token");
+  const [account, setAccount] = useState<{ id: number; name?: string; username?: string } | null>(null);
+  const [connecting, setConnecting] = useState(false);
   const [stage, setStage] = useState<Stage>("loading");
   const [errorMsg, setErrorMsg] = useState("");
   const [botUrl, setBotUrl] = useState("https://t.me/BabiesIQBot");
   const [countdown, setCountdown] = useState(4);
 
   useEffect(() => {
-    initialize();
-  }, [initialize]);
-
-  useEffect(() => {
     if (authLoading) return;
-
-    const params = new URLSearchParams(window.location.search);
-    const token = params.get("token");
-
-    if (!token) {
-      setErrorMsg("No authentication token found in the URL.");
-      setStage("error");
+    if (!isTelegramConnectToken(token)) {
+      setStage("expired");
       return;
     }
-
     if (!user) {
-      const returnUrl = encodeURIComponent(window.location.pathname + window.location.search);
-      navigate({ to: `/signin?redirect=${returnUrl}` });
+      savePendingTelegramConnect(token);
+      void navigate({ to: "/signin", replace: true });
       return;
     }
-
-    const doConnect = async () => {
-      const check = await checkTelegramToken(token);
-      if (check.data?.status !== "ok") {
-        setErrorMsg("This link has expired or is invalid. Please generate a new one from the bot.");
+    clearPendingTelegramConnect();
+    let cancelled = false;
+    setStage("loading");
+    checkTelegramToken(token).then(({ data }) => {
+      if (cancelled) return;
+      if (data?.status !== "ok" || !data.telegram_id) {
         setStage("expired");
         return;
       }
-
-      const link = await linkTelegramAuth(token);
-      if (link.data?.status === "connected") {
-        if (link.data.bot_url) setBotUrl(link.data.bot_url);
-        setStage("success");
-      } else {
-        setErrorMsg("Failed to connect your account. Please try again.");
-        setStage("error");
-      }
-    };
-
-    doConnect().catch(() => {
-      setErrorMsg("Something went wrong. Please try again.");
-      setStage("error");
+      setAccount({ id: data.telegram_id, name: data.tg_name, username: data.tg_username });
+      setStage("confirm");
+    }).catch(() => {
+      if (!cancelled) setStage("error");
     });
-  }, [authLoading, user, navigate, initialize]);
+    return () => { cancelled = true; };
+  }, [authLoading, navigate, token, user]);
+
+  async function confirmConnection() {
+    if (!isTelegramConnectToken(token) || stage !== "confirm" || connecting) return;
+    setConnecting(true);
+    try {
+      const result = await linkTelegramAuth(token);
+      if (result.data?.status !== "connected") {
+        setErrorMsg(result.error ?? "");
+        setStage("error");
+        return;
+      }
+      if (result.data.bot_url) setBotUrl(result.data.bot_url);
+      setStage("success");
+    } catch {
+      setStage("error");
+    } finally {
+      setConnecting(false);
+    }
+  }
 
   useEffect(() => {
     if (stage !== "success") return;
@@ -69,7 +76,7 @@ export function TelegramConnectPage() {
       setCountdown((c) => {
         if (c <= 1) {
           clearInterval(interval);
-          window.location.href = botUrl;
+          (window.top || window).location.href = botUrl;
           return 0;
         }
         return c - 1;
@@ -79,7 +86,7 @@ export function TelegramConnectPage() {
   }, [stage, botUrl]);
 
   return (
-    <div className="min-h-screen bg-background flex items-center justify-center p-4">
+    <div className="flex min-h-svh items-start justify-center bg-background px-4 pb-40 pt-8 sm:items-center sm:py-16">
       <AnimatePresence mode="wait">
         {stage === "loading" && (
           <motion.div
@@ -101,6 +108,31 @@ export function TelegramConnectPage() {
                 {t("telegram.verifying")}
               </p>
             </div>
+          </motion.div>
+        )}
+
+        {stage === "confirm" && account && (
+          <motion.div
+            key="confirm"
+            initial={{ opacity: 0, scale: 0.97 }}
+            animate={{ opacity: 1, scale: 1 }}
+            className="w-full max-w-sm space-y-5 rounded-3xl border border-border bg-card p-6 shadow-lg sm:p-8"
+          >
+            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/10 text-primary">
+              <Send className="size-6" aria-hidden="true" />
+            </div>
+            <div className="space-y-2">
+              <h1 className="font-display text-2xl font-semibold"><UiCopy>Connect Music API to Telegram</UiCopy></h1>
+              <p className="text-sm text-muted-foreground"><UiCopy>Confirm that this Telegram account belongs to you. It will be able to manage your Music API keys and account.</UiCopy></p>
+            </div>
+            <div className="rounded-xl border border-border bg-muted/40 p-3 text-sm">
+              {account.name && <p className="font-medium">{account.name}</p>}
+              {account.username && <p>@{account.username}</p>}
+              <p className="text-muted-foreground"><UiCopy>Telegram ID</UiCopy> <span className="font-medium text-foreground">{account.id}</span></p>
+            </div>
+            <Button type="button" className="w-full" disabled={connecting} onClick={confirmConnection}>
+              {connecting ? t("telegram.verifying") : <UiCopy>Confirm Telegram account</UiCopy>}
+            </Button>
           </motion.div>
         )}
 
@@ -142,6 +174,7 @@ export function TelegramConnectPage() {
 
             <a
               href={botUrl}
+              target="_top"
               className="w-full flex items-center justify-center gap-2 px-6 py-3 rounded-xl gradient-primary text-white font-semibold text-sm shadow-elevated hover:opacity-90 transition-opacity"
             >
               <Send className="w-4 h-4" />
@@ -176,15 +209,13 @@ export function TelegramConnectPage() {
 
             <div className="w-full rounded-xl border border-border bg-card p-4">
               <p className="text-sm text-muted-foreground">
-                {t("telegram.get_new_link")}{" "}
-                <span className="font-medium text-foreground">◈ {t("telegram.automated_login")}</span>{" "}
-                {t("telegram.after_login_cmd")}{" "}
-                <code className="text-xs bg-muted px-1 py-0.5 rounded">/login</code>.
+                <UiCopy>For a fresh sign-in link, open the BabiesIQ bot and choose Music API.</UiCopy>
               </p>
             </div>
 
             <a
               href={botUrl}
+              target="_top"
               className="w-full flex items-center justify-center gap-2 px-6 py-3 rounded-xl border border-border bg-card text-foreground font-medium text-sm hover:border-primary/40 transition-colors"
             >
               <Send className="w-4 h-4" />

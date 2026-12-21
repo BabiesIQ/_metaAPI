@@ -92,6 +92,7 @@
 
   function runShell() {
     const home = document.getElementById('platform-home');
+    const freeQuota = home.querySelector('[data-music-free-quota]');
     const container = document.getElementById('platform-services');
     const loading = container.querySelector('.platform-loading');
     const error = container.querySelector('.platform-service-error');
@@ -103,6 +104,23 @@
     const frames = new Map();
     let active = '';
     let lastPath = '';
+    let quotaRequested = false;
+
+    async function loadFreeQuota() {
+      if (!freeQuota || quotaRequested) return;
+      quotaRequested = true;
+      try {
+        const response = await fetch('https://api.babiesiq.tech/api/v1/plans');
+        if (!response.ok) return;
+        const { data } = await response.json();
+        const limit = Array.isArray(data) ? data.find(plan => plan.name === 'free')?.limit : null;
+        if (Number.isInteger(limit) && limit > 0) {
+          freeQuota.textContent = new Intl.NumberFormat(document.documentElement.lang).format(limit);
+        }
+      } catch {
+        // The displayed default remains available if plan data cannot be loaded.
+      }
+    }
 
     function notifyRoute() {
       if (lastPath === window.location.pathname) return;
@@ -129,6 +147,7 @@
     function paint() {
       notifyRoute();
       home.hidden = Boolean(active);
+      if (!active) void loadFreeQuota();
       container.hidden = !active;
       const status = frames.get(active)?.status;
       loading.hidden = status !== 'loading';

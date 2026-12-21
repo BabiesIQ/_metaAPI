@@ -16,6 +16,7 @@ import { Label } from "@/components/ui/label";
 import { useAuth } from "@/hooks/useAuth";
 import { googleOAuth, login } from "@/lib/api";
 import { getBackendUrl } from "@/lib/config";
+import { getPendingTelegramConnect } from "@/lib/telegramConnect";
 import type { MeResponse } from "@/types/index";
 
 const schema = z.object({
@@ -76,10 +77,17 @@ export function LoginPage() {
     formState: { errors, isSubmitting },
   } = useForm<FormValues>({ resolver: zodResolver(schema) });
 
-  if (isAuthenticated) {
-    router.navigate({ to: "/panel/dashboard" });
-    return null;
-  }
+  useEffect(() => {
+    if (!isAuthenticated) return;
+    const token = getPendingTelegramConnect();
+    if (token) {
+      void router.navigate({ to: "/connect/telegram", search: { token }, replace: true });
+    } else {
+      void router.navigate({ to: "/panel/dashboard", replace: true });
+    }
+  }, [isAuthenticated, router]);
+
+  if (isAuthenticated) return null;
 
   const onSubmit = async (values: FormValues) => {
     try {
@@ -104,7 +112,6 @@ export function LoginPage() {
         return;
       }
       setUser(res.data as MeResponse);
-      router.navigate({ to: "/panel/dashboard" });
     } catch (err: unknown) {
       const raw = err instanceof Error ? err.message : String(err);
       const msg = raw.toLowerCase();

@@ -8,12 +8,14 @@ import {
   createRoute,
   createRouter,
   useLocation,
+  useNavigate,
 } from "@tanstack/react-router";
 import { lazy, Suspense, useEffect } from "react";
 import { isChunkLoadError, recoverChunk } from "@/lib/chunk-recovery";
 import { useTranslation } from "react-i18next";
 
 import { useAuth } from "@/hooks/useAuth";
+import { getPendingTelegramConnect } from "@/lib/telegramConnect";
 import { AnnouncementBar } from "@/components/AnnouncementBar";
 
 import { CookieConsent } from "@/components/CookieConsent";
@@ -371,7 +373,8 @@ function NotFoundPage() {
 // ── Root ──────────────────────────────────────────────────────────────────────
 
 function RootComponent() {
-  const { initialize } = useAuth();
+  const { initialize, isAuthenticated } = useAuth();
+  const navigate = useNavigate();
   const pathname = useLocation({ select: location => location.pathname });
   const combined = document.documentElement.dataset.platformService === "music";
   const path = pathname.replace(/^\/music(?=\/)/, "");
@@ -386,8 +389,13 @@ function RootComponent() {
 
   useEffect(() => {
     initialize();
-
   }, [initialize]);
+
+  useEffect(() => {
+    if (path !== "/panel/dashboard" || !isAuthenticated) return;
+    const token = getPendingTelegramConnect();
+    if (token) void navigate({ to: "/connect/telegram", search: { token }, replace: true });
+  }, [isAuthenticated, navigate, path]);
 
   return (
     <>

@@ -3,6 +3,7 @@ import { MetaIcon } from "@/components/MetaIcon";
 import { DashboardLayout } from "@/components/DashboardLayout";
 import { PageTransition } from "@/components/PageTransition";
 import { ProtectedRoute } from "@/components/ProtectedRoute";
+import { maskApiKey, TimedApiKey } from "@/components/TimedApiKey";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -34,8 +35,6 @@ import {
   Check,
   Clock,
   Copy,
-  Eye,
-  EyeOff,
   Gauge,
   History,
   Key,
@@ -51,11 +50,6 @@ import { motion } from "motion/react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
-
-function maskKey(key: string): string {
-  if (key.length <= 12) return key;
-  return `${key.slice(0, 8)}••••••••••••${key.slice(-4)}`;
-}
 
 function formatDate(dateStr: string, locale: string) {
   return new Date(dateStr).toLocaleDateString(locale, {
@@ -78,22 +72,8 @@ function SingleKeyCard({
 }) {
   const { t, i18n } = useTranslation();
   const locale = i18n.resolvedLanguage ?? i18n.language ?? "en";
-  const [showKey, setShowKey] = useState(false);
   const [copied, setCopied] = useState(false);
-  const [revealTimer, setRevealTimer] = useState<ReturnType<typeof setTimeout> | null>(null);
 
-  const handleReveal = () => {
-    if (revealTimer) clearTimeout(revealTimer);
-    setShowKey(true);
-    const timer = setTimeout(() => setShowKey(false), 10000);
-    setRevealTimer(timer);
-  };
-  const handleHide = () => {
-    if (revealTimer) clearTimeout(revealTimer);
-    setRevealTimer(null);
-    setShowKey(false);
-  };
-  useEffect(() => () => { if (revealTimer) clearTimeout(revealTimer); }, [revealTimer]);
 
   const copyToClipboard = (text: string) => {
     navigator.clipboard.writeText(text).then(() => {
@@ -137,18 +117,12 @@ function SingleKeyCard({
           <>
             <div className="flex items-center gap-2 p-3.5 rounded-xl bg-background border border-border font-mono text-sm group hover:border-primary/30 transition-smooth">
               <ShieldCheck className="w-4 h-4 text-muted-foreground/50 flex-shrink-0" />
-              <span className="flex-1 truncate text-foreground" data-ocid="api_keys.active_key.display">
-                {showKey ? activeKey.api_key : maskKey(activeKey.api_key)}
-              </span>
-              <button
-                type="button"
-                onClick={showKey ? handleHide : handleReveal}
-                className="text-muted-foreground hover:text-foreground transition-colors p-1.5 rounded-lg hover:bg-muted min-w-[32px] min-h-[32px] flex items-center justify-center"
-                aria-label={showKey ? t("api_keys.hide_key") : t("api_keys.reveal_key")}
-                data-ocid="api_keys.reveal.toggle"
-              >
-                {showKey ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-              </button>
+              <TimedApiKey
+                key={activeKey.id}
+                value={activeKey.api_key}
+                textClassName="text-foreground"
+                displayId="api_keys.active_key.display"
+              />
               <button
                 type="button"
                 onClick={() => copyToClipboard(activeKey.api_key)}
@@ -226,26 +200,12 @@ function MultiKeyRow({
 }) {
   const { t, i18n } = useTranslation();
   const locale = i18n.resolvedLanguage ?? i18n.language ?? "en";
-  const [showKey, setShowKey] = useState(false);
   const [copied, setCopied] = useState(false);
-  const [revealTimer, setRevealTimer] = useState<ReturnType<typeof setTimeout> | null>(null);
 
   const isLoading = actionLoading === apiKey.id;
   const isPaused = apiKey.status === "paused";
   const isActive = apiKey.status === "active";
 
-  const handleReveal = () => {
-    if (revealTimer) clearTimeout(revealTimer);
-    setShowKey(true);
-    const timer = setTimeout(() => setShowKey(false), 10000);
-    setRevealTimer(timer);
-  };
-  const handleHide = () => {
-    if (revealTimer) clearTimeout(revealTimer);
-    setRevealTimer(null);
-    setShowKey(false);
-  };
-  useEffect(() => () => { if (revealTimer) clearTimeout(revealTimer); }, [revealTimer]);
 
   const copy = () => {
     navigator.clipboard.writeText(apiKey.api_key).then(() => {
@@ -334,19 +294,16 @@ function MultiKeyRow({
       {/* Key display row */}
       <div className="flex items-center gap-2 p-2.5 rounded-lg bg-muted/30 border border-border/50 font-mono text-xs">
         <ShieldCheck className="w-3.5 h-3.5 text-muted-foreground/50 flex-shrink-0" />
-        <span className="flex-1 truncate text-foreground/70">
-          {showKey ? apiKey.api_key : maskKey(apiKey.api_key)}
-        </span>
-        <button
-          type="button"
-          onClick={showKey ? handleHide : handleReveal}
-          className="text-muted-foreground hover:text-foreground transition-colors p-1 rounded flex-shrink-0"
-        >
-          {showKey ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
-        </button>
+        <TimedApiKey
+          key={apiKey.id}
+          value={apiKey.api_key}
+          textClassName="text-foreground/70"
+          displayId="api_keys.managed_key.display"
+        />
         <button
           type="button"
           onClick={copy}
+          aria-label={t("api_keys.copy_key")}
           className="text-muted-foreground hover:text-foreground transition-colors p-1 rounded flex-shrink-0"
         >
           {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
@@ -664,7 +621,7 @@ export function ApiKeysPage() {
                             {k.prefix}
                           </Badge>
                           <span className="font-mono text-xs text-muted-foreground flex-1 truncate">
-                            {maskKey(k.api_key)}
+                            {maskApiKey(k.api_key)}
                           </span>
                           {k.application_name && (
                             <span className="text-xs text-muted-foreground truncate max-w-[120px] flex-shrink-0 bg-muted/40 px-2 py-0.5 rounded-full">

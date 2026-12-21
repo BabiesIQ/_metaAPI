@@ -5,6 +5,7 @@ import { Layout } from "@/components/Layout";
 import { TryItWidget } from "@/components/TryItWidget";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { useMusicPlans } from "@/hooks/useMusicPlans";
 import { Link } from "@tanstack/react-router";
 import {
   ArrowRight,
@@ -25,7 +26,7 @@ import {
   Video,
   Zap,
 } from "lucide-react";
-import { motion, useScroll, useSpring } from "motion/react";
+import { motion, useReducedMotion, useScroll, useSpring } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { usePageSeo } from "@/lib/seo";
@@ -633,7 +634,9 @@ export function HomePage() {
   });
   const ripple = useRipple();
   const doubled = [...MARQUEE_ITEMS, ...MARQUEE_ITEMS];
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const { freeLimit } = useMusicPlans();
+  const reduceMotion = useReducedMotion();
 
   const HOW_IT_WORKS = getHowItWorks(t);
   const FEATURES = getFeatures(t);
@@ -702,13 +705,41 @@ export function HomePage() {
               </motion.h1>
 
               <motion.p
-                className="text-base md:text-lg text-muted-foreground font-body leading-relaxed mb-10 max-w-lg"
+                className="text-base md:text-lg text-muted-foreground font-body leading-relaxed mb-6 max-w-lg"
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.65 }}
               >
                 {t("hero.subtitle")}
               </motion.p>
+
+              <motion.div
+                className="mb-6 w-full max-w-sm"
+                initial={reduceMotion ? false : { opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: reduceMotion ? 0 : 0.45, delay: reduceMotion ? 0 : 0.65 }}
+                whileHover={reduceMotion ? undefined : { y: -2 }}
+              >
+                <Link
+                  to="/pricing"
+                  data-ocid="home.hero.free_quota"
+                  className="music-quota-highlight flex items-center gap-3 rounded-2xl border border-primary/30 bg-primary/5 px-4 py-3 text-start shadow-sm transition-colors hover:border-primary/60 hover:bg-primary/10"
+                >
+                  <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary">
+                    <Zap className="size-4" aria-hidden="true" />
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-xs font-medium text-muted-foreground"><UiCopy>{"Free API quota"}</UiCopy></span>
+                    <span className="mt-0.5 block text-sm text-foreground">
+                      <strong className="mr-1 font-display text-xl tabular-nums text-primary">
+                        {new Intl.NumberFormat(i18n.language).format(freeLimit)}
+                      </strong>
+                      <UiCopy>{"daily requests per account"}</UiCopy>
+                    </span>
+                  </span>
+                  <ArrowRight className="size-4 shrink-0 text-primary" aria-hidden="true" />
+                </Link>
+              </motion.div>
 
               <motion.div
                 className="flex flex-wrap items-center gap-4"
