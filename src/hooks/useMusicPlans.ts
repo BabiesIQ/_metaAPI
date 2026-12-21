@@ -1,6 +1,8 @@
 import { useQuery } from "@tanstack/react-query";
 import { getPlans } from "@/lib/api";
 
+export const FREE_MUSIC_DAILY_LIMIT = 5000;
+
 export function useMusicPlans() {
   const { data } = useQuery({ queryKey: ["music-plans"], queryFn: getPlans });
   const plans = data?.success ? data.data : undefined;
@@ -8,8 +10,9 @@ export function useMusicPlans() {
   const pro = plans?.find((plan) => plan.name === "pro_plus");
 
   return {
-    freeLimit: free?.limit ?? 500,
+    freeLimit: free?.limit ?? FREE_MUSIC_DAILY_LIMIT,
     proPrice: pro?.price_inr ?? 99,
+    proLimit: pro?.limit ?? -1,
     checkoutEnabled: pro?.checkout_enabled === true,
   };
 }

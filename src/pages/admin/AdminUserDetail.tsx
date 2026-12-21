@@ -6,6 +6,7 @@ import {
   unrestrictUser, unsuspendUser
 } from "@/lib/admin-api";
 import { useAdminAuth } from "@/hooks/useAdminAuth";
+import { FREE_MUSIC_DAILY_LIMIT } from "@/hooks/useMusicPlans";
 import { ROLE_COLORS, ROLE_LABELS, STATUS_COLORS, type AdminUserRow, type QuotaAdjustment } from "@/types/admin";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useParams } from "@tanstack/react-router";
@@ -30,7 +31,7 @@ export function AdminUserDetailPage() {
   const [newPassword, setNewPassword] = useState("");
   const [newRole, setNewRole] = useState("free");
   const [subMonths, setSubMonths] = useState(1);
-  const [quotaLimit, setQuotaLimit] = useState(500);
+  const [quotaLimit, setQuotaLimit] = useState(FREE_MUSIC_DAILY_LIMIT);
   const [quotaDays, setQuotaDays] = useState(7);
   const [quotaReason, setQuotaReason] = useState("");
   const [notifTitle, setNotifTitle] = useState("");
@@ -162,7 +163,7 @@ export function AdminUserDetailPage() {
                 label="Temporary Quota"
                 color="blue"
                 onClick={() => {
-                  setQuotaLimit(user.daily_limit ?? 500);
+                  setQuotaLimit(user.daily_limit ?? FREE_MUSIC_DAILY_LIMIT);
                   setQuotaDays(7);
                   setQuotaReason("");
                   setModal("quota");

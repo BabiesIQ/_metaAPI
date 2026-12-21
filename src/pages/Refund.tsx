@@ -65,7 +65,7 @@ const SECTIONS = [
     content: [
       "If you do not wish to request a refund but want to stop using a paid plan, you can let your subscription expire naturally.",
       "Your plan will not auto-renew — each purchase is a one-time transaction for the selected duration.",
-      "After expiry, your account automatically downgrades to the Free plan (500 req/day).",
+      "After expiry, your account automatically returns to the Free plan and its current daily quota.",
       "Your data, API key history, and invoices are retained on the Free plan.",
     ],
   },

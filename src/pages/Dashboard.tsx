@@ -1,3 +1,4 @@
+import { useMusicPlans } from "@/hooks/useMusicPlans";
 import { UiCopy } from "@/components/UiCopy";
 import { DashboardLayout } from "@/components/DashboardLayout";
 import { ProtectedRoute } from "@/components/ProtectedRoute";
@@ -66,6 +67,7 @@ function StatCard({
 
 function DashboardContent() {
   const { user: authUser } = useAuth();
+  const { proPrice, checkoutEnabled } = useMusicPlans();
   const { t } = useTranslation();
 
   const { data: meData, isLoading: meLoading } = useQuery<MeResponse | null>({
@@ -154,7 +156,7 @@ function DashboardContent() {
         <StatCard
           icon={BarChart2}
           label={t("dashboard.remaining")}
-          value={usage?.remaining?.toLocaleString() ?? "\u2014"}
+          value={plan?.daily_limit === -1 ? t("usage.unlimited") : usage?.remaining?.toLocaleString() ?? "\u2014"}
           sub={t("dashboard.remaining")}
           isLoading={isLoading}
         />
@@ -228,10 +230,10 @@ function DashboardContent() {
           <CardContent className="p-5 flex items-center justify-between gap-4 flex-wrap">
             <div>
               <p className="font-display font-semibold text-foreground">
-                {t("dashboard.upgrade_pro")}
+                Music Pro
               </p>
               <p className="text-xs text-muted-foreground mt-0.5">
-                {t("dashboard.upgrade_desc")}
+                ₹{proPrice} {t("pricing.per_month")}
               </p>
             </div>
             <Button
@@ -240,7 +242,7 @@ function DashboardContent() {
               size="sm"
               data-ocid="dashboard.upgrade.button"
             >
-              <Link to="/panel/billing">{t("billing.upgrade_now")}</Link>
+              <Link to={checkoutEnabled ? "/panel/billing" : "/pricing"}>{checkoutEnabled ? t("pricing.upgrade") : t("nav.pricing")}</Link>
             </Button>
           </CardContent>
         </Card>

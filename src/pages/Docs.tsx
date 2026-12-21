@@ -1,3 +1,4 @@
+import { useMusicPlans } from "@/hooks/useMusicPlans";
 import { UiCopy } from "@/components/UiCopy";
 import { MetaIcon } from "@/components/MetaIcon";
 import { Layout } from "@/components/Layout";
@@ -258,39 +259,6 @@ File.write('audio.mp3', audio_bytes, mode: 'wb')
 puts 'Downloaded!'`,
   };
 }
-
-// ─── Rate limit plans for visual bars ────────────────────────────────────────
-const RATE_LIMIT_PLANS = [
-  {
-    name: "Free",
-    limit: "500 / day",
-    pct: 10,
-    prefix: "BABYXF…",
-    color: "bg-muted-foreground/60",
-  },
-  {
-    name: "Pro",
-    limit: "2,500 / day",
-    pct: 50,
-    prefix: "BABYXP…",
-    color: "bg-primary",
-  },
-  {
-    name: "Pro Plus",
-    limit: "5,000 / day",
-    pct: 100,
-    prefix: "BABYXPP…",
-    color: "bg-primary",
-  },
-  {
-    name: "Business",
-    limit: "Unlimited",
-    pct: 100,
-    prefix: "ADMINBABYX…",
-    color: "gradient-primary",
-    isUnlimited: true,
-  },
-];
 
 // ─── Components ───────────────────────────────────────────────────────────────
 
@@ -599,7 +567,11 @@ export function DocsPage() {
     type: "article",
     jsonLd: DOCS_SCHEMA,
   });
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const { freeLimit, proLimit } = useMusicPlans();
+  const formatQuota = (limit: number) => limit === -1
+    ? t("usage.unlimited")
+    : new Intl.NumberFormat(i18n.language).format(limit);
   const [active, setActive] = useState<SectionId>("overview");
   const [codeLang, setCodeLang] = useState<CodeLang>("curl");
   const contentRef = useRef<HTMLDivElement>(null);
@@ -897,53 +869,21 @@ curl "${base}/api/stream/audio_JGwWNGJdvx8?token=tok_xxx&eq=bass_boost&api=YOUR_
               <SectionHeading
                 id="rate-limits"
                 title={t("docs.section_rate_limits")}
-                subtitle="Limits reset daily at midnight UTC."
+                subtitle="Daily quotas are shared by account and reset at midnight India time (IST)."
               />
 
-              {/* Visual progress bars */}
-              <div className="space-y-4 mb-8">
-                {RATE_LIMIT_PLANS.map((plan, i) => (
-                  <motion.div
-                    key={plan.name}
-                    initial={{ opacity: 0, x: -20 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true, margin: "-40px" }}
-                    transition={{ duration: 0.4, delay: i * 0.1 }}
-                    className="bg-card border border-border rounded-lg px-5 py-4"
-                    data-ocid={`docs.rate_limits.item.${i + 1}`}
-                  >
-                    <div className="flex items-center justify-between mb-2">
-                      <div className="flex items-center gap-2">
-                        <span className="font-display font-semibold text-sm text-foreground">
-                          {plan.name}
-                        </span>
-                        <code className="text-[10px] font-mono text-primary/70">
-                          {plan.prefix}
-                        </code>
-                      </div>
-                      <span className="font-mono text-sm font-bold text-foreground tabular-nums">
-                        {plan.isUnlimited ? "∞" : plan.limit}
-                      </span>
-                    </div>
-                    <div className="h-2 rounded-full bg-muted overflow-hidden">
-                      <motion.div
-                        className={`h-full rounded-full ${plan.isUnlimited ? "gradient-primary" : plan.color}`}
-                        initial={{ width: 0 }}
-                        whileInView={{ width: `${plan.pct}%` }}
-                        viewport={{ once: true, margin: "-40px" }}
-                        transition={{
-                          duration: 1.2,
-                          delay: i * 0.15,
-                          ease: [0.4, 0, 0.2, 1],
-                        }}
-                      />
-                    </div>
-                  </motion.div>
+              <div className="mb-5 divide-y divide-border overflow-hidden rounded-lg border border-border">
+                {[{ name: t("pricing.free_plan"), limit: freeLimit }, { name: "Music Pro", limit: proLimit }].map((plan, index) => (
+                  <div key={plan.name} className="flex items-center justify-between gap-3 px-4 py-3" data-ocid={`docs.rate_limits.item.${index + 1}`}>
+                    <span className="font-display text-sm font-semibold">{plan.name}</span>
+                    <span className="text-sm font-mono tabular-nums">
+                      {formatQuota(plan.limit)} {plan.limit >= 0 && t("usage.per_day")}
+                    </span>
+                  </div>
                 ))}
               </div>
-
-              <p className="mt-3 text-xs text-muted-foreground font-body"><UiCopy>{"Exceeding your daily limit returns a"}</UiCopy>{" "}
-                <code className="font-mono text-primary">429</code>{" "}<UiCopy>{"error. Upgrade your plan for higher limits."}</UiCopy>{" "}
+              <p className="text-xs text-muted-foreground">
+                <UiCopy>{"Requests over a daily or per-second limit receive HTTP 429."}</UiCopy>{" "}
                 <Link to="/pricing" className="text-primary hover:underline"><UiCopy>{"View pricing →"}</UiCopy></Link>
               </p>
             </section>

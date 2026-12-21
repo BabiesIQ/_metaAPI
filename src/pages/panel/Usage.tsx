@@ -1,3 +1,4 @@
+import { FREE_MUSIC_DAILY_LIMIT } from "@/hooks/useMusicPlans";
 import { UiCopy } from "@/components/UiCopy";
 import { MetaIcon } from "@/components/MetaIcon";
 import { DashboardLayout } from "@/components/DashboardLayout";
@@ -114,6 +115,8 @@ const STAT_CARDS = (
   dailyLimit: number,
   t: (k: string) => string,
   locale: string,
+  lifetimeLabel: string,
+  lifetimeDescription: string,
 ) => [
   {
     icon: BarChart2,
@@ -126,22 +129,22 @@ const STAT_CARDS = (
   {
     icon: CheckCircle,
     label: t("usage.remaining"),
-    value: remaining.toLocaleString(locale),
+    value: dailyLimit === -1 ? t("usage.unlimited") : remaining.toLocaleString(locale),
     sub: t("usage.calls_left"),
     iconClass:
-      remaining > 100
+      (dailyLimit === -1 || remaining > 100)
         ? "bg-emerald-500/10 text-emerald-400"
         : "bg-destructive/10 text-destructive",
     tint:
-      remaining > 100
+      (dailyLimit === -1 || remaining > 100)
         ? "from-emerald-500/5 to-transparent"
         : "from-destructive/5 to-transparent",
   },
   {
     icon: Activity,
-    label: t("usage.lifetime"),
+    label: lifetimeLabel,
     value: lifetime.toLocaleString(locale),
-    sub: t("usage.total_all_time"),
+    sub: lifetimeDescription,
     iconClass: "bg-accent/10 text-accent",
     tint: "from-accent/5 to-transparent",
   },
@@ -170,6 +173,7 @@ function indiaDateKey(date: Date): string {
 
 export function UsagePage() {
   const { t, i18n } = useTranslation();
+  const { t: copy } = useTranslation("copy");
   const locale = i18n.resolvedLanguage ?? i18n.language ?? "en";
   const { user: me, isLoading: meLoading, initialize: refreshMe } = useAuth();
   const [selectedDays, setSelectedDays] = useState(7);
@@ -240,7 +244,7 @@ export function UsagePage() {
 
   const isLoading = meLoading || usageLoading || (summaryLoading && !usageSummary);
 
-  const dailyLimit = usageSummary?.limit ?? me?.plan?.daily_limit ?? 500;
+  const dailyLimit = usageSummary?.limit ?? me?.plan?.daily_limit ?? FREE_MUSIC_DAILY_LIMIT;
   const today = usageSummary?.today ?? me?.usage?.today ?? 0;
   const remaining = usageSummary?.remaining ?? me?.usage?.remaining ?? 0;
   const lifetime = usageSummary?.lifetime ?? me?.usage?.lifetime ?? 0;
@@ -293,7 +297,10 @@ export function UsagePage() {
   };
 
   const bannerInfo = STATUS_BANNER[usageStatus] ?? STATUS_BANNER.safe;
-  const stats = STAT_CARDS(today, remaining, lifetime, dailyLimit, t, locale);
+  const stats = STAT_CARDS(today, remaining, lifetime, dailyLimit, t, locale,
+    copy("Lifetime playbacks", { defaultValue: "Lifetime playbacks" }),
+    copy("All-time audio and video playbacks", { defaultValue: "All-time audio and video playbacks" }),
+  );
   const historyFrom =
     days && days.length > 0 && days.length < selectedDays
       ? new Date(`${days[0].date}T12:00:00`).toLocaleDateString(locale, {
@@ -576,7 +583,7 @@ export function UsagePage() {
                 <CardHeader className="pb-3">
                   <CardTitle className="font-display text-base flex items-center gap-2">
                     <BarChart2 className="w-4 h-4 text-primary" />
-                    {t("usage.chart_title")} —{" "}
+                    <UiCopy>{"Playback history"}</UiCopy> —{" "}
                     {t("usage.last_days", { days: selectedDays })}
                   </CardTitle>
                   {historyFrom && (

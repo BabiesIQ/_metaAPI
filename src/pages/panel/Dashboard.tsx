@@ -9,6 +9,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useAuth } from "@/hooks/useAuth";
+import { FREE_MUSIC_DAILY_LIMIT, useMusicPlans } from "@/hooks/useMusicPlans";
 import { getApiKeys, getNotifications, getUsageStats } from "@/lib/api";
 import { PLAN_LABELS } from "@/types/index";
 import type { ApiKey, Notification, PlanCode } from "@/types/index";
@@ -236,6 +237,8 @@ function ActiveKeyCard({ activeKey }: { activeKey: ApiKey | undefined }) {
 
 export function DashboardPage() {
   const { t } = useTranslation();
+  const { t: copy } = useTranslation("copy");
+  const { proPrice, checkoutEnabled } = useMusicPlans();
   const { user: me, isLoading: meLoading } = useAuth();
 
   const {
@@ -280,7 +283,7 @@ export function DashboardPage() {
   const planName = PLAN_LABELS[planCode] ?? "Free";
   const userName = me?.user?.first_name ?? me?.user?.email?.split("@")[0] ?? "";
   const userStatus = me?.user?.status ?? "active";
-  const dailyLimit = usageSummary?.limit ?? me?.plan?.daily_limit ?? 500;
+  const dailyLimit = usageSummary?.limit ?? me?.plan?.daily_limit ?? FREE_MUSIC_DAILY_LIMIT;
   const today = usageSummary?.today ?? me?.usage?.today ?? 0;
   const remaining = usageSummary?.remaining ?? me?.usage?.remaining ?? 0;
   const lifetime = usageSummary?.lifetime ?? me?.usage?.lifetime ?? 0;
@@ -401,22 +404,22 @@ export function DashboardPage() {
             <StatCard
               icon={CheckCircle}
               label={t("dashboard.remaining")}
-              value={remaining.toLocaleString()}
+              value={dailyLimit === -1 ? t("usage.unlimited") : remaining.toLocaleString()}
               sub={t("usage.calls_left")}
               iconClass={
-                remaining > 100
+                (dailyLimit === -1 || remaining > 100)
                   ? "bg-emerald-500/10 text-emerald-400"
                   : "bg-destructive/10 text-destructive"
               }
               isLoading={isLoading}
-              progress={isLoading ? undefined : usedPct}
+              progress={isLoading || dailyLimit === -1 ? undefined : usedPct}
               delay={0.1}
             />
             <StatCard
               icon={Activity}
-              label={t("usage.lifetime")}
+              label={copy("Lifetime playbacks", { defaultValue: "Lifetime playbacks" })}
               value={lifetime.toLocaleString()}
-              sub={t("usage.total_all_time")}
+              sub={copy("All-time audio and video playbacks", { defaultValue: "All-time audio and video playbacks" })}
               iconClass="bg-accent/10 text-accent"
               isLoading={isLoading}
               delay={0.15}
@@ -680,10 +683,10 @@ export function DashboardPage() {
                     </div>
                     <div>
                       <p className="font-display font-semibold text-foreground">
-                        {t("dashboard.upgrade_pro")}
+                        Music Pro
                       </p>
                       <p className="text-xs text-muted-foreground mt-0.5">
-                        {t("dashboard.upgrade_desc")}
+                        ₹{proPrice} {t("pricing.per_month")} · <UiCopy>{"Unlimited daily requests"}</UiCopy>
                       </p>
                     </div>
                   </div>
@@ -693,8 +696,8 @@ export function DashboardPage() {
                     size="sm"
                     data-ocid="dashboard.upgrade.button"
                   >
-                    <Link to="/panel/billing">
-                      {t("billing.upgrade_now")}{" "}
+                    <Link to={checkoutEnabled ? "/panel/billing" : "/pricing"}>
+                      {checkoutEnabled ? t("pricing.upgrade") : t("nav.pricing")}{" "}
                       <ArrowRight className="w-3.5 h-3.5 ml-1" />
                     </Link>
                   </Button>

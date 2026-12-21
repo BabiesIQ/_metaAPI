@@ -44,8 +44,8 @@ const SECTIONS = [
     title: "4. API Usage",
     content: [
       "API usage is subject to the daily request limits of your subscribed plan.",
-      "Free plan: 500 requests per day. Pro: 2,500/day. Pro Plus: 5,000/day. Business: Unlimited.",
-      "Limits reset daily at midnight UTC.",
+      "Free accounts share a daily request quota across their API keys. Music Pro has unlimited daily requests. Current quotas are listed on the Pricing page.",
+      "Daily quotas reset at midnight India Standard Time (IST). Per-second rate limits still apply.",
       "Exceeding limits will result in 429 responses. We do not charge overage fees — requests are simply rejected.",
       "API keys are issued one per account. Generating a new key automatically revokes the previous one.",
     ],
@@ -54,10 +54,8 @@ const SECTIONS = [
     id: "payment",
     title: "5. Payment Terms",
     content: [
-      "Paid plans (Pro, Pro Plus, Business) are billed via Razorpay. All prices are in Indian Rupees (INR).",
-      "Monthly billing: Pro at ₹49/month, Pro Plus at ₹99/month.",
-      "Yearly billing provides a 30% discount. Multi-month purchases (1, 3, 6, 12 months) are available.",
-      "Plan upgrades take effect immediately upon successful payment. Activation may take up to a few minutes.",
+      "Music Pro is the paid monthly plan. Its current price is listed in Indian Rupees (INR) on the Pricing page.",
+      "New Music Pro purchases are currently paused.",
       "We do not offer prorated refunds for unused periods within a billing cycle, except as described in our Refund Policy.",
     ],
   },

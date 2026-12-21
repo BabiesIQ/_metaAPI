@@ -61,7 +61,7 @@ export default function BillingPage() {
   const { t } = useTranslation();
   const { user } = useAuth();
   const qc = useQueryClient();
-  const { proPrice, checkoutEnabled } = useMusicPlans();
+  const { proPrice, proLimit, checkoutEnabled } = useMusicPlans();
   const [paying, setPaying] = useState(false);
   const [resultModal, setResultModal] = useState<{
     open: boolean; type: "success" | "failure"; plan?: string; months?: number; amount?: number;
@@ -188,7 +188,7 @@ export default function BillingPage() {
             )}
 
             <div className="mx-auto max-w-md">
-              <MusicProPlan price={proPrice}>
+              <MusicProPlan price={proPrice} dailyLimit={proLimit}>
                 {!checkoutEnabled ? <MusicCheckoutPaused /> : currentPlan === "pro_plus" ? (
                   <Button variant="outline" className="w-full" disabled>{t("billing.current_plan")}</Button>
                 ) : (

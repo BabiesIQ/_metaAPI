@@ -1,3 +1,4 @@
+import { MusicPricingCards } from "@/components/MusicProPlan";
 import { UiCopy } from "@/components/UiCopy";
 import { MetaIcon } from "@/components/MetaIcon";
 import { Layout } from "@/components/Layout";
@@ -1222,112 +1223,7 @@ export function HomePage() {
               {t("pricing.subtitle")}
             </p>
           </FadeUp>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 mb-10 max-w-3xl mx-auto">
-            {[
-              {
-                name: "Free",
-                detail: "500 req/day",
-                price: "\u20B90",
-                highlight: false,
-                features: [
-                  t("home.plan_feat_1key"),
-                  t("home.plan_feat_all_endpoints"),
-                  t("home.plan_feat_community"),
-                ],
-              },
-              {
-                name: "Pro",
-                detail: "2,500 req/day",
-                price: "\u20B949",
-                highlight: true,
-                features: [
-                  t("home.plan_feat_1key"),
-                  t("home.plan_feat_all_endpoints"),
-                  t("home.plan_feat_email_support"),
-                ],
-              },
-              {
-                name: "Pro Plus",
-                detail: "5,000 req/day",
-                price: "\u20B999",
-                highlight: false,
-                features: [
-                  t("home.plan_feat_1key"),
-                  t("home.plan_feat_priority"),
-                  t("home.plan_feat_seek"),
-                ],
-              },
-            ].map((plan, i) => (
-              <motion.div
-                key={plan.name}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: i * 0.1 }}
-                whileHover={{ y: -4 }}
-                data-ocid={`home.pricing_teaser.plan.${i + 1}`}
-                className={`flex flex-col p-6 rounded-2xl border text-start transition-smooth ${
-                  plan.highlight
-                    ? "border-primary bg-primary/5 shadow-lg shadow-primary/10 ring-1 ring-primary/20"
-                    : "border-border bg-background hover:border-primary/30"
-                }`}
-              >
-                {plan.highlight && (
-                  <Badge className="gradient-primary text-white text-[10px] font-display self-start mb-3">
-                    {t("billing.most_popular")}
-                  </Badge>
-                )}
-                <h3
-                  className={`font-display font-bold text-base mb-1 ${
-                    plan.highlight ? "text-primary" : "text-foreground"
-                  }`}
-                >
-                  {plan.name}
-                </h3>
-                <div className="flex items-baseline gap-1 mb-1">
-                  <span className="font-display font-extrabold text-2xl text-foreground">
-                    {plan.price}
-                  </span>
-                  <span className="text-xs text-muted-foreground">
-                    {t("billing.per_mo")}
-                  </span>
-                </div>
-                <p className="text-xs text-muted-foreground font-mono mb-4">
-                  {plan.detail}
-                </p>
-                <ul className="space-y-1.5 mb-5">
-                  {plan.features.map((f) => (
-                    <li
-                      key={f}
-                      className="flex items-center gap-2 text-xs text-foreground font-body"
-                    >
-                      <Check
-                        className={`w-3.5 h-3.5 flex-shrink-0 ${
-                          plan.highlight
-                            ? "text-primary"
-                            : "text-muted-foreground"
-                        }`}
-                      />
-                      {f}
-                    </li>
-                  ))}
-                </ul>
-                <Link to="/pricing" className="mt-auto">
-                  <Button
-                    size="sm"
-                    variant={plan.highlight ? "default" : "outline"}
-                    className={`w-full font-display font-semibold text-xs ${
-                      plan.highlight ? "gradient-primary text-white" : ""
-                    }`}
-                  >
-                    {plan.highlight
-                      ? t("pricing.get_started")
-                      : t("home.plan_learn_more")}
-                  </Button>
-                </Link>
-              </motion.div>
-            ))}
-          </div>
+          <div className="mb-8"><MusicPricingCards /></div>
           <FadeUp delay={0.3}>
             <Link to="/pricing" data-ocid="home.pricing_teaser.see_all.button">
               <Button
