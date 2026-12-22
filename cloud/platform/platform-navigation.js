@@ -1,11 +1,21 @@
+import { LEGACY_CLOUD_HOST, resolvePlatformRoute, serviceOf } from "./platform-routes.js";
+
 (() => {
   const origin = window.location.origin;
   const services = { cloud: 'BabiesIQ Cloud', music: 'BabiesIQ Music API' };
   const href = url => url.pathname + url.search + url.hash;
-  const serviceOf = path => {
-    const service = path.split('/')[1];
-    return Object.hasOwn(services, service) ? service : '';
-  };
+  function platformURL(value) {
+    const url = new URL(value, origin);
+    const legacy = url.protocol === 'https:' && url.host === LEGACY_CLOUD_HOST &&
+      !url.username && !url.password;
+    if (url.origin !== origin && !legacy) return null;
+    const route = resolvePlatformRoute(url.pathname, url.search, legacy);
+    const destination = new URL(origin);
+    destination.pathname = route.pathname;
+    destination.search = route.search;
+    destination.hash = url.hash;
+    return destination;
+  }
   const message = (target, type, details = {}) => {
     target.postMessage({ channel: 'babiesiq-platform', type, ...details }, origin);
   };
@@ -16,8 +26,8 @@
         event.shiftKey || event.altKey || !(event.target instanceof Element)) return;
     const link = event.target.closest('a[href]');
     if (!link || link.hasAttribute('download') || link.target && link.target !== '_self') return;
-    const url = new URL(link.href);
-    if (url.origin !== origin) return;
+    const url = platformURL(link.href);
+    if (!url) return;
     if (url.pathname !== '/' && (!serviceOf(url.pathname) || /\.[^/]+$/.test(url.pathname))) return;
     return url;
   }
@@ -42,7 +52,8 @@
     // sync for the app without making a second browser-history entry.
     const replace = window.history.replaceState.bind(window.history);
     function commit(state, title, url, replaceOuter) {
-      replace(state, title, url);
+      const destination = url == null ? null : platformURL(new URL(url, window.location.href));
+      replace(state, title, destination?.href ?? url);
       const next = href(window.location);
       if (current === next) return;
       current = next;
@@ -64,8 +75,8 @@
     });
     window.addEventListener('message', event => {
       if (!isMessage(event) || event.source !== window.parent || event.data.type !== 'open') return;
-      const url = new URL(event.data.href, origin);
-      if (url.origin === origin && serviceOf(url.pathname) === service) open(href(url), true);
+      const url = platformURL(event.data.href);
+      if (url && serviceOf(url.pathname) === service) open(href(url), true);
     });
     document.addEventListener('click', event => {
       const url = platformLink(event);
@@ -172,8 +183,14 @@
     }
 
     function show(path, push = false) {
-      const service = serviceOf(new URL(path, origin).pathname);
-      if (push && href(window.location) !== path) window.history.pushState(null, '', path);
+      const url = platformURL(path);
+      if (!url) return;
+      path = href(url);
+      const service = serviceOf(url.pathname);
+      if (href(window.location) !== path) {
+        if (push) window.history.pushState(null, '', path);
+        else window.history.replaceState(null, '', path);
+      }
       if (service !== active) window.scrollTo(0, 0);
       active = service;
       if (service) {
@@ -189,8 +206,8 @@
       const source = [...frames].find(([, entry]) => entry.frame.contentWindow === event.source);
       if (!source || typeof event.data.href !== 'string') return;
       const [service, entry] = source;
-      const url = new URL(event.data.href, origin);
-      if (url.origin !== origin) return;
+      const url = platformURL(event.data.href);
+      if (!url) return;
       const path = href(url);
       if (event.data.type === 'switch' && service === active) {
         if (url.pathname === '/' || serviceOf(url.pathname)) show(path, true);

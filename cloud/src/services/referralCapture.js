@@ -1,10 +1,9 @@
+import { CLOUD_SITE, normalizeCloudReferral } from "../../platform/platform-routes.js";
+
 // First-touch attribution within the current signup browser tab.
 // Never grant a discount or trust a referral based on browser state alone.
 const KEY = 'iqcloud:referral:v1';
-export function normalizeReferral(value) {
- const code = typeof value === 'string' ? value.trim().toLowerCase() : '';
- return /^[a-f0-9]{32}$/.test(code) ? code : '';
-}
+export const normalizeReferral = normalizeCloudReferral;
 export function captureReferral(search = window.location.search) {
  const incoming = normalizeReferral(new URLSearchParams(search).get('ref'));
  try {
@@ -24,5 +23,5 @@ export function referralSignupPath(search='') {
 }
 export function referralShareLink(code) {
  const valid=normalizeReferral(code);
- return valid?'https://cloud.babiesiq.tech/signup?ref='+valid:'';
+ return valid?CLOUD_SITE+'/signup?ref='+valid:'';
 }

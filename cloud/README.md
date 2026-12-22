@@ -7,11 +7,11 @@
 
 **Modern cloud management • Linux VPS • Premium dashboard • Developer-friendly documentation**
 
-[![Launch Dashboard](https://img.shields.io/badge/OPEN-DASHBOARD-08bfa3?style=for-the-badge&logo=googlechrome&logoColor=white)](https://cloud.babiesiq.tech)
-[![Developer API Guide](https://img.shields.io/badge/READ-DEVELOPER_GUIDE-168baa?style=for-the-badge&logo=readthedocs&logoColor=white)](https://cloud.babiesiq.tech/docs#developer-api)
+[![Launch Dashboard](https://img.shields.io/badge/OPEN-DASHBOARD-08bfa3?style=for-the-badge&logo=googlechrome&logoColor=white)](https://babiesiq.tech/cloud)
+[![Developer API Guide](https://img.shields.io/badge/READ-DEVELOPER_GUIDE-168baa?style=for-the-badge&logo=readthedocs&logoColor=white)](https://babiesiq.tech/cloud/docs#developer-api)
 [![Community](https://img.shields.io/badge/TELEGRAM-@BabiesIQ-2ca5e0?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/BabiesIQ)
 
-**Website:** https://cloud.babiesiq.tech · **Documentation:** https://cloud.babiesiq.tech/docs
+**Website:** https://babiesiq.tech/cloud · **Documentation:** https://babiesiq.tech/cloud/docs
 
 </div>
 
@@ -24,12 +24,12 @@
 
 | Explore | Destination |
 |:--|:--|
-| **◇ Dashboard** | [Open BabiesIQ Cloud](https://cloud.babiesiq.tech) |
-| **▣ Pricing** | [Plans & billing options](https://cloud.babiesiq.tech/pricing) |
-| **⌘ Developer API** | [API Guide & examples](https://cloud.babiesiq.tech/docs#developer-api) |
-| **◈ Documentation** | [Getting started](https://cloud.babiesiq.tech/docs) |
-| **▤ Terms & Conditions** | [Service terms](https://cloud.babiesiq.tech/terms) |
-| **◇ Privacy** | [Privacy policy](https://cloud.babiesiq.tech/privacy) |
+| **◇ Dashboard** | [Open BabiesIQ Cloud](https://babiesiq.tech/cloud) |
+| **▣ Pricing** | [Plans & billing options](https://babiesiq.tech/cloud/pricing) |
+| **⌘ Developer API** | [API Guide & examples](https://babiesiq.tech/cloud/docs#developer-api) |
+| **◈ Documentation** | [Getting started](https://babiesiq.tech/cloud/docs) |
+| **▤ Terms & Conditions** | [Service terms](https://babiesiq.tech/cloud/terms) |
+| **◇ Privacy** | [Privacy policy](https://babiesiq.tech/cloud/privacy) |
 | **↗ Community** | [Telegram @BabiesIQ](https://t.me/BabiesIQ) |
 
 <details>
@@ -78,7 +78,7 @@
 
 <div align="center">
 
-[![See Plans](https://img.shields.io/badge/VIEW-VPS_PLANS-12c8a1?style=for-the-badge)](https://cloud.babiesiq.tech/pricing)
+[![See Plans](https://img.shields.io/badge/VIEW-VPS_PLANS-12c8a1?style=for-the-badge)](https://babiesiq.tech/cloud/pricing)
 
 </div>
 
@@ -150,7 +150,7 @@ npm run preview
 | `npm run build` | Website build |
 | `npm run preview` | Preview `dist/` output |
 
-> Local website development and live account services are separate experiences. Use [the official website](https://cloud.babiesiq.tech) to access your account.
+> Local website development and live account services are separate experiences. Use [the official website](https://babiesiq.tech/cloud) to access your account.
 
 </details>
 
@@ -303,7 +303,7 @@ Enable this server block in Nginx, run `sudo nginx -t`, then reload Nginx. Confi
 <details>
 <summary><b>▸ Add a domain to your BabiesIQ Cloud service</b></summary>
 
-Visit [cloud.babiesiq.tech](https://cloud.babiesiq.tech), open your instance and choose the available domain options. Enter the application port if supported, then follow the dashboard's exact DNS and verification steps. Domain availability depends on the selected service.
+Visit [babiesiq.tech/cloud](https://babiesiq.tech/cloud), open your instance and choose the available domain options. Enter the application port if supported, then follow the dashboard's exact DNS and verification steps. Domain availability depends on the selected service.
 
 </details>
 
@@ -381,11 +381,11 @@ Validate local operation, configure your host's allowed website ports and set up
 
 <div align="center">
 
-[![Open API docs](https://img.shields.io/badge/OPEN-API_DOCUMENTATION-10bfa3?style=for-the-badge)](https://cloud.babiesiq.tech/docs#developer-api)
+[![Open API docs](https://img.shields.io/badge/OPEN-API_DOCUMENTATION-10bfa3?style=for-the-badge)](https://babiesiq.tech/cloud/docs#developer-api)
 
 </div>
 
-The official [BabiesIQ Cloud Developer API Guide](https://cloud.babiesiq.tech/docs#developer-api) contains integration examples, available methods, request formats and developer instructions.
+The official [BabiesIQ Cloud Developer API Guide](https://babiesiq.tech/cloud/docs#developer-api) contains integration examples, available methods, request formats and developer instructions.
 
 <details>
 <summary><b>▸ 01 · Discover plans</b></summary>
@@ -403,8 +403,8 @@ The response reflects the current catalog. Availability and purchasing options m
 <details>
 <summary><b>▸ 02 · API setup and examples</b></summary>
 
-1. Sign in at [BabiesIQ Cloud](https://cloud.babiesiq.tech).
-2. Open the [Developer API documentation](https://cloud.babiesiq.tech/docs#developer-api).
+1. Sign in at [BabiesIQ Cloud](https://babiesiq.tech/cloud).
+2. Open the [Developer API documentation](https://babiesiq.tech/cloud/docs#developer-api).
 3. Follow the account setup and examples shown in that guide.
 4. Review the published limits and terms for your use case.
 
@@ -415,7 +415,7 @@ Use the official documentation for current integration requirements.
 <details>
 <summary><b>▸ 03 · Guides and developer support</b></summary>
 
-**[Read the full Developer API Guide](https://cloud.babiesiq.tech/docs#developer-api)**
+**[Read the full Developer API Guide](https://babiesiq.tech/cloud/docs#developer-api)**
 
 For questions and updates, see [@BabiesIQ](https://t.me/BabiesIQ).
 
@@ -428,11 +428,11 @@ For questions and updates, see [@BabiesIQ](https://t.me/BabiesIQ).
 <details>
 <summary><b>▸ Pricing, renewals, RDP and data safety</b></summary>
 
-- Review current [VPS prices](https://cloud.babiesiq.tech/pricing) before ordering.
+- Review current [VPS prices](https://babiesiq.tech/cloud/pricing) before ordering.
 - **RDP: COMING SOON.**
 - Check the eligible countries, currencies and billing terms on the website.
 - Keep backups of important files.
-- Read the [Terms of Service](https://cloud.babiesiq.tech/terms) and [Privacy Policy](https://cloud.babiesiq.tech/privacy).
+- Read the [Terms of Service](https://babiesiq.tech/cloud/terms) and [Privacy Policy](https://babiesiq.tech/cloud/privacy).
 
 </details>
 
@@ -478,14 +478,14 @@ npm install
 npm run build
 ```
 
-Read [Documentation](https://cloud.babiesiq.tech/docs), join [Telegram](https://t.me/BabiesIQ) or visit [GitHub](https://github.com/BabiesIQ/IQCloud).
+Read [Documentation](https://babiesiq.tech/cloud/docs), join [Telegram](https://t.me/BabiesIQ) or visit [GitHub](https://github.com/BabiesIQ/IQCloud).
 
 <div align="center">
 
 ### Made for builders by BabiesIQ
 
-[![Open Cloud](https://img.shields.io/badge/OPEN-CLOUD_DASHBOARD-0ac3a0?style=for-the-badge)](https://cloud.babiesiq.tech)
-[![Documentation](https://img.shields.io/badge/READ-DEVELOPER_DOCS-188ba9?style=for-the-badge)](https://cloud.babiesiq.tech/docs#developer-api)
+[![Open Cloud](https://img.shields.io/badge/OPEN-CLOUD_DASHBOARD-0ac3a0?style=for-the-badge)](https://babiesiq.tech/cloud)
+[![Documentation](https://img.shields.io/badge/READ-DEVELOPER_DOCS-188ba9?style=for-the-badge)](https://babiesiq.tech/cloud/docs#developer-api)
 
 <sub>BabiesIQ Cloud · Public website documentation · © 2026</sub>
 

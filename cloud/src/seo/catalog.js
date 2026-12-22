@@ -1,5 +1,7 @@
+import { CLOUD_SITE } from '../../platform/platform-routes.js';
+
 // One shared source for page metadata, static HTML and guide content.
-export const SITE='https://cloud.babiesiq.tech';
+export const SITE=CLOUD_SITE;
 export const SOCIAL_IMAGE=SITE+'/assets/mail/cloud-logo.png';
 export const guides=[
   {
@@ -240,6 +242,10 @@ const base=[
   }
 ];
 export const publicPages=[...base,...guides.map(g=>({path:'/hosting/'+g.slug,title:g.title+' | BabiesIQ Cloud',description:g.description,heading:g.title,intro:g.description,sections:g.sections}))];
+export function cloudSitemap(){
+ const urls=publicPages.map(({path})=>'  <url><loc>'+SITE+path+'</loc></url>');
+ return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+urls.join('\n')+'\n</urlset>\n';
+}
 export const pageByPath=new Map(publicPages.map(p=>[p.path,p]));
 export const privatePaths=['/login','/signup','/forgot-password','/reset-password','/verify-email','/auth/complete','/security','/notifications','/settings','/configure','/dashboard','/dashboard/rewards','/dashboard/wallet','/dashboard/instances/new','/dashboard/checkout','/dashboard/networking/ports','/domains','/instances','/instances/new','/create-instance','/create-server','/dashboard/create-instance','/dashboard/create-server','/dashboard/new','/admin','/admin/login'];
 export const aliases={'/docs/-invite-user':'/docs/invite-user','/docs/developer-api':'/docs'};

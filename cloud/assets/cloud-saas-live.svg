@@ -37,7 +37,7 @@
  <rect x="216" y="314" width="127" height="36" rx="18" fill="#102d3c" stroke="#4ab2df" stroke-opacity=".48"/><text x="233" y="337" fill="#b9dff2">◇ Developer API</text>
  <rect x="353" y="314" width="121" height="36" rx="18" fill="#293122" stroke="#b1bc72" stroke-opacity=".47"/><text x="369" y="337" fill="#e3eaa7">⌁ RDP Soon</text>
 </g>
-<text x="76" y="406" fill="#70f3d4" font-size="17" font-family="Arial,DejaVu Sans,sans-serif" font-weight="700">cloud.babiesiq.tech</text>
+<text x="76" y="406" fill="#70f3d4" font-size="17" font-family="Arial,DejaVu Sans,sans-serif" font-weight="700">babiesiq.tech/cloud</text>
 <text x="76" y="429" fill="#91b9c2" font-size="13" font-family="Arial,DejaVu Sans,sans-serif">API  ·  api.cloud.babiesiq.tech</text>
 
 <g filter="url(#shadow)">
@@ -45,7 +45,7 @@
  <rect x="611" y="53" width="530" height="49" rx="19" fill="#133039"/>
  <path d="M611 102H1141" stroke="#2c535c"/>
  <circle cx="634" cy="78" r="5" fill="#fa8b85"/><circle cx="655" cy="78" r="5" fill="#f2d17c"/><circle cx="676" cy="78" r="5" fill="#65e3b8"/>
- <rect x="720" y="65" width="225" height="25" rx="11" fill="#071c2a" stroke="#38636c"/><text x="741" y="82" fill="#b9d3d9" font-size="11" font-family="Arial,DejaVu Sans,sans-serif">cloud.babiesiq.tech</text>
+ <rect x="720" y="65" width="225" height="25" rx="11" fill="#071c2a" stroke="#38636c"/><text x="741" y="82" fill="#b9d3d9" font-size="11" font-family="Arial,DejaVu Sans,sans-serif">babiesiq.tech/cloud</text>
  <circle cx="1084" cy="79" r="5" fill="#3cf8c1"><animate attributeName="opacity" values="1;.3;1" dur="2s" repeatCount="indefinite"/></circle><text x="1095" y="83" fill="#a6ffe6" font-size="10" font-family="Arial,DejaVu Sans,sans-serif">UI</text>
  <rect x="626" y="117" width="121" height="275" rx="11" fill="#0b212f" stroke="#254953"/>
  <text x="642" y="148" font-family="Arial,DejaVu Sans,sans-serif" font-size="12" fill="#60f5d1" font-weight="700">◈ Cloud</text>

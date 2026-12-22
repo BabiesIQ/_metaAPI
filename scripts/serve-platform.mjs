@@ -1,8 +1,9 @@
 import { spawn } from 'node:child_process';
-import { readFile } from 'node:fs/promises';
+import { readFile, writeFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { dirname, extname, join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { LEGACY_CLOUD_HOST, WEB_ORIGIN, resolvePlatformRoute, serviceOf } from '../cloud/platform/platform-routes.js';
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const output = join(root, 'dist-platform');
@@ -10,7 +11,7 @@ const mode = process.argv[2];
 const port = Number(process.env.PORT || 4173);
 const listenHost = process.env.HOST || '0.0.0.0';
 const publicHost = process.env.PLATFORM_PUBLIC_HOST;
-const legacyCloudHost = process.env.PLATFORM_LEGACY_CLOUD_HOST;
+const legacyCloudHost = (process.env.PLATFORM_LEGACY_CLOUD_HOST || LEGACY_CLOUD_HOST).toLowerCase();
 const apps = {
   cloud: { directory: join(root, 'cloud') },
   music: { directory: root },
@@ -55,7 +56,7 @@ function build(service, { directory }) {
 
 function appDocument(html, service) {
   return html.replace(/<html(?=\s|>)/i, `<html data-platform-service="${service}"`)
-    .replace(/<head>/i, '<head><script src="/platform-theme.js"></script><script src="/platform-navigation.js"></script>')
+    .replace(/<head>/i, '<head><script src="/platform-theme.js"></script><script type="module" src="/platform-navigation.js"></script>')
     .replace('</head>', '<link rel="stylesheet" href="/platform.css"><script defer src="/platform-spotlight.js"></script></head>');
 }
 
@@ -63,6 +64,7 @@ const platformFiles = {
   '/': 'index.html',
   '/platform.css': 'platform.css',
   '/platform-navigation.js': 'platform-navigation.js',
+  '/platform-routes.js': 'platform-routes.js',
   '/platform-theme.js': 'platform-theme.js',
   '/platform-spotlight.js': 'platform-spotlight.js',
 };
@@ -98,7 +100,6 @@ function send(response, request, status, type, body) {
   response.end(request.method === 'HEAD' ? undefined : body);
 }
 
-const legacyMusic = /^\/(?:docs|pricing|contact|privacy|terms|refund|sitemap|panel|auth|signin|signup|login|forgot-password|reset-password|verify-otp|admin|banned|telegram-connect)(?:\/|$)/;
 const previewAnnouncements = /^\/api\/v1\/announcements(?:\/[1-9][0-9]{0,18}(?:\/react)?)?$/;
 
 async function forwardPreviewAnnouncement(request, response, path) {
@@ -150,11 +151,20 @@ async function handle(request, response) {
     response.writeHead(405, { Allow: 'GET, HEAD' }).end();
     return;
   }
-  if (publicHost && legacyCloudHost && request.headers.host === legacyCloudHost) {
-    const destination = new URL(`https://${publicHost}`);
-    destination.pathname = '/cloud' + url.pathname;
-    destination.search = url.search;
+  const fromLegacyCloud = request.headers.host?.split(':', 1)[0].toLowerCase() === legacyCloudHost;
+  const canonical = resolvePlatformRoute(url.pathname, url.search, fromLegacyCloud);
+  if (fromLegacyCloud) {
+    const destination = new URL(publicHost ? 'https://' + publicHost : WEB_ORIGIN);
+    destination.pathname = canonical.pathname;
+    destination.search = canonical.search;
     response.writeHead(307, { Location: destination.href, 'Cache-Control': 'no-store' }).end();
+    return;
+  }
+  if (canonical.pathname !== url.pathname || canonical.search !== url.search) {
+    const currentService = serviceOf(url.pathname);
+    const sameService = currentService && currentService === serviceOf(canonical.pathname);
+    const status = sameService && canonical.search === url.search && canonical.pathname !== '/cloud/signup' ? 308 : 307;
+    response.writeHead(status, { Location: canonical.pathname + canonical.search, 'Cache-Control': 'no-store' }).end();
     return;
   }
   const pathname = decodeURIComponent(url.pathname);
@@ -164,10 +174,6 @@ async function handle(request, response) {
   }
   const [, service, ...rest] = pathname.split('/');
   if (Object.hasOwn(apps, service)) {
-    if (pathname === `/${service}`) {
-      response.writeHead(308, { Location: `/${service}/${url.search}` }).end();
-      return;
-    }
     const directory = join(output, service);
     const file = resolve(directory, rest.join('/'));
     if (file.startsWith(directory + sep) && !file.includes('\0')) {
@@ -192,10 +198,6 @@ async function handle(request, response) {
     await sendPlatform(response, request, platformFiles[pathname]);
     return;
   }
-  if (legacyMusic.test(pathname)) {
-    response.writeHead(307, { Location: '/music' + url.pathname + url.search }).end();
-    return;
-  }
   send(response, request, 404, types['.txt'], 'Page not found');
 }
 
@@ -204,6 +206,8 @@ if (mode === '--build' || mode === '--preview') {
   for (const result of builds) {
     if (result.status === 'rejected') throw result.reason;
   }
+  const { cloudSitemap } = await import('../cloud/src/seo/catalog.js');
+  await writeFile(join(output, 'cloud', 'sitemap.xml'), cloudSitemap());
 }
 
 if (mode !== '--build') {

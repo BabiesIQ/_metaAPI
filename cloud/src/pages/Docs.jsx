@@ -135,7 +135,7 @@ export default function Docs(){
   const verifyCurl=curl(['curl -sS "'+BASE+'/confirmation/'+checkId+'"','-H "Authorization: Bearer $IQC_API_KEY"']);
   const keyCreateCurl=curl([
     'curl -sS -X POST "'+BASE+'/api/v1/developer/keys"',
-    '-H "Origin: https://cloud.babiesiq.tech"',
+    '-H "Origin: https://babiesiq.tech"',
     '-H "Content-Type: application/json"',
     '-H "Cookie: iqcloud_session=YOUR_ACTIVE_BROWSER_SESSION"',
     "-d '"+JSON.stringify({label:'My Discord Bot'})+"'"
@@ -143,7 +143,7 @@ export default function Docs(){
   const keyListCurl=curl(['curl -sS "'+BASE+'/api/v1/developer/keys"','-H "Cookie: iqcloud_session=YOUR_ACTIVE_BROWSER_SESSION"']);
   const keyDeleteCurl=curl([
     'curl -sS -X DELETE "'+BASE+'/api/v1/developer/keys/LAST_8_CHARACTERS_OF_KEY_ID"',
-    '-H "Origin: https://cloud.babiesiq.tech"',
+    '-H "Origin: https://babiesiq.tech"',
     '-H "Cookie: iqcloud_session=YOUR_ACTIVE_BROWSER_SESSION"'
   ]);
 

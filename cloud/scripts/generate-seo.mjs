@@ -1,6 +1,6 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import {SITE,SOCIAL_IMAGE,publicPages,privatePaths,aliases,legalPages,seoForPath,guides} from '../src/seo/catalog.js';
+import {SITE,SOCIAL_IMAGE,cloudSitemap,publicPages,privatePaths,aliases,legalPages,seoForPath,guides} from '../src/seo/catalog.js';
 const dist=path.resolve('dist');
 const template=await fs.readFile(path.join(dist,'index.html'),'utf8');
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
@@ -38,6 +38,6 @@ for(const page of publicPages)await writeRoute(page.path,makeHTML(seoForPath(pag
 for(const route of [...privatePaths,...Object.keys(legalPages)])await writeRoute(route,makeHTML(seoForPath(route)));
 for(const [route,target] of Object.entries(aliases))await writeRoute(route,makeHTML({...seoForPath(target),robots:'noindex,follow'}));
 await fs.writeFile(path.join(dist,'account-shell.html'),makeHTML(seoForPath('/account')));
-await fs.writeFile(path.join(dist,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+publicPages.map(p=>'  <url><loc>'+esc(SITE+p.path)+'</loc></url>').join('\n')+'\n</urlset>\n');
+await fs.writeFile(path.join(dist,'sitemap.xml'),cloudSitemap());
 await fs.writeFile(path.join(dist,'robots.txt'),'User-agent: *\nAllow: /\nSitemap: '+SITE+'/sitemap.xml\n');
 console.log('Generated '+publicPages.length+' canonical public pages and private noindex shells.');

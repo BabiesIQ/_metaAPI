@@ -1,7 +1,8 @@
+import {referralShareLink} from "@/services/referralCapture";
 import {useState} from 'react';
 import {Link,useLocation} from 'react-router-dom';
 import {useLocale} from '@/i18n/LocaleProvider';
-const sample='https://cloud.babiesiq.tech/signup?ref=0123456789abcdef0123456789abcdef';
+const sample=referralShareLink('0123456789abcdef0123456789abcdef');
 const browserExample="fetch('https://api.cloud.babiesiq.tech/api/v1/referrals', {\n  credentials: 'include'\n}).then(response => {\n  if (!response.ok) throw new Error('Sign in or retry');\n  return response.json();\n});";
 const endpoints=[
  ['GET','/api/v1/referrals','Referral link, verified signups, payment candidates and configured tiers.'],

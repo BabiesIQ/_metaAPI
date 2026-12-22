@@ -3,7 +3,7 @@ const base=process.env.SEO_TEST_ORIGIN||'http://127.0.0.1:18080';
 for(let i=0;i<30;i++){try{if((await fetch(base+'/health')).ok)break}catch{}await new Promise(r=>setTimeout(r,500))}
 for(const path of ['/','/pricing','/hosting/telegram-bot-hosting','/rewards']){
  const res=await fetch(base+path,{redirect:'manual'});const body=await res.text();
- assert.equal(res.status,200,path);assert.ok(body.includes('rel="canonical" href="https://cloud.babiesiq.tech'+path+'"'),path);
+ assert.equal(res.status,200,path);assert.ok(body.includes('rel="canonical" href="https://babiesiq.tech/cloud'+path+'"'),path);
  assert.ok(body.includes('content="index,follow"'),path);
 }
 for(const path of ['/dashboard','/dashboard/checkout?draftId=0123456789abcdef0123456789abcdef','/domains/0123456789abcdef0123456789abcdef','/admin/login']){
