@@ -1,7 +1,6 @@
 import {useEffect,useState,useCallback,lazy,Suspense,useRef} from 'react';
-import {Link,useNavigate} from 'react-router-dom';
+import {useNavigate} from 'react-router-dom';
 import {apiRequest} from '@/services/apiClient';
-import BrandLogo from '@/components/BrandLogo';
 import AdminVPSManager from '@/components/AdminVPSManager';
 import AdminGrowthManager from '@/components/AdminGrowthManager';
 const AdminCustomerWorkspace=lazy(()=>import('@/components/AdminWorkspace').then(m=>({default:m.AdminCustomerWorkspace})));
@@ -9,9 +8,8 @@ const AdminRecords=lazy(()=>import('@/components/AdminWorkspace').then(m=>({defa
 const AdminCases=lazy(()=>import('@/components/AdminWorkspace').then(m=>({default:m.AdminCases})));
 const AdminCampaignEditor=lazy(()=>import('@/components/AdminWorkspace').then(m=>({default:m.AdminCampaignEditor})));
 const AdminPricingWorkspace=lazy(()=>import('@/components/AdminWorkspace').then(m=>({default:m.AdminPricingWorkspace})));
-import {Activity,AlertTriangle,ArrowLeft,ArrowRight,BarChart3,CalendarDays,CheckCircle2,ChevronLeft,ChevronRight,Clock3,CreditCard,Eye,EyeOff,FileClock,KeyRound,LoaderCircle,LockKeyhole,LogOut,RefreshCw,Search,Server,ShieldCheck,Trash2,Users,Wallet} from 'lucide-react';
+import {Activity,AlertTriangle,ArrowRight,BarChart3,CalendarDays,CheckCircle2,ChevronLeft,ChevronRight,CreditCard,FileClock,KeyRound,LoaderCircle,LogOut,RefreshCw,Search,Server,ShieldCheck,Trash2,Users,Wallet} from 'lucide-react';
 
-const ADMIN_EMAIL='uk77061@gmail.com';
 const SECTIONS=[
  {id:'overview',label:'Overview',icon:BarChart3},
  {id:'users',label:'Users',icon:Users},
@@ -61,33 +59,6 @@ function Pagination({page,total,onChange}){
  const max=Math.max(0,Math.ceil((Number(total)||0)/25)-1);
  return <div className="mt-4 flex items-center justify-between gap-2 text-xs text-muted-foreground"><span>{total||0} entries · page {page+1} / {max+1}</span><div className="flex gap-2"><Button kind="ghost" disabled={page<=0} onClick={()=>onChange(page-1)}><ChevronLeft size={16}/></Button><Button kind="ghost" disabled={page>=max} onClick={()=>onChange(page+1)}><ChevronRight size={16}/></Button></div></div>;
 }
-export function AdminLogin(){
- const navigate=useNavigate();
- const [password,setPassword]=useState(''),[show,setShow]=useState(false),[busy,setBusy]=useState(false),[error,setError]=useState('');
- useEffect(()=>{let active=true;apiRequest('/api/v1/admin/me').then(()=>{if(active)navigate('/admin',{replace:true})}).catch(()=>{});return()=>{active=false}},[navigate]);
- async function submit(e){e.preventDefault();setBusy(true);setError('');try{await apiRequest('/api/v1/admin/login',{method:'POST',body:{email:ADMIN_EMAIL,password}});setPassword('');navigate('/admin',{replace:true})}catch(err){setError(err.message||'Sign-in failed')}finally{setBusy(false)}}
- return <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#080e1a] px-4 py-10 text-white">
-  <div className="pointer-events-none absolute -right-24 -top-40 size-[400px] rounded-full bg-emerald-400/10 blur-[100px]"/>
-  <div className="pointer-events-none absolute -bottom-40 -left-24 size-[400px] rounded-full bg-cyan-500/10 blur-[105px]"/>
-  <div className="relative w-full max-w-md rounded-[28px] border border-white/10 bg-[#121a2b] p-6 shadow-2xl sm:p-9">
-   <div className="flex items-center gap-3"><BrandLogo size={50}/><div><p className="text-lg font-bold">BabiesIQ Cloud</p><p className="text-xs text-slate-400">Owner administration</p></div></div>
-   <div className="mt-8 inline-flex items-center gap-2 rounded-full border border-emerald-400/25 bg-emerald-400/10 px-3 py-1.5 text-xs text-emerald-300"><ShieldCheck size={14}/>Restricted access</div>
-   <h1 className="mt-4 text-3xl font-bold">Admin login</h1>
-   <p className="mt-2 text-sm leading-6 text-slate-400">Manage your infrastructure, customers and payment records securely.</p>
-   <form onSubmit={submit} className="mt-7 space-y-5">
-    <div><label className="mb-2 block text-xs font-semibold text-slate-300">Admin email</label><input readOnly autoComplete="username" value={ADMIN_EMAIL} className="w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm text-slate-200"/></div>
-    <div><label htmlFor="owner-password" className="mb-2 block text-xs font-semibold text-slate-300">Password</label><div className="flex items-center rounded-xl border border-white/15 bg-white/5 pr-2 focus-within:border-emerald-400">
-     <input id="owner-password" type={show?'text':'password'} autoComplete="current-password" required value={password} onChange={e=>setPassword(e.target.value)} placeholder="Enter your admin password" className="min-w-0 flex-1 bg-transparent px-4 py-3 text-sm outline-none"/>
-     <button type="button" onClick={()=>setShow(v=>!v)} aria-label={show?'Hide password':'Show password'} className="grid size-9 place-items-center rounded-lg hover:bg-white/10">{show?<EyeOff size={17}/>:<Eye size={17}/>}</button>
-    </div></div>
-    <Notice error={error}/>
-    <Button kind="primary" type="submit" className="w-full" disabled={busy||!password}>{busy?<LoaderCircle size={17} className="animate-spin"/>:<LockKeyhole size={17}/>}Sign in <ArrowRight size={16}/></Button>
-   </form>
-   <div className="mt-7 flex items-center gap-2 border-t border-white/10 pt-5 text-xs text-slate-400"><Clock3 size={15}/>Session expires 24 hours after login.</div>
-   <Link to="/" className="mt-5 inline-flex items-center gap-1 text-xs text-slate-300 hover:text-emerald-300"><ArrowLeft size={15}/>Back to Cloud</Link>
-  </div>
- </main>;
-}
 export default function AdminDashboard(){
  const navigate=useNavigate();
  const [admin,setAdmin]=useState(null),[loading,setLoading]=useState(true);
@@ -98,7 +69,7 @@ export default function AdminDashboard(){
  const inspectVersion=useRef(0);
  const [confirm,setConfirm]=useState(false),[phrase,setPhrase]=useState(''),[adminPassword,setAdminPassword]=useState(''),[acting,setActing]=useState(false);
  const [error,setError]=useState(''),[message,setMessage]=useState('');
- const onError=useCallback(e=>{if(e?.status===401){navigate('/admin/login',{replace:true})}else{setError(e?.message||'Request failed')}},[navigate]);
+ const onError=useCallback(e=>{if(e?.status===401){navigate('/admin',{replace:true})}else{setError(e?.message||'Request failed')}},[navigate]);
  const load=useCallback(async(activeTab,activePage,activeQuery)=>{
   setBusy(true);setError('');
   try{
@@ -131,9 +102,9 @@ export default function AdminDashboard(){
    if(tab==='users')await load('users',page,query);
   }catch(e){onError(e)}finally{setActing(false)}
  }
- async function logout(){try{await apiRequest('/api/v1/admin/logout',{method:'POST'});navigate('/admin/login',{replace:true})}catch(e){onError(e)}}
+ async function logout(){try{await apiRequest('/api/v1/admin/logout',{method:'POST'});navigate('/admin',{replace:true})}catch(e){onError(e)}}
  if(loading)return <div className="min-h-screen bg-background"><Spinner text="Checking admin session…"/></div>;
- if(!admin)return <div className="grid min-h-screen place-items-center bg-background"><Button onClick={()=>navigate('/admin/login')}>Admin sign in</Button></div>;
+ if(!admin)return <div className="grid min-h-screen place-items-center bg-background"><Button onClick={()=>navigate('/admin')}>Admin sign in</Button></div>;
  const stats=overview||{};
  return <div className="min-h-screen bg-background text-foreground">
   <header className="sticky top-0 z-20 border-b border-border bg-background/95 backdrop-blur-xl"><div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6">

@@ -1,3 +1,4 @@
+import { adminRoute } from '../cloud/platform/admin-routes.js';
 import { spawn } from 'node:child_process';
 import { readFile, writeFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
@@ -65,6 +66,7 @@ const platformFiles = {
   '/platform.css': 'platform.css',
   '/platform-navigation.js': 'platform-navigation.js',
   '/platform-routes.js': 'platform-routes.js',
+  '/admin-routes.js': 'admin-routes.js',
   '/platform-theme.js': 'platform-theme.js',
   '/platform-spotlight.js': 'platform-spotlight.js',
 };
@@ -165,6 +167,20 @@ async function handle(request, response) {
     const sameService = currentService && currentService === serviceOf(canonical.pathname);
     const status = sameService && canonical.search === url.search && canonical.pathname !== '/cloud/signup' ? 308 : 307;
     response.writeHead(status, { Location: canonical.pathname + canonical.search, 'Cache-Control': 'no-store' }).end();
+    return;
+  }
+  const admin = adminRoute(url.pathname, url.search);
+  if (admin) {
+    if (admin.pathname !== url.pathname || admin.search !== url.search) {
+      response.writeHead(307, { Location: admin.pathname + admin.search, 'Cache-Control': 'no-store' }).end();
+      return;
+    }
+    response.setHeader('X-Robots-Tag', 'noindex, nofollow');
+    response.setHeader('X-Frame-Options', 'DENY');
+    response.setHeader('Content-Security-Policy', "frame-ancestors 'none'; form-action 'self'; base-uri 'self'");
+    response.setHeader('Referrer-Policy', 'no-referrer');
+    const html = await readFile(join(output, admin.app, 'index.html'), 'utf8');
+    send(response, request, 200, types['.html'], html.replace(/<title>.*?<\/title>/i, '<title>BabiesIQ Admin</title>'));
     return;
   }
   const pathname = decodeURIComponent(url.pathname);

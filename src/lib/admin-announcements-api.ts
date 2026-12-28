@@ -17,6 +17,7 @@ async function adminFetch<T>(
     headers: { ...adminHeaders(), ...((options.headers as Record<string, string>) ?? {}) },
     ...options,
   });
+  if (res.status === 401) window.location.replace("/admin?panel=music");
   const json = await res.json();
   return json;
 }

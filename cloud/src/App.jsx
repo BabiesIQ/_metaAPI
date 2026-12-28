@@ -39,7 +39,7 @@ const PasswordRecovery=lazy(()=>import('@/pages/auth/PasswordRecovery'));
 const SecurityCenter=lazy(()=>import('@/pages/SecurityCenter'));
 const Notifications=lazy(()=>import('@/pages/Notifications'));
 const AdminDashboard=lazy(()=>import('@/pages/AdminConsole'));
-const AdminLogin=lazy(()=>import('@/pages/AdminConsole').then(m=>({default:m.AdminLogin})));
+const AdminLogin=lazy(()=>import('@/pages/AdminLogin'));
 const HostingGuide=lazy(()=>import('@/pages/HostingGuide'));
 
 function Header() {
@@ -307,9 +307,9 @@ function Shell() {
   useEffect(()=>{try{if(sessionStorage.getItem("iqcloud:referral-notice")==="1"){sessionStorage.removeItem("iqcloud:referral-notice");setReferralNotice(true)}}catch{}},[location.pathname]);
   useEffect(()=>{const referralTarget=referralSignupPath(location.search);captureReferral(location.search);if(referralTarget&&location.pathname==='/' ){navigate(referralTarget,{replace:true});return}if(location.pathname==='/dashboard'){try{const saved=sessionStorage.getItem('iqcloud:rewards-return');sessionStorage.removeItem('iqcloud:rewards-return');const destination=safeAuthDestination(saved==='1'?'/dashboard/rewards':saved);if(destination){const target=restoreAuthDestination(destination);clearReferral();clearAuthDestination();navigate(target,{replace:true});}}catch{}}},[location.pathname,location.search,navigate]);
   if(location.pathname==='/admin'||location.pathname.startsWith('/admin/')){
-    return <div className="iq-admin-root min-h-screen"><PageSEO/><RewardPage><Routes>
-      <Route path="/admin/login" element={<AdminLogin/>}/>
-      <Route path="/admin" element={<AdminDashboard/>}/>
+    return <div className="iq-admin-root min-h-screen"><RewardPage><Routes>
+      <Route path="/admin" element={<AdminLogin/>}/>
+      <Route path="/admin/cloud" element={<AdminDashboard/>}/>
       <Route path="/admin/*" element={<Navigate to="/admin" replace/>}/>
     </Routes></RewardPage><Toaster position="top-right" richColors/></div>;
   }
@@ -383,5 +383,6 @@ function StandaloneSupport() {
 }
 
 export default function App() {
-  return <ThemeProvider><LocaleProvider><BrowserRouter basename={import.meta.env.BASE_URL}><Shell/>{window.parent === window && <StandaloneSupport/>}<CookieConsent/></BrowserRouter></LocaleProvider></ThemeProvider>;
+  const isAdmin = /^\/admin(?:\/|$)/.test(window.location.pathname);
+  return <ThemeProvider><LocaleProvider><BrowserRouter basename={isAdmin ? "/" : import.meta.env.BASE_URL}><Shell/>{!isAdmin && <>{window.parent === window && <StandaloneSupport/>}<CookieConsent/></>}</BrowserRouter></LocaleProvider></ThemeProvider>;
 }

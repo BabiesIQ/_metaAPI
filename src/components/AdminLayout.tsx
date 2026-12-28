@@ -65,7 +65,7 @@ export function AdminLayout({ children }: { children: React.ReactNode }) {
         <div className="flex items-center justify-between px-5 h-16 border-b border-border shrink-0">
           <Link to="/admin/dashboard" className="flex items-center gap-2 font-bold text-lg">
             <Shield className="w-5 h-5 text-primary" />
-            <span><UiCopy>{"Admin Panel"}</UiCopy></span>
+            <span>Music API Admin</span>
           </Link>
           <button onClick={() => setSidebarOpen(false)} className="lg:hidden text-muted-foreground hover:text-foreground">
             <X className="w-5 h-5" />

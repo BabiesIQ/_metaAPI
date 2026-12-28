@@ -16,9 +16,7 @@ export interface ApiResponse<T> {
 
 function handle401(): ApiResponse<never> {
   useAdminAuthStore.getState().setAdmin(null);
-  if (!window.location.pathname.startsWith(import.meta.env.BASE_URL + "admin/login")) {
-    window.location.href = import.meta.env.BASE_URL + "admin/login";
-  }
+  window.location.replace("/admin?panel=music");
   return { success: false, data: null as never, error: "Unauthorized" };
 }
 
@@ -47,9 +45,6 @@ async function adminFetch<T>(path: string, options: RequestInit = {}): Promise<A
 }
 
 // ── Auth ──────────────────────────────────────────────────────────────────────
-export function adminLogin(email: string, password: string) {
-  return adminFetch<Admin>("/login", { method: "POST", body: JSON.stringify({ email, password }) });
-}
 export function adminLogout() {
   return adminFetch<null>("/logout", { method: "POST" });
 }

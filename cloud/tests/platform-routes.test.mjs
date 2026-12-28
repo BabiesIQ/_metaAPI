@@ -13,6 +13,7 @@ test('every static Cloud and Music route accepts mixed casing', async () => {
     const paths = Array.from((await readFile(file, 'utf8')).matchAll(pattern), match => match[1]);
     assert.ok(paths.length > 25, service);
     for (const path of paths) {
+      if (path.startsWith('/admin')) continue;
       const canonical = '/' + service + path;
       const result = resolvePlatformRoute(canonical.toUpperCase(), '?state=AbC%2B%2f&empty=');
       assert.deepEqual(result, { pathname: canonical, search: '?state=AbC%2B%2f&empty=' }, canonical);
@@ -27,8 +28,8 @@ test('static segments normalize while asset names and runtime identifiers retain
     ['/Cloud/Hosting/Linux-VPS-Hosting', '/cloud/hosting/linux-vps-hosting'],
     ['/Cloud/Domains/AbC', '/cloud/domains/AbC'],
     ['/Cloud/DASHBOARD/INSTANCES/AbC/RESET-PASSWORD', '/cloud/dashboard/instances/AbC/reset-password'],
-    ['/Music/ADMIN/Users/UserAbC', '/music/admin/users/UserAbC'],
-    ['/Music/ADMIN/Support/TicketAbC', '/music/admin/support/TicketAbC'],
+    ['/Music/ADMIN/Users/UserAbC', '/admin/users/UserAbC'],
+    ['/Music/ADMIN/Support/TicketAbC', '/admin/support/TicketAbC'],
     ['/Cloud/assets/Mixed-File.js', '/cloud/assets/Mixed-File.js'],
     ['/Cloud/Unknown/A', '/cloud/Unknown/A'],
     ['/API/v1/Login', '/API/v1/Login'],

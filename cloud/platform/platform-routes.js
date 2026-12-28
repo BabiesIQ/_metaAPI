@@ -1,3 +1,4 @@
+import { adminRoute } from './admin-routes.js';
 export const WEB_ORIGIN = 'https://babiesiq.tech';
 export const CLOUD_SITE = WEB_ORIGIN + '/cloud';
 export const LEGACY_CLOUD_HOST = 'cloud.babiesiq.tech';
@@ -73,6 +74,8 @@ export function canonicalServicePath(service, path) {
 }
 
 export function resolvePlatformRoute(pathname, search, fromLegacyCloud = false) {
+  const admin = adminRoute(pathname, search);
+  if (admin) return { pathname: admin.pathname, search: admin.search };
   const service = serviceOf(pathname);
   const suffix = service ? pathname.slice(pathname.split('/')[1].length + 1) : pathname;
   const route = suffix.replace(/\/+$/, '').toLowerCase() || '/';

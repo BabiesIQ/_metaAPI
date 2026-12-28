@@ -6,9 +6,15 @@ export function useAdminAuth() {
     useAdminAuthStore();
 
   const logout = async () => {
-    try { await apiLogout(); } catch { /* best effort */ }
+    try {
+      const result = await apiLogout();
+      if (!result.success) throw new Error("Sign out failed");
+    } catch {
+      window.alert("Unable to sign out. Please try again.");
+      return;
+    }
     setAdmin(null);
-    window.location.href = import.meta.env.BASE_URL + "admin/login";
+    window.location.replace("/admin?panel=music");
   };
 
   return { admin, isLoading, isAuthenticated, setAdmin, initialize, logout };

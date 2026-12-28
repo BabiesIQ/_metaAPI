@@ -388,7 +388,7 @@ function RootComponent() {
   );
 
   useEffect(() => {
-    initialize();
+    if (!adminPage) initialize();
   }, [initialize]);
 
   useEffect(() => {
@@ -397,6 +397,7 @@ function RootComponent() {
     if (token) void navigate({ to: "/connect/telegram", search: { token }, replace: true });
   }, [isAuthenticated, navigate, path]);
 
+  if (adminPage) return content;
   return (
     <>
       <AnnouncementBar />
@@ -548,7 +549,8 @@ function RouteError({ error }: { error: Error }) {
   );
 }
 
-const router = createRouter({ routeTree, basepath: import.meta.env.BASE_URL, defaultErrorComponent: RouteError });
+const adminPage = window.location.pathname.startsWith("/admin/");
+const router = createRouter({ routeTree, basepath: adminPage ? "/" : import.meta.env.BASE_URL, defaultErrorComponent: RouteError });
 
 declare module "@tanstack/react-router" {
   interface Register {
@@ -569,6 +571,7 @@ export default function App() {
     window.dispatchEvent(new Event("babiesiq:router-ready"));
     return () => window.removeEventListener("babiesiq:navigate", open);
   }, []);
+  if (adminPage) return <RouterProvider router={router} />;
   return (
     <>
       <RouterProvider router={router} />
