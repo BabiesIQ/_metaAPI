@@ -39,6 +39,7 @@ const PasswordRecovery=lazy(()=>import('@/pages/auth/PasswordRecovery'));
 const SecurityCenter=lazy(()=>import('@/pages/SecurityCenter'));
 const Notifications=lazy(()=>import('@/pages/Notifications'));
 const AdminDashboard=lazy(()=>import('@/pages/AdminConsole'));
+const AdminReset=lazy(()=>import('@/pages/AdminReset'));
 const AdminLogin=lazy(()=>import('@/pages/AdminLogin'));
 const HostingGuide=lazy(()=>import('@/pages/HostingGuide'));
 
@@ -309,6 +310,7 @@ function Shell() {
   if(location.pathname==='/admin'||location.pathname.startsWith('/admin/')){
     return <div className="iq-admin-root min-h-screen"><RewardPage><Routes>
       <Route path="/admin" element={<AdminLogin/>}/>
+      <Route path="/admin/reset" element={<AdminReset/>}/>
       <Route path="/admin/cloud" element={<AdminDashboard/>}/>
       <Route path="/admin/*" element={<Navigate to="/admin" replace/>}/>
     </Routes></RewardPage><Toaster position="top-right" richColors/></div>;

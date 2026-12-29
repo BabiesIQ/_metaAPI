@@ -18,3 +18,7 @@ test('one admin entry preserves separate dashboards and old bookmarks', () => {
   assert.equal(adminRoute('/administer'), null);
   assert.equal(adminRoute('/cloud/login'), null);
 });
+
+test('admin recovery keeps the URL fragment client-side and strips queries', () => {
+  assert.deepEqual(adminRoute('/admin/reset', '?token=ignored'), { pathname: '/admin/reset', search: '', app: 'cloud' });
+});

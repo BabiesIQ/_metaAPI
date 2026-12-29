@@ -138,6 +138,7 @@ function LoginForm({ selected, select }) {
           {verifying ? 'Verify and sign in' : 'Send login key'}{!busy && <ArrowRight size={17}/>}
         </button>
       </form>
+      {!verifying && <details className="mt-4 text-sm text-slate-300"><summary className="cursor-pointer text-emerald-200">Forgot your admin password?</summary><p className="mt-2 leading-6">In the owner’s private Telegram chat with the bot, send <code>/resetadminpass</code> followed by your registered email. Choose {panel.name} and open the latest email link within 15 minutes.</p></details>}
       {verifying ? <button type="button" disabled={busy} className="mt-5 flex items-center gap-2 text-sm text-emerald-200" onClick={() => {setDeadline(0); setCode(''); setError('');}}><ArrowLeft size={15}/>Re-enter password for a new key</button> :
         <p className="mt-5 text-center text-xs leading-5 text-slate-400">Use your {panel.name} admin credentials. We’ll send an 8-digit key to your email before you can sign in.</p>}
     </section>
