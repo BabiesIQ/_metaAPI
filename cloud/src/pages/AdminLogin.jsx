@@ -34,6 +34,7 @@ function LoginForm({ selected, select }) {
   const [password, setPassword] = useState('');
   const [show, setShow] = useState(false);
   const [code, setCode] = useState('');
+  const [delivery, setDelivery] = useState('');
   const [deadline, setDeadline] = useState(0);
   const [now, setNow] = useState(Date.now);
   const [busy, setBusy] = useState(false);
@@ -46,6 +47,25 @@ function LoginForm({ selected, select }) {
     const timer = setInterval(() => setNow(Date.now()), 1000);
     return () => clearInterval(timer);
   }, [deadline]);
+
+  useEffect(() => {
+    if (!deadline) return;
+    const controller = new AbortController();
+    // A successful send request only means the provider accepted the message.
+    // Check this browser's receipt once without delaying key entry.
+    const timer = setTimeout(async () => {
+      try {
+        const response = await fetch(panel.api + '/delivery', {
+          credentials: 'include', cache: 'no-store', redirect: 'error', signal: controller.signal,
+        });
+        const result = response.ok ? await response.json() : {};
+        if (!controller.signal.aborted) setDelivery(result.delivery || 'unknown');
+      } catch {
+        if (!controller.signal.aborted) setDelivery('unknown');
+      }
+    }, 10000);
+    return () => { clearTimeout(timer); controller.abort(); };
+  }, [deadline, panel]);
 
   async function submit(event) {
     event.preventDefault();
@@ -64,6 +84,7 @@ function LoginForm({ selected, select }) {
       setEmail(address);
       setPassword('');
       setShow(false);
+      setDelivery('');
       setNow(start);
       setDeadline(start + 300000);
     } catch (err) {
@@ -82,7 +103,7 @@ function LoginForm({ selected, select }) {
         <span className="ml-auto text-xs font-medium text-slate-400">Step {verifying ? '2' : '1'} of 2</span>
       </div>
       <h1 id="login-title" className="mt-7 text-2xl font-bold tracking-tight">{verifying ? 'Check your email' : 'Admin sign in'}</h1>
-      {verifying ? <p className="mt-2 text-sm leading-6 text-slate-300">Enter the {panel.name} login key sent to <strong className="break-all text-white">{email}</strong>.</p> :
+      {verifying ? <p className="mt-2 text-sm leading-6 text-slate-300">Check <strong className="break-all text-white">{email}</strong> for your {panel.name} login key.</p> :
         <div role="group" aria-label="Admin panel" className="mt-5 flex rounded-xl border border-white/10 bg-[#090f1c] p-1">
           {Object.entries(panels).map(([id, { name, icon: Icon }]) =>
             <button key={id} type="button" aria-pressed={id === selected} disabled={busy} onClick={() => select(id)}
@@ -92,6 +113,9 @@ function LoginForm({ selected, select }) {
         </div>}
       <form onSubmit={submit} className="mt-6 space-y-5">
         {verifying ? <div>
+          {delivery === 'failed' && <p role="alert" className="mb-4 rounded-xl border border-rose-400/25 bg-rose-400/10 p-3 text-sm leading-5 text-rose-200">The email could not be delivered. Confirm the admin address is correct and the mailbox is active before requesting another key.</p>}
+          {delivery === 'delivered' && <p role="status" className="mb-4 text-sm text-emerald-200">Your mail server accepted the email. Check spam if it’s missing.</p>}
+          {delivery === 'unknown' && <p role="status" className="mb-4 text-sm text-slate-300">Delivery isn’t confirmed yet. Check spam or request another key after one minute.</p>}
           <label htmlFor="admin-key" className="mb-2 block text-sm font-medium">One-time admin login key</label>
           <input id="admin-key" required autoFocus autoComplete="one-time-code" inputMode="numeric" pattern="[0-9]{8}" value={code} onChange={e => setCode(e.target.value.replace(/[^0-9]/g,'').slice(0,8))} className={inputStyle+' text-center font-mono tracking-[0.36em]'} placeholder="00000000" />
           <p className="mt-2 text-xs text-slate-400">{remaining ? 'Key expires in ' + Math.floor(remaining / 60) + ':' + String(remaining % 60).padStart(2,'0') : 'Key expired. Request a new key below.'}</p>
