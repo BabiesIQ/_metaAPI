@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, AudioLines, Cloud, Eye, EyeOff, KeyRound, LoaderCircle, ShieldCheck } from 'lucide-react';
 import { APP_RUNTIME_DEFAULTS } from '@/config/runtime.config';
@@ -9,6 +9,8 @@ const panels = {
 };
 const inputStyle = 'block min-h-12 w-full rounded-xl border border-white/15 bg-[#0c1322] px-4 text-base text-white outline-none placeholder:text-slate-500 focus:border-emerald-300 focus:ring-2 focus:ring-emerald-300/20';
 
+class CredentialsRejected extends Error {}
+
 async function authenticate(panel, step, body) {
   const response = await fetch(panel.api + '/' + step, {
     method: 'POST', credentials: 'include', cache: 'no-store', redirect: 'error',
@@ -16,6 +18,7 @@ async function authenticate(panel, step, body) {
     signal: AbortSignal.timeout(20000),
   });
   const data = await response.json().catch(() => null);
+  if (step === 'login' && response.status === 401) throw new CredentialsRejected('Invalid admin credentials');
   if (!response.ok) throw new Error(data?.error || 'Sign-in failed. Please try again.');
   if (step === 'login' && response.status === 202 && data?.keyRequired === true) return;
   if (step === 'verify' && response.status === 200 && (data?.ok === true || data?.success === true)) return;
@@ -30,6 +33,8 @@ export default function AdminLogin() {
 
 function LoginForm({ selected, select }) {
   const panel = panels[selected];
+  const emailField = useRef(null);
+  const [rejectedAddress, setRejectedAddress] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [show, setShow] = useState(false);
@@ -70,18 +75,25 @@ function LoginForm({ selected, select }) {
   async function submit(event) {
     event.preventDefault();
     if (busy) return;
+    // Password managers can update the displayed inputs without triggering React's onChange.
+    const fields = new FormData(event.currentTarget);
+    const address = verifying ? email : fields.get('email').trim().toLowerCase();
+    const enteredPassword = fields.get('password');
+    if (!verifying) {
+      setEmail(address);
+      setPassword(enteredPassword);
+    }
+    setRejectedAddress('');
     setBusy(true);
     setError('');
-    const address = email.trim().toLowerCase();
     try {
       if (verifying) {
         await authenticate(panel, 'verify', { email: address, code });
         window.location.replace(panel.destination);
         return;
       }
-      await authenticate(panel, 'login', { email: address, password });
+      await authenticate(panel, 'login', { email: address, password: enteredPassword });
       const start = Date.now();
-      setEmail(address);
       setPassword('');
       setShow(false);
       setDelivery('');
@@ -89,6 +101,7 @@ function LoginForm({ selected, select }) {
       setDeadline(start + 300000);
     } catch (err) {
       setCode('');
+      if (err instanceof CredentialsRejected) setRejectedAddress(address);
       setError(err instanceof TypeError || err.name === 'TimeoutError' ? 'Unable to reach the service. Please try again.' : err.message);
     } finally {
       setBusy(false);
@@ -122,17 +135,31 @@ function LoginForm({ selected, select }) {
         </div> : <>
           <div>
             <label htmlFor="admin-email" className="mb-2 block text-sm font-medium">Admin email</label>
-            <input id="admin-email" name="email" type="email" autoComplete="username" autoCapitalize="none" spellCheck={false} required maxLength={254} value={email} disabled={busy} onChange={e => setEmail(e.target.value)} className={inputStyle} placeholder="Enter your email" />
+            <input ref={emailField} id="admin-email" name="email" type="email" inputMode="email" autoCorrect="off" autoComplete="username" autoCapitalize="none" spellCheck={false} required maxLength={254} value={email} disabled={busy} onChange={e => {
+              setEmail(e.target.value);
+              if (rejectedAddress) { setRejectedAddress(''); setError(''); }
+            }} className={inputStyle} placeholder="Enter your email" />
           </div>
           <div>
             <label htmlFor="admin-password" className="mb-2 block text-sm font-medium">Password</label>
             <div className="relative">
-              <input id="admin-password" name="password" type={show ? 'text' : 'password'} required autoComplete="current-password" disabled={busy} value={password} onChange={e => setPassword(e.target.value)} className={inputStyle+' pr-12'} placeholder="Enter your password"/>
+              <input id="admin-password" name="password" autoCapitalize="none" autoCorrect="off" spellCheck={false} type={show ? 'text' : 'password'} required autoComplete="current-password" disabled={busy} value={password} onChange={e => setPassword(e.target.value)} className={inputStyle+' pr-12'} placeholder="Enter your password"/>
               <button type="button" aria-label={show ? 'Hide password' : 'Show password'} onClick={() => setShow(v => !v)} className="absolute inset-y-0 right-0 grid w-12 place-items-center text-slate-400 hover:text-white">{show ? <EyeOff size={18}/> : <Eye size={18}/>}</button>
             </div>
           </div>
         </>}
-        {error && <p role="alert" className="text-sm leading-5 text-rose-300">{error}</p>}
+        {error && <div role="alert" className="rounded-xl border border-rose-400/25 bg-rose-400/10 p-3 text-sm leading-5 text-rose-200">
+          <p>{error}</p>
+          {rejectedAddress && <>
+            <p className="mt-1">You entered <bdi className="break-all font-semibold">{rejectedAddress}</bdi>. Check every digit against your {panel.name} email. Capitalization in the email address doesn’t matter.</p>
+            <button type="button" className="mt-2 font-semibold text-white underline underline-offset-4" onClick={() => {
+              setEmail('');
+              setRejectedAddress('');
+              setError('');
+              emailField.current?.focus();
+            }}>Retype email</button>
+          </>}
+        </div>}
         <button type="submit" disabled={busy || (verifying && (!remaining || code.length !== 8))} className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-emerald-300 px-3 font-semibold text-slate-950 transition hover:bg-emerald-200 disabled:opacity-60">
           {busy ? <LoaderCircle size={18} className="animate-spin"/> : verifying ? <KeyRound size={18}/> : null}
           {verifying ? 'Verify and sign in' : 'Send login key'}{!busy && <ArrowRight size={17}/>}

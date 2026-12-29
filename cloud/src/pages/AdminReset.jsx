@@ -63,7 +63,7 @@ export default function AdminReset() {
       </div>
       {done ? <>
         <h1 className="text-2xl font-bold">Password changed</h1>
-        <p role="status" className="text-sm leading-6 text-slate-300">Sign in with your new {done.name} password and the one-time key sent to your email.</p>
+        <p role="status" className="text-sm leading-6 text-slate-300">Use the email address that received this link. Check for an old address if your browser fills it in. Enter your new {done.name} password to request a one-time login key.</p>
         <a className={buttonStyle} href={done.login}>Sign in to {done.name}</a>
       </> : !panel ? <>
         <h1 className="text-2xl font-bold">Reset link required</h1>
@@ -76,12 +76,12 @@ export default function AdminReset() {
           <div>
             <label htmlFor="new-admin-password" className="text-sm font-medium">New password</label>
             <div className="relative">
-              <input id="new-admin-password" type={visible ? 'text' : 'password'} required autoComplete="new-password" value={password} disabled={busy} onChange={e=>setPassword(e.target.value)} className={inputStyle + ' pr-12'} />
+              <input id="new-admin-password" autoCapitalize="none" autoCorrect="off" spellCheck={false} type={visible ? 'text' : 'password'} required autoComplete="new-password" value={password} disabled={busy} onChange={e=>setPassword(e.target.value)} className={inputStyle + ' pr-12'} />
               <button type="button" aria-label={visible ? 'Hide passwords' : 'Show passwords'} onClick={()=>setVisible(v=>!v)} className="absolute inset-y-0 right-0 grid w-12 place-items-center text-slate-400 hover:text-white">{visible ? <EyeOff size={18}/> : <Eye size={18}/>}</button>
             </div>
           </div>
           <label className="block text-sm font-medium">Confirm password
-            <input id="confirm-admin-password" type={visible ? 'text' : 'password'} required autoComplete="new-password" value={confirmation} disabled={busy} onChange={e=>setConfirmation(e.target.value)} className={inputStyle}/>
+            <input id="confirm-admin-password" autoCapitalize="none" autoCorrect="off" spellCheck={false} type={visible ? 'text' : 'password'} required autoComplete="new-password" value={confirmation} disabled={busy} onChange={e=>setConfirmation(e.target.value)} className={inputStyle}/>
           </label>
           {error && <p role="alert" className="text-sm text-rose-300">{error}</p>}
           <button type="submit" disabled={busy} className={buttonStyle}>{busy && <LoaderCircle size={18} className="animate-spin"/>}Save new password</button>
