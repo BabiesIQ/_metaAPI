@@ -11,8 +11,6 @@ export default function AdminReset() {
   const [link, setLink] = useState(() => /^#(cloud|music)\.([a-f0-9]{64})$/.exec(window.location.hash));
   const panel = link ? accounts[link[1]] : null;
   const [done, setDone] = useState(null);
-  const [password, setPassword] = useState('');
-  const [confirmation, setConfirmation] = useState('');
   const [visible, setVisible] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
@@ -25,7 +23,12 @@ export default function AdminReset() {
   async function submit(event) {
     event.preventDefault();
     if (busy || !panel || !link) return;
-    if (password !== confirmation) return setError('The two passwords don’t match.');
+    // Autofill may update input values without dispatching a change event.
+    // Take a single snapshot before disabling the fields and send exactly what was confirmed.
+    const fields = new FormData(event.currentTarget);
+    const password = fields.get('password');
+    const confirmation = fields.get('confirmation');
+    if (typeof password !== 'string' || password !== confirmation) return setError('The two passwords don’t match.');
     if (Array.from(password).length < 16 || new TextEncoder().encode(password).length > 256 || !password.trim()) {
       return setError('Use at least 16 characters and no more than 256 bytes.');
     }
@@ -43,8 +46,6 @@ export default function AdminReset() {
         setError(result?.error || 'Could not change your password. Use the latest reset link.');
         return;
       }
-      setPassword('');
-      setConfirmation('');
       setDone(panel);
       setLink(null);
     } catch {
@@ -72,16 +73,16 @@ export default function AdminReset() {
       </> : <>
         <h1 className="text-2xl font-bold">Choose a new password</h1>
         <p className="text-sm leading-6 text-slate-300">Only your {panel.name} admin password will change. Use at least 16 characters. This link works once for 15 minutes.</p>
-        <form onSubmit={submit} className="space-y-5">
+        <form method="post" onSubmit={submit} className="space-y-5">
           <div>
             <label htmlFor="new-admin-password" className="text-sm font-medium">New password</label>
             <div className="relative">
-              <input id="new-admin-password" autoCapitalize="none" autoCorrect="off" spellCheck={false} type={visible ? 'text' : 'password'} required autoComplete="new-password" value={password} disabled={busy} onChange={e=>setPassword(e.target.value)} className={inputStyle + ' pr-12'} />
+              <input id="new-admin-password" name="password" autoCapitalize="none" autoCorrect="off" spellCheck={false} type={visible ? 'text' : 'password'} required autoComplete="new-password" disabled={busy} className={inputStyle + ' pr-12'} />
               <button type="button" aria-label={visible ? 'Hide passwords' : 'Show passwords'} onClick={()=>setVisible(v=>!v)} className="absolute inset-y-0 right-0 grid w-12 place-items-center text-slate-400 hover:text-white">{visible ? <EyeOff size={18}/> : <Eye size={18}/>}</button>
             </div>
           </div>
           <label className="block text-sm font-medium">Confirm password
-            <input id="confirm-admin-password" autoCapitalize="none" autoCorrect="off" spellCheck={false} type={visible ? 'text' : 'password'} required autoComplete="new-password" value={confirmation} disabled={busy} onChange={e=>setConfirmation(e.target.value)} className={inputStyle}/>
+            <input id="confirm-admin-password" name="confirmation" autoCapitalize="none" autoCorrect="off" spellCheck={false} type={visible ? 'text' : 'password'} required autoComplete="new-password" disabled={busy} className={inputStyle}/>
           </label>
           {error && <p role="alert" className="text-sm text-rose-300">{error}</p>}
           <button type="submit" disabled={busy} className={buttonStyle}>{busy && <LoaderCircle size={18} className="animate-spin"/>}Save new password</button>
