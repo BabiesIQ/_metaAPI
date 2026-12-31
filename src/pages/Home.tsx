@@ -147,7 +147,7 @@ function AnimatedCounter({
 const TERMINAL_LINES = [
   { text: "> GET /api/search?q=lofi&api=BABYXF...", type: "cmd", delay: 0 },
   { text: "", type: "blank", delay: 600 },
-  { text: "✓ 200 OK  12ms", type: "ok", delay: 900 },
+  { text: "✓ 200 OK", type: "ok", delay: 900 },
   { text: "", type: "blank", delay: 1300 },
   { text: "{", type: "json", delay: 1600 },
   { text: '  "results": [', type: "json", delay: 1900 },
@@ -360,7 +360,7 @@ function DeveloperGirlScene() {
             ease: "easeInOut",
           }}
         >
-          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" /><UiCopy>{"12ms response"}</UiCopy></motion.div>
+          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" /><UiCopy>{"Cache hit"}</UiCopy></motion.div>
         <motion.div
           className="absolute top-[28%] left-[0%] flex items-center gap-1 px-2.5 py-1 rounded-full border border-accent/30 bg-card/80 backdrop-blur-sm text-[10px] font-mono text-accent shadow-lg"
           animate={{ y: [0, -8, 0] }}
@@ -553,7 +553,7 @@ function getStats(t: (k: string) => string) {
     { value: 300000, suffix: "+", label: t("home.stat1_label") },
     { value: 1000000000, suffix: "+", label: t("home.stat2_label") },
     { value: 99, suffix: ".9%", label: t("home.stat3_label") },
-    { value: 150, suffix: "ms", label: t("home.stat4_label") },
+    { value: 5, suffix: " sec+", label: t("home.stat4_label") },
   ];
 }
 

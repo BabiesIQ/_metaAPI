@@ -10,7 +10,7 @@ export function PricingPage() {
   const { t } = useTranslation();
   usePageSeo({
     title: "BabiesIQ Music API Pricing | Get a Free API Key",
-    description: "Use the free BabiesIQ Music API for search, streaming and downloads. Explore the upcoming Music Pro plan.",
+    description: "Use the free BabiesIQ Music API for search, streaming and downloads. Compare 2,000 free daily requests with 5,000 on Music Pro.",
     path: "/pricing",
   });
 
@@ -28,7 +28,7 @@ export function PricingPage() {
               <UiCopy>{"Music API plans"}</UiCopy>
             </h1>
             <p className="mt-4 text-base leading-relaxed text-muted-foreground">
-              <UiCopy>{"Get a free API key for your app, bot, or website."}</UiCopy>
+              <UiCopy>{"Daily quotas are shared across your API keys and reset at midnight IST."}</UiCopy>
             </p>
           </motion.div>
 

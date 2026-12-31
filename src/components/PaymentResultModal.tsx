@@ -15,7 +15,7 @@ interface PaymentResultModalProps {
 
 const PLAN_LABELS: Record<string, string> = {
   pro: "Pro",
-  pro_plus: "Pro Plus",
+  pro_plus: "Music Pro",
   business: "Business",
 };
 

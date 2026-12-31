@@ -238,7 +238,7 @@ function ActiveKeyCard({ activeKey }: { activeKey: ApiKey | undefined }) {
 export function DashboardPage() {
   const { t } = useTranslation();
   const { t: copy } = useTranslation("copy");
-  const { proPrice, checkoutEnabled } = useMusicPlans();
+  const { proPrice, proLimit, checkoutEnabled } = useMusicPlans();
   const { user: me, isLoading: meLoading } = useAuth();
 
   const {
@@ -525,7 +525,7 @@ export function DashboardPage() {
                 </Link>
                 {planCode !== "business" && (
                   <Link
-                    to="/panel/billing"
+                    to={checkoutEnabled ? "/panel/billing" : "/pricing"}
                     data-ocid="dashboard.upgrade.quicklink"
                   >
                     <Card className="bg-card border-border hover:border-accent/40 hover:shadow-elevated transition-smooth cursor-pointer group h-full">
@@ -535,10 +535,10 @@ export function DashboardPage() {
                         </div>
                         <div>
                           <h4 className="font-display font-semibold text-sm text-foreground group-hover:text-accent transition-colors">
-                            {t("dashboard.upgrade_plan")}
+                            {checkoutEnabled ? t("dashboard.upgrade_plan") : t("nav.pricing")}
                           </h4>
                           <p className="text-xs text-muted-foreground mt-1 font-body leading-relaxed">
-                            {t("dashboard.upgrade_plan_desc")}
+                            {checkoutEnabled ? t("dashboard.upgrade_plan_desc") : <UiCopy>{"Purchases are paused"}</UiCopy>}
                           </p>
                         </div>
                       </CardContent>
@@ -686,7 +686,7 @@ export function DashboardPage() {
                         Music Pro
                       </p>
                       <p className="text-xs text-muted-foreground mt-0.5">
-                        ₹{proPrice} {t("pricing.per_month")} · <UiCopy>{"Unlimited daily requests"}</UiCopy>
+                        ₹{proPrice} {t("pricing.per_month")} · {proLimit.toLocaleString()} <UiCopy>{"requests per day"}</UiCopy>
                       </p>
                     </div>
                   </div>

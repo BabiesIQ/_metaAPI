@@ -38,7 +38,7 @@ interface RazorpayOptions {
 interface RazorpayInstance { open(): void; }
 
 const PLAN_LABEL: Record<string, string> = {
-  free: "Free", pro: "Pro", pro_plus: "Pro Plus", business: "Business",
+  free: "Free", pro: "Pro", pro_plus: "Music Pro", business: "Business",
 };
 
 const STATUS_COLORS: Record<string, string> = {
@@ -94,6 +94,12 @@ export default function BillingPage() {
 
     const { order_id, amount, currency, key_id, plan_name, months, payment_link_url } = res.data;
 
+    if (amount !== proPrice || currency !== "INR" || months !== 1) {
+      setPaying(false);
+      toast.error("This offer has changed. Refresh billing before paying.");
+      return;
+    }
+
     // Partner proxy flow — open Razorpay's hosted payment page (no domain mismatch)
     if (payment_link_url) {
       setPaying(false);
@@ -116,6 +122,8 @@ export default function BillingPage() {
         setPaying(false);
         if (vRes.success) {
           qc.invalidateQueries({ queryKey: ["me"] });
+          qc.invalidateQueries({ queryKey: ["usage"] });
+          qc.invalidateQueries({ queryKey: ["usage-stats"] });
           qc.invalidateQueries({ queryKey: ["subscriptions"] });
           qc.invalidateQueries({ queryKey: ["invoices"] });
           setResultModal({ open: true, type: "success", plan: planCode, months, amount });
@@ -126,7 +134,7 @@ export default function BillingPage() {
       modal: { ondismiss: () => { setPaying(false); toast.info("Payment cancelled"); } },
     });
     rzp.open();
-  }, [checkoutEnabled, paying, userEmail, userName, qc]);
+  }, [checkoutEnabled, proPrice, paying, userEmail, userName, qc]);
 
   const closeResult = () => {
     setResultModal(r => ({ ...r, open: false }));
@@ -189,7 +197,7 @@ export default function BillingPage() {
 
             <div className="mx-auto max-w-md">
               <MusicProPlan price={proPrice} dailyLimit={proLimit}>
-                {!checkoutEnabled ? <MusicCheckoutPaused /> : currentPlan === "pro_plus" ? (
+                {!checkoutEnabled ? <MusicCheckoutPaused /> : ["pro_plus", "business", "admin"].includes(currentPlan) ? (
                   <Button variant="outline" className="w-full" disabled>{t("billing.current_plan")}</Button>
                 ) : (
                   <Button type="button" onClick={handleBuy} disabled={paying} className="w-full">

@@ -70,7 +70,7 @@ export function AdminUsersPage() {
             <option value=""><UiCopy>{"All Roles"}</UiCopy></option>
             <option value="free"><UiCopy>{"Free"}</UiCopy></option>
             <option value="pro"><UiCopy>{"Pro"}</UiCopy></option>
-            <option value="pro_plus"><UiCopy>{"Pro Plus"}</UiCopy></option>
+            <option value="pro_plus"><UiCopy>{"Music Pro"}</UiCopy></option>
             <option value="business"><UiCopy>{"Business"}</UiCopy></option>
           </select>
           <select value={status} onChange={(e) => { setStatus(e.target.value); setPage(1); }}

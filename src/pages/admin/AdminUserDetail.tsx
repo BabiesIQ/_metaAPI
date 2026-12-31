@@ -291,7 +291,7 @@ export function AdminUserDetailPage() {
                     <select value={newRole} onChange={(e) => setNewRole(e.target.value)} className="w-full px-3 py-2 rounded-lg border border-border bg-background text-sm focus:outline-none">
                       <option value="free"><UiCopy>{"Free"}</UiCopy></option>
                       <option value="pro"><UiCopy>{"Pro"}</UiCopy></option>
-                      <option value="pro_plus"><UiCopy>{"Pro Plus"}</UiCopy></option>
+                      <option value="pro_plus"><UiCopy>{"Music Pro"}</UiCopy></option>
                       <option value="business"><UiCopy>{"Business"}</UiCopy></option>
                     </select>
                   </div>

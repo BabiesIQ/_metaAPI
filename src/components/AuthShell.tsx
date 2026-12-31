@@ -212,7 +212,7 @@ export function AuthShell({ children, accountForm = false }: AuthShellProps) {
             {[
               { value: "10M+", label: t("hero.stats_requests") },
               { value: "99.9%", label: t("hero.stats_uptime") },
-              { value: "<80ms", label: t("hero.stats_latency") },
+              { value: "5 sec+", label: t("hero.stats_latency") },
             ].map((stat) => (
               <div key={stat.label}>
                 <p className="font-display font-bold text-lg text-white">

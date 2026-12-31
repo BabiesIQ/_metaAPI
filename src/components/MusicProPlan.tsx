@@ -10,7 +10,7 @@ const freeFeatures = [
   "Search, song & video endpoints",
   "Downloads and CDN-backed delivery",
   "30+ equalizer presets",
-  "1 active API key",
+  "API key management",
 ];
 
 function RequestsPerAccount({ limit }: { limit: number }) {
@@ -24,6 +24,7 @@ function RequestsPerAccount({ limit }: { limit: number }) {
 
 export function MusicProPlan({ price, dailyLimit, children }: { price: number; dailyLimit: number; children: ReactNode }) {
   const { t } = useTranslation();
+  const { priorityEnabled, proMinute, libraryHLS } = useMusicPlans();
 
   return (
     <article className="flex flex-col rounded-3xl border border-primary/30 bg-card p-6 shadow-sm sm:p-8">
@@ -43,8 +44,21 @@ export function MusicProPlan({ price, dailyLimit, children }: { price: number; d
         <li className="flex items-start gap-2.5">
           <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
           <div>
-            <span className="font-medium text-foreground"><UiCopy>{"Under 1 second API response target"}</UiCopy></span>
-            <span className="mt-0.5 block text-xs"><UiCopy>{"Coming with HLS on supported tracks"}</UiCopy></span>
+            <span>{proMinute} <UiCopy>{"requests per minute"}</UiCopy></span>
+          </div>
+        </li>
+        <li className="flex items-start gap-2.5">
+          <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+          <UiCopy>{"All Free features and the same API key"}</UiCopy>
+        </li>
+        <li className="flex items-start gap-2.5">
+          <Zap className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+          <div>
+            {libraryHLS && (
+              <span className="mb-1 block text-foreground"><UiCopy>{"Token-protected HTTPS and HLS for library tracks"}</UiCopy></span>
+            )}
+            <span className="font-medium text-foreground">{priorityEnabled ? <UiCopy>{"Priority playback"}</UiCopy> : <UiCopy>{"Priority playback · Coming soon"}</UiCopy>}</span>
+            <span className="mt-0.5 block text-xs">{priorityEnabled ? <UiCopy>{"~2 sec target on supported tracks"}</UiCopy> : <UiCopy>{"The ~2 sec target for uncached tracks is still in testing."}</UiCopy>}</span>
           </div>
         </li>
       </ul>
@@ -55,7 +69,7 @@ export function MusicProPlan({ price, dailyLimit, children }: { price: number; d
 
 export function MusicPricingCards() {
   const { t } = useTranslation();
-  const { freeLimit, proLimit, proPrice, checkoutEnabled } = useMusicPlans();
+  const { freeLimit, proLimit, proPrice, checkoutEnabled, freeMinute } = useMusicPlans();
 
   return (
     <div className="mx-auto grid max-w-3xl gap-5 text-start sm:grid-cols-2">
@@ -72,6 +86,17 @@ export function MusicPricingCards() {
           <li className="flex items-start gap-2.5">
             <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
             <RequestsPerAccount limit={freeLimit} />
+          </li>
+          <li className="flex items-start gap-2.5">
+            <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+            <span>{freeMinute} <UiCopy>{"requests per minute"}</UiCopy></span>
+          </li>
+          <li className="flex items-start gap-2.5">
+            <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+            <div>
+              <span className="font-medium text-foreground"><UiCopy>{"5 sec+ response time"}</UiCopy></span>
+              <span className="mt-0.5 block text-xs"><UiCopy>{"For uncached tracks. Cached tracks can start sooner."}</UiCopy></span>
+            </div>
           </li>
           {freeFeatures.map((feature) => (
             <li key={feature} className="flex items-start gap-2.5">

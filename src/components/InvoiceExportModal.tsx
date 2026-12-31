@@ -14,7 +14,7 @@ interface InvoiceExportModalProps {
 }
 
 const PLAN_LABELS: Record<string, string> = {
-  free: "Free", pro: "Pro", pro_plus: "Pro Plus", business: "Business",
+  free: "Free", pro: "Pro", pro_plus: "Music Pro", business: "Business",
 };
 
 export function InvoiceExportModal({ open, invoice, userEmail, userName, onClose }: InvoiceExportModalProps) {

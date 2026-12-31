@@ -118,7 +118,7 @@ function getCodeExamples(base: string): Record<CodeLang, string> {
 curl "${base}/api/search?q=shape+of+you&api=YOUR_KEY"
 
 # Get audio stream URL
-curl "${base}/api/song?query=JGwWNGJdvx8&api=YOUR_KEY"
+curl -H "X-API-Key: YOUR_KEY" "${base}/api/song?query=JGwWNGJdvx8&format=auto"
 
 # Stream with equalizer
 curl "${base}/api/stream/audio_JGwWNGJdvx8?token=tok_xxx&eq=bass_boost&seek=30&api=YOUR_KEY" \\
@@ -698,7 +698,7 @@ export function DocsPage() {
 curl "${base}/api/search?q=shape+of+you&api=YOUR_KEY"
 
 # 3. Get audio stream URL using video ID from search results
-curl "${base}/api/song?query=JGwWNGJdvx8&api=YOUR_KEY"
+curl -H "X-API-Key: YOUR_KEY" "${base}/api/song?query=JGwWNGJdvx8&format=auto"
 # → { "stream": "${base}/api/stream/audio_JGwWNGJdvx8" }
 
 # 4. Stream with an equalizer preset
@@ -784,6 +784,14 @@ curl "${base}/api/stream/audio_JGwWNGJdvx8?token=tok_xxx&eq=bass_boost&api=YOUR_
                 index={1}
               />
               <h3 id="audio-video-endpoints" className="mt-5 mb-2 scroll-mt-28 text-sm font-semibold text-foreground"><UiCopy>{"Audio & video"}</UiCopy></h3>
+              <div className="mb-5 space-y-2 rounded-xl border border-border bg-muted/30 p-4 text-sm text-muted-foreground">
+                <p><strong>Free</strong> · 2,000/day · 15/min · 5 sec+ response time for uncached tracks. Cached files may start sooner.</p>
+                <p><strong>Music Pro</strong> · 5,000/day · 60/min. Existing Pro and Business accounts also support token-protected playback.</p>
+                <p>Use <code>format=auto</code> for HTTPS or HLS and <code>format=hls</code> for library playlists. Leave the format out for standard playback. Downloads, seek and custom EQ use file delivery. Preparation time varies for tracks outside the library.</p>
+                <p>Open the exact <code>stream</code> URL on the BabiesIQ server. When <code>format</code> is <code>hls</code>, use an HLS player and follow the segment links in the playlist. They use the same temporary token. Keep it private.</p>
+                <p>Use <code>X-API-Key</code> to authenticate. Save the returned <code>stream</code> URL. If it returns 423, wait for <code>Retry-After</code> and retry that URL. For a network retry of the original media request, reuse an <code>Idempotency-Key</code> within two minutes. Never reuse a key for a new play.</p>
+                <p>Shared quotas reset at midnight IST. Status checks, HTTP Range requests and segments do not use extra daily quota. Read <code>X-Daily-Remaining</code> on the API response.</p>
+              </div>
               <EndpointBlock
                 method="GET"
                 path="/api/song"
@@ -794,13 +802,16 @@ curl "${base}/api/stream/audio_JGwWNGJdvx8?token=tok_xxx&eq=bass_boost&api=YOUR_
                     desc: "YouTube video ID (from search results)",
                     required: true,
                   },
-                  { name: "api", desc: "Your API key", required: true },
+                  { name: "X-API-Key", desc: "Your API key in the request header", required: true },
+                  { name: "format", desc: "Optional auto, file or hls. Pro and Business players can request HLS.", required: false },
                 ]}
-                example={`curl "${base}/api/song?query=JGwWNGJdvx8&api=YOUR_KEY"`}
+                example={`curl -H "X-API-Key: YOUR_KEY" "${base}/api/song?query=JGwWNGJdvx8&format=auto"`}
                 response={`{
-  "stream": "${base}/api/stream/audio_JGwWNGJdvx8",
-  "title": "Ed Sheeran - Shape of You",
-  "duration": 233
+  "status": "processing",
+  "type": "audio",
+  "format": "file",
+  "stream_id": "example",
+  "stream": "${base}/api/stream/example?token=TEMPORARY_TOKEN"
 }`}
                 index={2}
               />
@@ -814,14 +825,16 @@ curl "${base}/api/stream/audio_JGwWNGJdvx8?token=tok_xxx&eq=bass_boost&api=YOUR_
                     desc: "YouTube video ID (from search results)",
                     required: true,
                   },
-                  { name: "api", desc: "Your API key", required: true },
+                  { name: "X-API-Key", desc: "Your API key in the request header", required: true },
+                  { name: "format", desc: "Optional auto, file or hls. Pro and Business players can request HLS.", required: false },
                 ]}
-                example={`curl "${base}/api/video?query=JGwWNGJdvx8&api=YOUR_KEY"`}
+                example={`curl -H "X-API-Key: YOUR_KEY" "${base}/api/video?query=JGwWNGJdvx8&format=auto"`}
                 response={`{
-  "stream": "${base}/api/stream/video_JGwWNGJdvx8",
-  "title": "Ed Sheeran - Shape of You",
-  "duration": 233,
-  "quality": "720p"
+  "status": "processing",
+  "type": "video",
+  "format": "file",
+  "stream_id": "example",
+  "stream": "${base}/api/stream/example?token=TEMPORARY_TOKEN"
 }`}
                 index={3}
               />

@@ -44,10 +44,10 @@ const SECTIONS = [
     title: "4. API Usage",
     content: [
       "API usage is subject to the daily request limits of your subscribed plan.",
-      "Free accounts share a daily request quota across their API keys. Music Pro has unlimited daily requests. Current quotas are listed on the Pricing page.",
+      "Free includes 2,000 requests per day and Music Pro includes 5,000. Each account shares its daily quota across API keys. Stream retries and playback segments do not consume extra requests.",
       "Daily quotas reset at midnight India Standard Time (IST). Per-second rate limits still apply.",
       "Exceeding limits will result in 429 responses. We do not charge overage fees — requests are simply rejected.",
-      "API keys are issued one per account. Generating a new key automatically revokes the previous one.",
+      "Keep API keys and stream tokens private. Revoke unused keys from your dashboard.",
     ],
   },
   {

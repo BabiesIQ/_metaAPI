@@ -353,7 +353,7 @@ export function goToBillingCheckout(plan: string, months: number) {
 
 export function getPlans() {
   return publicApiClient<
-    { id: number; name: string; price: number; limit: number; price_inr?: number; checkout_enabled?: boolean }[]
+    { id: number; name: string; price: number; limit: number; price_inr?: number; checkout_enabled?: boolean; priority_enabled?: boolean; library_hls?: boolean; requests_per_minute?: number }[]
   >("/api/v1/plans");
 }
 
